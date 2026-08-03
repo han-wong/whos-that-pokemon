@@ -1,4 +1,14 @@
-from flask import Blueprint, abort, current_app, make_response, redirect, render_template, request, session, url_for
+from flask import (
+    Blueprint,
+    abort,
+    current_app,
+    make_response,
+    redirect,
+    render_template,
+    request,
+    session,
+    url_for,
+)
 
 from pokemon import game_logic
 from pokemon import user_repository
@@ -8,38 +18,31 @@ from pokemon.csrf import validate_csrf
 bp = Blueprint("pages", __name__)
 
 
-
 @bp.route("/")
-
 def home():
+    """Render the home page and preserve an active game if one exists."""
 
     active_game_id = session.get("game_id")
-
     active_game = None
 
     if active_game_id:
-
         game = game_logic.load_game(active_game_id)
-
         if game and game["lives"] > 0:
-
             active_game = game
 
     return render_template("pages/home.html", active_game=active_game)
 
 
-
 @bp.route("/about")
-
 def about():
+    """Render the about page."""
 
     return render_template("pages/about.html")
 
 
-
 @bp.route("/auth")
-
 def auth():
+    """Render the authentication page where Supabase sign-in occurs."""
 
     return render_template("pages/auth.html")
 
@@ -70,21 +73,19 @@ def create_auth_session():
     return response
 
 
-
 @bp.route("/logout", methods=["POST"])
-
 def logout():
+    """Log the current user out by deleting the auth cookie."""
 
     validate_csrf()
-
     response = make_response(redirect(url_for("pages.home")))
-
     response.delete_cookie("sb_access_token")
     return response
 
 
 @bp.route("/profile", methods=["GET", "POST"])
 def profile():
+    """Render or submit the current user's profile display name."""
     current_user = get_current_user()
     if not current_user:
         return redirect(url_for("pages.auth"))
