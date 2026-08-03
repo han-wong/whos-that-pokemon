@@ -28,7 +28,6 @@ def create_app():
     app.register_error_handler(404, errors.page_not_found)
     app.context_processor(auth.inject_current_user)
     app.logger.debug(f"Current Environment: {app.config.get('ENVIRONMENT')}")
-    app.logger.debug(f"Using Database: {app.config.get('DATABASE_URL')}")
 
     rest_api = Api(app)
     rest_api.add_resource(Game, '/game', endpoint='game')
