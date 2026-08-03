@@ -1,4 +1,6 @@
-from flask import abort
+import re
+
+from flask import abort, request
 
 from flask_restful import Resource, fields, marshal_with, reqparse
 
@@ -22,6 +24,15 @@ def min_length(min_length):
             return s
         raise ValueError("String must be at least %i characters long" % min_length)
     return validate
+
+
+def parse_guesses():
+    """Read a bounded batch of alphabetic guesses from a JSON request."""
+    payload = request.get_json(silent=True)
+    guesses = payload.get("guessed_letters") if isinstance(payload, dict) else None
+    if not isinstance(guesses, str) or not re.fullmatch(r"[A-Za-z]{1,26}", guesses):
+        abort(400, "Invalid guess. Submit one to 26 letters A-Z.")
+    return guesses.upper()
 
 
 class Game(Resource):
@@ -74,10 +85,7 @@ class Game(Resource):
                 game_repository.save_game(game)
                 return game, 201
 
-        self.reqparse.add_argument('guessed_letters', location='json', type=str)
-        guesses = self.reqparse.parse_args()["guessed_letters"].upper()
-        if not guesses:
-            raise abort(400, 'Invalid guess. Enter at least one letter!')
+        guesses = parse_guesses()
 
         new_letters = "".join(
             dict.fromkeys(c for c in guesses if c not in game["guessed_letters"])
