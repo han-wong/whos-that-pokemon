@@ -90,6 +90,28 @@
   border-bottom: 4px solid #7a0000;
 }
 
+.navbar-action-form {
+  display: flex;
+}
+
+.navbar-action {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  height: 3.25rem;
+}
+
+.navbar-action:hover,
+.navbar-action:focus-visible {
+  background-color: #a30000;
+  color: #ffffff;
+}
+
 @media screen and (max-width: 1023px) {
   .navbar-menu {
     background-color: #cc0000;
