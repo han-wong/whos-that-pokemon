@@ -18,6 +18,7 @@ bp = Blueprint("play", __name__)
 
 @bp.route("/hi_scores", methods=["GET"])
 def hi_scores():
+    """Render the leaderboard page with the top game scores."""
     games = game_repository.get_games_by_score()
     for x in games:
         current_app.logger.debug(f"games = {dict(x)}")
@@ -27,6 +28,7 @@ def hi_scores():
 @bp.route("/new_game", methods=["POST"])
 @limiter.limit("10 per minute")
 def new_game():
+    """Start a new game for the current user or guest and redirect to play."""
     validate_csrf()
     current_user = get_current_user()
     user_id = current_user["id"] if current_user else None
@@ -35,6 +37,7 @@ def new_game():
 
 @bp.route("/cash_out", methods=["POST"])
 def cash_out():
+    """Handle a player cashing out of an active game and redirect appropriately."""
     validate_csrf()
     game_id = request.args.get("game_id")
     game = game_logic.load_game(game_id, for_update=True)
@@ -78,6 +81,7 @@ def cash_out():
 
 @bp.route("/play", methods=["GET", "POST"])
 def play():
+    """Render the play view for the current game or handle profile submission on game over."""
     game_id = request.args.get("game_id")
     game = game_logic.load_game(game_id, for_update=True)
 

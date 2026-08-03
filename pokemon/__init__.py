@@ -27,6 +27,7 @@ REQUIRED_CONFIG = [
 
 
 def _validate_url(value, key, allowed_schemes):
+    """Validate that a config value is a URL with an allowed scheme."""
     parsed = urlparse(value)
     if parsed.scheme not in allowed_schemes or not parsed.netloc:
         raise RuntimeError(
@@ -35,6 +36,7 @@ def _validate_url(value, key, allowed_schemes):
 
 
 def _validate_config(app):
+    """Ensure required app config is present and has valid URL settings."""
     missing = [key for key in REQUIRED_CONFIG if not app.config.get(key)]
     if missing:
         raise RuntimeError(
@@ -47,6 +49,7 @@ def _validate_config(app):
 
 
 def create_app():
+    """Create and configure the Flask application for Pokemon Hangman."""
     app = Flask(__name__)
 
     app.config.from_prefixed_env()

@@ -22,6 +22,7 @@ def get_current_user():
 
 
 def _load_user_from_cookie():
+    """Load the current user from the Supabase access token cookie, if present."""
     token = request.cookies.get("sb_access_token")
     if not token:
         return None

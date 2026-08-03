@@ -21,6 +21,7 @@ game_fields = dict(
 
 
 def min_length(min_length):
+    """Return a validator that enforces a minimum string length."""
     def validate(s):
         if len(s) >= min_length:
             return s
@@ -50,6 +51,7 @@ def parse_player_name():
 
 
 class Game(Resource):
+    """RESTful resource for creating, reading, and updating games."""
 
     def __init__(self):
         self.reqparse = reqparse.RequestParser()
