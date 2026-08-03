@@ -10,6 +10,7 @@ from flask import (
 
 from pokemon import game_logic, game_repository, user_repository, pokemon_repository
 from pokemon.auth import get_current_user
+from pokemon.limits import limiter
 
 bp = Blueprint("play", __name__)
 
@@ -23,6 +24,7 @@ def hi_scores():
 
 
 @bp.route("/new_game")
+@limiter.limit("10 per minute")
 def new_game():
     current_user = get_current_user()
     user_id = current_user["id"] if current_user else None

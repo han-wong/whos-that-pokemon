@@ -6,6 +6,7 @@ from flask_restful import Resource, fields, marshal_with, reqparse
 
 from pokemon import game_logic, game_repository, user_repository
 from pokemon.auth import get_current_user
+from pokemon.limits import limiter
 
 game_fields = dict(
     masked_name=fields.String,
@@ -55,6 +56,7 @@ class Game(Resource):
         super(Game, self).__init__()
 
     @marshal_with(game_fields)
+    @limiter.limit("60 per minute")
     def get(self):
         game_id = self.reqparse.parse_args()["game_id"]
         game = game_logic.load_game(game_id)
@@ -69,6 +71,7 @@ class Game(Resource):
         return game, 200
 
     @marshal_with(game_fields)
+    @limiter.limit("10 per minute")
     def post(self):
         current_user = get_current_user()
         user_id = current_user["id"] if current_user else None
@@ -77,6 +80,7 @@ class Game(Resource):
         return game, 201
 
     @marshal_with(game_fields)
+    @limiter.limit("60 per minute")
     def put(self):
         game_id = self.reqparse.parse_args()["game_id"]
         game = game_logic.load_game(game_id, for_update=True)
