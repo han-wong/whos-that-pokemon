@@ -36,12 +36,18 @@
   <script>
     const supabaseClient = supabase.createClient(
       "{{ config['SUPABASE_URL'] }}",
-      "{{ config['SUPABASE_ANON_KEY'] }}"
+      "{{ config['SUPABASE_ANON_KEY'] }}",
+      { auth: { persistSession: false, autoRefreshToken: false } }
     );
 
-    function setCookieFromSession(session) {
-      if (session) {
-        document.cookie = `sb_access_token=${session.access_token}; path=/; max-age=3600; SameSite=Lax`;
+    async function establishServerSession(session) {
+      const response = await fetch("{{ url_for('pages.create_auth_session') }}", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ access_token: session.access_token })
+      });
+      if (!response.ok) {
+        throw new Error("Unable to establish a secure session.");
       }
     }
 
@@ -57,7 +63,12 @@
         showMessage(error.message);
         return;
       }
-      setCookieFromSession(data.session);
+      try {
+        await establishServerSession(data.session);
+      } catch (error) {
+        showMessage(error.message);
+        return;
+      }
       window.location.href = "{{ url_for('pages.home') }}";
     });
 
@@ -70,7 +81,12 @@
         return;
       }
       if (data.session) {
-        setCookieFromSession(data.session);
+        try {
+          await establishServerSession(data.session);
+        } catch (error) {
+          showMessage(error.message);
+          return;
+        }
         window.location.href = "{{ url_for('pages.home') }}";
       } else {
         showMessage("Check your email to confirm your account, then log in.");

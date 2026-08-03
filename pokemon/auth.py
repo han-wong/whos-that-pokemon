@@ -26,6 +26,14 @@ def _load_user_from_cookie():
     if not token:
         return None
 
+    return get_user_from_access_token(token)
+
+
+def get_user_from_access_token(token):
+    """Validate a Supabase access token and return its application identity."""
+    if not isinstance(token, str) or not token:
+        return None
+
     try:
         jwks_client = _get_jwks_client()
         signing_key = jwks_client.get_signing_key_from_jwt(token)

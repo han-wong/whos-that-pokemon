@@ -1,8 +1,8 @@
-from flask import Blueprint, make_response, redirect, render_template, request, session, url_for, flash
+from flask import Blueprint, abort, current_app, make_response, redirect, render_template, request, session, url_for
 
 from pokemon import game_logic
 from pokemon import user_repository
-from pokemon.auth import get_current_user
+from pokemon.auth import get_current_user, get_user_from_access_token
 
 bp = Blueprint("pages", __name__)
 
@@ -41,6 +41,31 @@ def about():
 def auth():
 
     return render_template("pages/auth.html")
+
+
+@bp.route("/auth/session", methods=["POST"])
+def create_auth_session():
+    """Verify a short-lived Supabase token before storing it in a secure cookie."""
+    payload = request.get_json(silent=True) or {}
+    user = get_user_from_access_token(payload.get("access_token"))
+    if not user:
+        abort(401)
+
+    secure_cookie = current_app.config.get(
+        "AUTH_COOKIE_SECURE",
+        current_app.config.get("ENVIRONMENT") != "Development",
+    )
+    response = make_response("", 204)
+    response.set_cookie(
+        "sb_access_token",
+        payload["access_token"],
+        max_age=3600,
+        httponly=True,
+        secure=secure_cookie,
+        samesite="Lax",
+        path="/",
+    )
+    return response
 
 
 
