@@ -68,6 +68,39 @@ def test_round_outcome_prioritizes_game_over_even_if_name_would_be_hidden():
     assert game_logic.get_round_outcome(game) == "game_over"
 
 
+def test_game_over_records_failure_only_once(app_context, monkeypatch):
+    mock_pokemon(monkeypatch, name="MEW")
+    game = make_game(lives=0, guessed_letters="Z")
+    game["masked_name"] = game_logic.get_masked_name(game)
+    mock_repository(monkeypatch, game)
+
+    claimed_games = set()
+    failures = []
+
+    def claim_failure(game_id):
+        if game_id in claimed_games:
+            return False
+        claimed_games.add(game_id)
+        return True
+
+    monkeypatch.setattr(
+        game_repository,
+        "mark_failure_recorded",
+        claim_failure,
+    )
+    monkeypatch.setattr(
+        pokemon_repository,
+        "record_failed",
+        lambda pokedex_number: failures.append(pokedex_number),
+    )
+    monkeypatch.setattr(game_repository, "get_hi_score", lambda: 0)
+
+    game_logic.get_game_state(game)
+    game_logic.get_game_state(game)
+
+    assert failures == ["25"]
+
+
 # --- get_masked_name ---
 
 def test_get_masked_name_reveals_only_guessed_letters(app_context, monkeypatch):

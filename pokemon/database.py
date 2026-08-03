@@ -51,6 +51,7 @@ def _ensure_db():
             lives INTEGER NOT NULL,
             player TEXT,
             user_id TEXT,
+            failure_recorded BOOLEAN NOT NULL DEFAULT FALSE,
             pokedex_number TEXT NOT NULL,
             score INTEGER NOT NULL,
             streak INTEGER NOT NULL
@@ -58,6 +59,10 @@ def _ensure_db():
     )
     # Add user_id to tables that predate this column
     cur.execute("ALTER TABLE game ADD COLUMN IF NOT EXISTS user_id TEXT")
+    # A terminal game must contribute to difficulty statistics only once.
+    cur.execute(
+        "ALTER TABLE game ADD COLUMN IF NOT EXISTS failure_recorded BOOLEAN NOT NULL DEFAULT FALSE"
+    )
     cur.execute(
         """CREATE TABLE IF NOT EXISTS app_user (
             id SERIAL PRIMARY KEY,

@@ -57,6 +57,26 @@ def save_game(game):
     return get_game(game["game_id"])
 
 
+def mark_failure_recorded(game_id):
+    """Atomically claim a game's one allowed failure-statistic update.
+
+    Returns True only to the request that changed the flag.  This makes
+    repeated page loads and concurrent terminal requests harmless.
+    """
+    db = get_db()
+    cur = db.cursor()
+    cur.execute(
+        """UPDATE game
+           SET failure_recorded = TRUE
+           WHERE game_id = %s AND failure_recorded = FALSE
+           RETURNING game_id""",
+        (game_id,),
+    )
+    recorded = cur.fetchone() is not None
+    db.commit()
+    return recorded
+
+
 def get_games_by_score():
     """Top 10 players by their best score.
 

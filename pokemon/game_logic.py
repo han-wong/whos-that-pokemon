@@ -169,8 +169,11 @@ def get_game_state(game):
     if outcome == "won_round":
         load_next_pokemon(game)
     else:  # game_over
-        pokemon_repository.record_failed(game["pokedex_number"])
-        game_repository.save_game(game)
+        # get_game_state is reached on every page load.  Claim the terminal
+        # update atomically so refreshing a game-over page cannot inflate the
+        # community failure rate.
+        if game_repository.mark_failure_recorded(game["game_id"]):
+            pokemon_repository.record_failed(game["pokedex_number"])
 
     message = "It's {}!".format(pokemon["name"])
     return (message, game_repository.get_hi_score(), pokemon["original"])
