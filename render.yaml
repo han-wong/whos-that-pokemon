@@ -6,11 +6,15 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn "pokemon:create_app()" -w 1 --log-file - --bind 0.0.0.0:$PORT
     envVars:
-      - key: FLASK_DATABASE
-        value: /opt/render/project/src/pokemon.db
+      - key: FLASK_DATABASE_URL
+        value: "postgres://<db_user>:<db_password>@<db_host>:5432/<db_name>" # Replace with your Supabase Postgres connection string
       - key: FLASK_ENVIRONMENT
         value: Production
       - key: FLASK_SECRET_KEY
         generateValue: true
-      - key: FLASK_POKEMON
+      - key: FLASK_POKEMON_API_URL
+        sync: false
+      - key: FLASK_SUPABASE_URL
+        sync: false
+      - key: FLASK_SUPABASE_ANON_KEY
         sync: false

@@ -12,8 +12,38 @@ from pokemon.game_api import Game
 from pokemon import auth
 from pokemon import csrf
 from pokemon.limits import limiter
+from urllib.parse import urlparse
 
 load_dotenv()
+
+
+REQUIRED_CONFIG = [
+    "DATABASE_URL",
+    "SECRET_KEY",
+    "SUPABASE_URL",
+    "SUPABASE_ANON_KEY",
+    "POKEMON_API_URL",
+]
+
+
+def _validate_url(value, key, allowed_schemes):
+    parsed = urlparse(value)
+    if parsed.scheme not in allowed_schemes or not parsed.netloc:
+        raise RuntimeError(
+            f"{key} must be a valid URL with scheme {', '.join(sorted(allowed_schemes))}."
+        )
+
+
+def _validate_config(app):
+    missing = [key for key in REQUIRED_CONFIG if not app.config.get(key)]
+    if missing:
+        raise RuntimeError(
+            "Missing required config: " + ", ".join(missing)
+        )
+
+    _validate_url(app.config["DATABASE_URL"], "DATABASE_URL", {"postgres", "postgresql"})
+    _validate_url(app.config["POKEMON_API_URL"], "POKEMON_API_URL", {"http", "https"})
+    _validate_url(app.config["SUPABASE_URL"], "SUPABASE_URL", {"http", "https"})
 
 
 def create_app():
@@ -22,6 +52,7 @@ def create_app():
     app.config.from_prefixed_env()
     app.config.setdefault("MAX_CONTENT_LENGTH", 16 * 1024)
     app.config.setdefault("RATELIMIT_STORAGE_URI", "memory://")
+    _validate_config(app)
     app.logger.setLevel(
         "DEBUG" if app.config.get("ENVIRONMENT") == "Development" else "INFO"
     )
