@@ -3,7 +3,7 @@ from pokemon.database import get_db
 MIN_SAMPLES = 10  # ignore fail rate until we have enough data
 
 
-def record_solved(pokedex_number):
+def record_solved(pokedex_number, commit=True):
     """Increment the solved counter for a Pokémon."""
     db = get_db()
     cur = db.cursor()
@@ -14,10 +14,11 @@ def record_solved(pokedex_number):
            DO UPDATE SET solved = pokemon_stats.solved + 1""",
         (str(pokedex_number),),
     )
-    db.commit()
+    if commit:
+        db.commit()
 
 
-def record_failed(pokedex_number):
+def record_failed(pokedex_number, commit=True):
     """Increment the failed counter for a Pokémon."""
     db = get_db()
     cur = db.cursor()
@@ -28,7 +29,8 @@ def record_failed(pokedex_number):
            DO UPDATE SET failed = pokemon_stats.failed + 1""",
         (str(pokedex_number),),
     )
-    db.commit()
+    if commit:
+        db.commit()
 
 
 def get_difficulty_bonus(pokedex_number):

@@ -32,7 +32,7 @@ def new_game():
 @bp.route("/cash_out", methods=["POST"])
 def cash_out():
     game_id = request.args.get("game_id")
-    game = game_logic.load_game(game_id)
+    game = game_logic.load_game(game_id, for_update=True)
 
     if not game:
         return redirect(url_for("play.new_game"))
@@ -47,7 +47,9 @@ def cash_out():
         return redirect(url_for("play.play", game_id=game_id))
 
     # Quitting counts as a fail for the current unsolved Pokémon
-    pokemon_repository.record_failed(game["pokedex_number"])
+    failure_recorded = game_repository.mark_failure_recorded(game_id, commit=False)
+    if failure_recorded:
+        pokemon_repository.record_failed(game["pokedex_number"], commit=False)
 
     if current_user:
         profile = user_repository.get_user(current_user["id"])
@@ -55,7 +57,8 @@ def cash_out():
             game["user_id"] = current_user["id"]
             game["player"] = profile["display_name"]
             game["lives"] = 0
-            game_repository.save_game(game)
+            game_repository.save_game(game, commit=False)
+            game_repository.commit()
             session.pop("game_id", None)
             return redirect(url_for("play.hi_scores"))
         # Logged in but no display name — fall through to game over screen
@@ -63,14 +66,15 @@ def cash_out():
 
     # Guest or logged-in without a display name: drain lives to trigger game-over
     game["lives"] = 0
-    game_repository.save_game(game)
+    game_repository.save_game(game, commit=False)
+    game_repository.commit()
     return redirect(url_for("play.play", game_id=game_id))
 
 
 @bp.route("/play", methods=["GET", "POST"])
 def play():
     game_id = request.args.get("game_id")
-    game = game_logic.load_game(game_id)
+    game = game_logic.load_game(game_id, for_update=True)
 
     if not game:
         return new_game()

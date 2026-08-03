@@ -29,7 +29,7 @@ def mock_repository(monkeypatch, game):
     simulating a read-after-write without touching a real database."""
     saved_calls = []
 
-    def fake_save_game(g):
+    def fake_save_game(g, **kwargs):
         saved_calls.append(dict(g))
         return g
 
@@ -38,6 +38,7 @@ def mock_repository(monkeypatch, game):
 
     monkeypatch.setattr(game_repository, "save_game", fake_save_game)
     monkeypatch.setattr(game_repository, "get_game", fake_get_game)
+    monkeypatch.setattr(game_repository, "commit", lambda: None)
     return saved_calls
 
 
@@ -77,7 +78,7 @@ def test_game_over_records_failure_only_once(app_context, monkeypatch):
     claimed_games = set()
     failures = []
 
-    def claim_failure(game_id):
+    def claim_failure(game_id, **kwargs):
         if game_id in claimed_games:
             return False
         claimed_games.add(game_id)
@@ -91,7 +92,7 @@ def test_game_over_records_failure_only_once(app_context, monkeypatch):
     monkeypatch.setattr(
         pokemon_repository,
         "record_failed",
-        lambda pokedex_number: failures.append(pokedex_number),
+        lambda pokedex_number, **kwargs: failures.append(pokedex_number),
     )
     monkeypatch.setattr(game_repository, "get_hi_score", lambda: 0)
 
@@ -122,6 +123,22 @@ def test_get_masked_name_fully_revealed_when_all_letters_guessed(app_context, mo
     game = make_game(guessed_letters="MEW")
     result = game_logic.get_masked_name(game)
     assert result == "M E W"
+
+
+def test_load_game_for_update_uses_row_lock(app_context, monkeypatch):
+    mock_pokemon(monkeypatch, name="MEW")
+    game = make_game()
+    calls = []
+    monkeypatch.setattr(
+        game_repository,
+        "get_game_for_update",
+        lambda game_id: calls.append(game_id) or game,
+    )
+
+    result = game_logic.load_game(game["game_id"], for_update=True)
+
+    assert calls == [game["game_id"]]
+    assert result["masked_name"] == "_ _ _"
 
 
 # --- handle_guess ---
@@ -199,7 +216,7 @@ def test_load_next_pokemon_resets_round_state_and_scores_points(monkeypatch):
     game = make_game(guessed_letters="MEW", lives=3, score=100, streak=2)
     mock_repository(monkeypatch, game)
     monkeypatch.setattr(pokemon_repository, "get_difficulty_bonus", lambda pokedex_number: 0)
-    monkeypatch.setattr(pokemon_repository, "record_solved", lambda pokedex_number: None)
+    monkeypatch.setattr(pokemon_repository, "record_solved", lambda pokedex_number, **kwargs: None)
 
     result = game_logic.load_next_pokemon(game)
 

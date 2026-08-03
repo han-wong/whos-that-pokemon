@@ -67,7 +67,7 @@ class Game(Resource):
     @marshal_with(game_fields)
     def put(self):
         game_id = self.reqparse.parse_args()["game_id"]
-        game = game_logic.load_game(game_id)
+        game = game_logic.load_game(game_id, for_update=True)
         if not game:
             raise abort(404, 'Game not found!')
 

@@ -27,7 +27,19 @@ def get_game(game_id):
     return cur.fetchone()
 
 
-def save_game(game):
+def get_game_for_update(game_id):
+    """Fetch and lock a game row until the current transaction completes."""
+    db = get_db()
+    cur = db.cursor()
+    cur.execute("SELECT * FROM game WHERE game_id = %s FOR UPDATE", (game_id,))
+    return cur.fetchone()
+
+
+def commit():
+    get_db().commit()
+
+
+def save_game(game, commit=True):
     """Persist the current in-memory game state back to the database."""
     db = get_db()
     cur = db.cursor()
@@ -53,11 +65,12 @@ def save_game(game):
             game["game_id"],
         ),
     )
-    db.commit()
+    if commit:
+        db.commit()
     return get_game(game["game_id"])
 
 
-def mark_failure_recorded(game_id):
+def mark_failure_recorded(game_id, commit=True):
     """Atomically claim a game's one allowed failure-statistic update.
 
     Returns True only to the request that changed the flag.  This makes
@@ -73,7 +86,8 @@ def mark_failure_recorded(game_id):
         (game_id,),
     )
     recorded = cur.fetchone() is not None
-    db.commit()
+    if commit:
+        db.commit()
     return recorded
 
 

@@ -51,10 +51,11 @@ def start_new_game(user_id=None):
     return game_repository.create_game(starting_pokemon, user_id=user_id)
 
 
-def load_game(game_id):
+def load_game(game_id, for_update=False):
     """Fetch a game row and enrich it with the current masked display word."""
 
-    game = game_repository.get_game(game_id)
+    get_game = game_repository.get_game_for_update if for_update else game_repository.get_game
+    game = get_game(game_id)
     if game:
         game = dict(game)
         game["masked_name"] = get_masked_name(game)
@@ -121,12 +122,14 @@ def load_next_pokemon(game):
     """
     difficulty_bonus = pokemon_repository.get_difficulty_bonus(game["pokedex_number"])
     game["score"] += 100 + difficulty_bonus + game["streak"] * 10 + game["lives"] * 10
-    pokemon_repository.record_solved(game["pokedex_number"])
+    pokemon_repository.record_solved(game["pokedex_number"], commit=False)
     game["streak"] += 1
     game["guessed_letters"] = ""
     game["lives"] = 7
     game["pokedex_number"] = random.randrange(MIN_POKEMON_NUMBER, MAX_POKEMON_NUMBER)
-    return game_repository.save_game(game)
+    saved_game = game_repository.save_game(game, commit=False)
+    game_repository.commit()
+    return saved_game
 
 
 def is_game_owner(game, user_id):
@@ -172,8 +175,9 @@ def get_game_state(game):
         # get_game_state is reached on every page load.  Claim the terminal
         # update atomically so refreshing a game-over page cannot inflate the
         # community failure rate.
-        if game_repository.mark_failure_recorded(game["game_id"]):
-            pokemon_repository.record_failed(game["pokedex_number"])
+        if game_repository.mark_failure_recorded(game["game_id"], commit=False):
+            pokemon_repository.record_failed(game["pokedex_number"], commit=False)
+            game_repository.commit()
 
     message = "It's {}!".format(pokemon["name"])
     return (message, game_repository.get_hi_score(), pokemon["original"])
