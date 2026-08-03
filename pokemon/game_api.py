@@ -4,7 +4,7 @@ from flask import abort, request
 
 from flask_restful import Resource, fields, marshal_with, reqparse
 
-from pokemon import game_logic, game_repository
+from pokemon import game_logic, game_repository, user_repository
 from pokemon.auth import get_current_user
 
 game_fields = dict(
@@ -33,6 +33,18 @@ def parse_guesses():
     if not isinstance(guesses, str) or not re.fullmatch(r"[A-Za-z]{1,26}", guesses):
         abort(400, "Invalid guess. Submit one to 26 letters A-Z.")
     return guesses.upper()
+
+
+def parse_player_name():
+    """Read a bounded guest display name from a JSON request."""
+    payload = request.get_json(silent=True)
+    name = payload.get("name") if isinstance(payload, dict) else None
+    if not isinstance(name, str):
+        abort(400, "A display name is required.")
+    name = name.strip()
+    if not 3 <= len(name) <= 20:
+        abort(400, "Display name must be between 3 and 20 characters.")
+    return name
 
 
 class Game(Resource):
@@ -79,11 +91,16 @@ class Game(Resource):
         if not game["lives"]:
             if game["player"]:
                 raise abort(400, 'Game is over!')
+            if current_user:
+                profile = user_repository.get_user(current_user["id"])
+                if not profile:
+                    raise abort(400, "Set a display name before finalising your score.")
+                game["user_id"] = current_user["id"]
+                game["player"] = profile["display_name"]
             else:
-                self.reqparse.add_argument('name', location='json', type=min_length(3))
-                game["player"] = self.reqparse.parse_args()["name"]
-                game_repository.save_game(game)
-                return game, 201
+                game["player"] = parse_player_name()
+            game_repository.save_game(game)
+            return game, 201
 
         guesses = parse_guesses()
 
