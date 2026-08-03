@@ -11,6 +11,7 @@ from flask import (
 from pokemon import game_logic, game_repository, user_repository, pokemon_repository
 from pokemon.auth import get_current_user
 from pokemon.limits import limiter
+from pokemon.csrf import validate_csrf
 
 bp = Blueprint("play", __name__)
 
@@ -23,9 +24,10 @@ def hi_scores():
     return render_template("pages/hi-scores.html", games=games)
 
 
-@bp.route("/new_game")
+@bp.route("/new_game", methods=["POST"])
 @limiter.limit("10 per minute")
 def new_game():
+    validate_csrf()
     current_user = get_current_user()
     user_id = current_user["id"] if current_user else None
     return redirect(url_for("play.play", game_id=game_logic.start_new_game(user_id=user_id)))
@@ -33,16 +35,17 @@ def new_game():
 
 @bp.route("/cash_out", methods=["POST"])
 def cash_out():
+    validate_csrf()
     game_id = request.args.get("game_id")
     game = game_logic.load_game(game_id, for_update=True)
 
     if not game:
-        return redirect(url_for("play.new_game"))
+        return redirect(url_for("pages.home"))
 
     current_user = get_current_user()
     user_id = current_user["id"] if current_user else None
     if not game_logic.is_game_owner(game, user_id):
-        return redirect(url_for("play.new_game"))
+        return redirect(url_for("pages.home"))
 
     # Only allow cash out on active games with something to show for it
     if not game["lives"] or not game["score"]:
@@ -79,12 +82,12 @@ def play():
     game = game_logic.load_game(game_id, for_update=True)
 
     if not game:
-        return new_game()
+        return redirect(url_for("pages.home"))
 
     current_user = get_current_user()
     user_id = current_user["id"] if current_user else None
     if not game_logic.is_game_owner(game, user_id):
-        return redirect(url_for("play.new_game"))
+        return redirect(url_for("pages.home"))
 
     session["game_id"] = game_id
 
@@ -105,6 +108,7 @@ def play():
             # profile prompt in the template.
 
     if request.method == "POST" and request.form:
+        validate_csrf()
         current_app.logger.debug(f"request.form = {request.form}")
         player = request.form.get("player-name") or ""
 

@@ -34,7 +34,10 @@ async function flushBatch() {
 
     const response = await fetch('/game' + window.location.search, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.content
+        },
         body: JSON.stringify({ "guessed_letters": batch })
     })
     const { masked_name, lives, streak } = await response.json();

@@ -3,6 +3,7 @@ from flask import Blueprint, abort, current_app, make_response, redirect, render
 from pokemon import game_logic
 from pokemon import user_repository
 from pokemon.auth import get_current_user, get_user_from_access_token
+from pokemon.csrf import validate_csrf
 
 bp = Blueprint("pages", __name__)
 
@@ -46,6 +47,7 @@ def auth():
 @bp.route("/auth/session", methods=["POST"])
 def create_auth_session():
     """Verify a short-lived Supabase token before storing it in a secure cookie."""
+    validate_csrf()
     payload = request.get_json(silent=True) or {}
     user = get_user_from_access_token(payload.get("access_token"))
     if not user:
@@ -69,9 +71,11 @@ def create_auth_session():
 
 
 
-@bp.route("/logout")
+@bp.route("/logout", methods=["POST"])
 
 def logout():
+
+    validate_csrf()
 
     response = make_response(redirect(url_for("pages.home")))
 
@@ -89,6 +93,7 @@ def profile():
     error = None
 
     if request.method == "POST":
+        validate_csrf()
         display_name = request.form.get("display_name", "").strip()
         if len(display_name) < 3 or len(display_name) > 20:
             error = "Name must be between 3 and 20 characters."

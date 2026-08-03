@@ -22,11 +22,17 @@
       <a class="button is-info" href="{{ url_for('play.play', game_id=active_game['game_id']) }}">
         Continue your game ({{ active_game['lives'] }} {{ 'life' if active_game['lives'] == 1 else 'lives' }} left)
       </a>
-      <a class="button" href="{{ url_for('play.new_game') }}">Start a new game instead</a>
+      <form method="post" action="{{ url_for('play.new_game') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+        <button class="button" type="submit">Start a new game instead</button>
+      </form>
     </div>
   {% else %}
     <div class="buttons">
-      <a class="button is-info" href="{{ url_for('play.new_game') }}">New game</a>
+      <form method="post" action="{{ url_for('play.new_game') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+        <button class="button is-info" type="submit">New game</button>
+      </form>
     </div>
   {% endif %}
 {% endblock %}
