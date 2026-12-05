@@ -87,15 +87,10 @@ function loadKeyboard() {
         ({ key }) => {
             const allowedCharacters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
             key = key?.toUpperCase()
+            // Only letters count while guessing. (Enter used to submit the
+            // first form on the page, which was the menu's "New game".)
             if (allowedCharacters.includes(key) && !disabledKeys.includes(key)) {
                 handleInput(key)
-            } else if (key === 'ENTER') {
-                const form = document.querySelector('form')
-                if (form) {
-                    form.submit()
-                } else {
-                    location.reload()
-                }
             }
         },
         false

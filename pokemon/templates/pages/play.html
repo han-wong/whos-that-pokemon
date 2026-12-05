@@ -1,5 +1,12 @@
 {% extends 'base.html' %}
 
+{# Quitting is offered while guessing, once there's a score to save. The
+   menu (navigation) shows it too, so it's always one tap away. #}
+{% if lives and '_' in masked_name and score > 0 %}
+  {% set quit_url = url_for('play.cash_out', game_id=request.args.get('game_id', '')) %}
+  {% set quit_score = score %}
+{% endif %}
+
 {% block content %}
 <div class="play-layout">
 <div class="play-visual">
@@ -50,8 +57,8 @@
         <button class="btn key size-10 p-0 min-[400px]:size-11" id="{{ 'btn' + c }}" onclick="input(this);" value="{{ c }}" aria-label="{{ c }}">{{ c }}</button>
       {% endfor %}
     </div>
-    {% if score > 0 %}
-      <form method="post" action="{{ url_for('play.cash_out', game_id=request.args.get('game_id', '')) }}">
+    {% if quit_url %}
+      <form method="post" action="{{ quit_url }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
         <button type="submit" class="btn btn-sm btn-outline btn-accent"
                 onclick="return confirm('End game and save your score of {{ score }}?')">Quit and save score</button>
