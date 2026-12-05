@@ -41,6 +41,7 @@ async function flushBatch() {
 
     if (lives) {
         document.getElementById('masked-name').textContent = masked_name;
+        renderMaskedNameForScreenReaders(masked_name);
         if (!masked_name.includes('_')) {
             location.reload();
             return
@@ -102,8 +103,19 @@ function loadKeyboard() {
 }
 
 function renderLives(lives) {
-    length = parseInt(lives, 10)
+    const length = parseInt(lives, 10)
     document.getElementById('lives').textContent = Array.from({ length }, (x) => '♥').join('')
+    const spoken = document.getElementById('lives-sr')
+    if (spoken) spoken.textContent = `${length} ${length === 1 ? 'life' : 'lives'} left`
+}
+
+// Screen readers would read the hidden name as "underscore underscore E";
+// say "5 letters: blank, blank, blank, E, blank" instead.
+function renderMaskedNameForScreenReaders(maskedName) {
+    const spoken = document.getElementById('masked-name-sr')
+    if (!spoken) return
+    const letters = maskedName.split(' ').filter(Boolean)
+    spoken.textContent = `${letters.length} letters: ` + letters.map((c) => (c === '_' ? 'blank' : c)).join(', ')
 }
 
 function renderStreak(streak) {

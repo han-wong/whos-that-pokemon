@@ -108,6 +108,15 @@
 
 }
 
+/* Menu items show a clear ring when reached with the keyboard (WCAG 2.4.7).
+   Outside any layer, so it wins over daisyUI's menu styles. */
+.menu a:focus-visible,
+.menu button:focus-visible,
+.dropdown > summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 /* Pokémon entrance and reveal ------------------------------------------- */
 
 @layer components {
@@ -123,7 +132,9 @@
     position: absolute;
     inset: -25%;
     background: url("wow_1.png") center / cover no-repeat;
-    animation: poke-rays-turn 40s linear infinite;
+    /* Turns a little and settles: motion that runs on its own for more
+       than 5 seconds would need a pause control (WCAG 2.2.2). */
+    animation: poke-rays-turn 4.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .pokemon-figure {
@@ -181,7 +192,8 @@
 }
 
 @keyframes poke-rays-turn {
-  to { transform: rotate(360deg); }
+  from { transform: rotate(-40deg); }
+  to   { transform: rotate(0deg); }
 }
 
 @keyframes poke-swoop-in {

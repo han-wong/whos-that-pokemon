@@ -4,7 +4,8 @@
 <div class="grid grid-cols-4 gap-2 text-center" id="score-board">
   <div>
     <p class="text-[0.7rem] font-medium tracking-widest text-info/70 uppercase">Life</p>
-    <p class="font-mono text-lg text-error" id="lives" aria-label="Lives left">{{ lives }}</p>
+    <p class="font-mono text-lg text-error" id="lives" aria-hidden="true">{{ lives }}</p>
+    <p class="sr-only" id="lives-sr">{{ lives }} {{ 'life' if lives == 1 else 'lives' }} left</p>
   </div>
   <div>
     <p class="text-[0.7rem] font-medium tracking-widest text-info/70 uppercase">Streak</p>
@@ -31,7 +32,9 @@
   <h1 class="min-h-8 font-mono text-xl font-semibold" id="message">{{ message }}</h1>
 
   {% if lives and '_' in masked_name %}
-    <p class="masked-name font-mono whitespace-pre" id="masked-name" aria-live="polite">{{ masked_name }}</p>
+    <p class="masked-name font-mono whitespace-pre" id="masked-name" aria-hidden="true">{{ masked_name }}</p>
+    {% set letters = masked_name.split(' ') | reject('equalto', '') | list %}
+    <p class="sr-only" id="masked-name-sr" aria-live="polite">{{ letters | length }} letters: {{ letters | map('replace', '_', 'blank') | join(', ') }}</p>
   {% elif not lives %}
     <p class="font-mono text-2xl tracking-widest text-error">GAME OVER</p>
   {% endif %}
