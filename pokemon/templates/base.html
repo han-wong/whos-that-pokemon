@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token }}" />
     <title>{% block title %}{% endblock %}{% if self.title() | trim %} · {% endif %}Who's That Pokémon?</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}" />
-    <script src="{{ url_for('static', filename='nav.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='site.js') }}" defer></script>
   </head>
   <body class="pokedex-page flex min-h-dvh flex-col text-base-content antialiased">
     {% include '_navigation.html' %}

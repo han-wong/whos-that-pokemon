@@ -4,7 +4,11 @@
 {% block content %}
   <h1 class="font-mono text-2xl font-semibold">Log in or sign up</h1>
   <p class="mt-1 text-sm text-base-content/70">Save your scores under your own name.</p>
-  <div class="mt-5 flex flex-col gap-3">
+  <div class="mt-5 flex flex-col gap-3" id="auth-form"
+       data-supabase-url="{{ config['SUPABASE_URL'] }}"
+       data-supabase-key="{{ config['SUPABASE_ANON_KEY'] }}"
+       data-session-url="{{ url_for('pages.create_auth_session') }}"
+       data-done-url="{{ url_for('pages.home') }}">
     <label class="flex flex-col gap-1" for="auth-email">
       <span class="text-sm">Email</span>
       <input class="input w-full" id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" />
@@ -20,68 +24,9 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const supabaseClient = supabase.createClient(
-      "{{ config['SUPABASE_URL'] }}",
-      "{{ config['SUPABASE_ANON_KEY'] }}",
-      { auth: { persistSession: false, autoRefreshToken: false } }
-    );
-
-    async function establishServerSession(session) {
-      const response = await fetch("{{ url_for('pages.create_auth_session') }}", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content
-        },
-        body: JSON.stringify({ access_token: session.access_token })
-      });
-      if (!response.ok) {
-        throw new Error("Unable to establish a secure session.");
-      }
-    }
-
-    function showMessage(text) {
-      document.getElementById("auth-message").textContent = text;
-    }
-
-    document.getElementById("auth-login").addEventListener("click", async () => {
-      const email = document.getElementById("auth-email").value;
-      const password = document.getElementById("auth-password").value;
-      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-      if (error) {
-        showMessage(error.message);
-        return;
-      }
-      try {
-        await establishServerSession(data.session);
-      } catch (error) {
-        showMessage(error.message);
-        return;
-      }
-      window.location.href = "{{ url_for('pages.home') }}";
-    });
-
-    document.getElementById("auth-signup").addEventListener("click", async () => {
-      const email = document.getElementById("auth-email").value;
-      const password = document.getElementById("auth-password").value;
-      const { data, error } = await supabaseClient.auth.signUp({ email, password });
-      if (error) {
-        showMessage(error.message);
-        return;
-      }
-      if (data.session) {
-        try {
-          await establishServerSession(data.session);
-        } catch (error) {
-          showMessage(error.message);
-          return;
-        }
-        window.location.href = "{{ url_for('pages.home') }}";
-      } else {
-        showMessage("Check your email to confirm your account, then log in.");
-      }
-    });
-  </script>
+  {# Supabase's login library is served from this site (pinned in
+     package.json, copied by npm run vendor), not from a CDN: it runs on the
+     page where people type their password. #}
+  <script src="{{ url_for('static', filename='vendor/supabase.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='auth.js') }}" defer></script>
 {% endblock %}

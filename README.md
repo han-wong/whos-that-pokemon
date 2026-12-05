@@ -77,3 +77,8 @@ After changing a template's classes or `assets/app.css`, rebuild it:
 
 - `npm install` (once)
 - `npm run build:css`, or `npm run watch:css` while you work
+
+## Security headers and scripts
+Every response carries a Content-Security-Policy (`pokemon/security_headers.py`): only this site's own scripts, styles and images, browser requests only to this site and Supabase, and no framing by other sites. So templates have no inline `<script>` blocks or `onclick` handlers. Put code in `public/static/*.js`; for a submit button that should ask first, add `data-confirm="Question?"` (handled in `site.js`).
+
+Supabase's login library is served from this site, not a CDN, because it runs on the page where people type their password. It's pinned in `package.json`. To update it: change the version, run `npm install`, then `npm run vendor`, and commit `public/static/vendor/supabase.js`.

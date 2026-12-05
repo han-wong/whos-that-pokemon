@@ -33,5 +33,42 @@ def test_static_files_are_served_from_public(monkeypatch):
 
     client = create_app().test_client()
 
-    for filename in ["app.css", "play.js", "nav.js", "wow_1.png", "bg.png"]:
+    for filename in ["app.css", "play.js", "site.js", "auth.js", "vendor/supabase.js", "wow_1.png", "bg.png"]:
         assert client.get(f"/static/{filename}").status_code == 200, filename
+
+
+def test_responses_carry_security_headers(monkeypatch):
+    setup_valid_env(monkeypatch)
+    monkeypatch.setattr("pokemon.database._ensure_db", lambda: None)
+
+    response = create_app().test_client().get("/auth")
+
+    csp = response.headers["Content-Security-Policy"]
+    assert "script-src 'self'" in csp
+    assert "frame-ancestors 'none'" in csp
+    assert "connect-src 'self' https://example.supabase.co" in csp
+    assert response.headers["X-Frame-Options"] == "DENY"
+    assert response.headers["X-Content-Type-Options"] == "nosniff"
+    assert response.headers["Referrer-Policy"] == "strict-origin-when-cross-origin"
+
+
+def test_login_page_loads_no_third_party_scripts(monkeypatch):
+    setup_valid_env(monkeypatch)
+    monkeypatch.setattr("pokemon.database._ensure_db", lambda: None)
+
+    html = create_app().test_client().get("/auth").get_data(as_text=True)
+
+    assert "cdn.jsdelivr.net" not in html
+    assert "<script>" not in html
+    assert "onclick=" not in html
+
+
+def test_session_cookie_is_secure_outside_development(monkeypatch):
+    setup_valid_env(monkeypatch)
+    monkeypatch.setenv("FLASK_ENVIRONMENT", "Production")
+    monkeypatch.setattr("pokemon.database._ensure_db", lambda: None)
+
+    app = create_app()
+
+    assert app.config["SESSION_COOKIE_SECURE"] is True
+    assert app.config["SESSION_COOKIE_HTTPONLY"] is True

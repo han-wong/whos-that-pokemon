@@ -126,7 +126,16 @@ function renderStreak(streak) {
     document.getElementById('streak').textContent = parseInt(streak, 10)
 }
 
+// Letter keys on screen; wired here because the Content-Security-Policy
+// doesn't allow inline onclick handlers.
+function wireLetterKeys() {
+    document.querySelectorAll('button.key').forEach((key) => {
+        key.addEventListener('click', () => input(key))
+    })
+}
+
 function start() {
+    wireLetterKeys()
     if (!gameIsOngoing() && !gameIsOver()) {
         setTimeout(() => {
             location.reload()

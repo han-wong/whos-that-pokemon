@@ -12,7 +12,7 @@
         <form method="post" action="{{ quit_url }}" class="p-0">
           <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
           <button type="submit" class="menu-form-button px-3 py-1.5"
-                  onclick="return confirm('End game and save your score of {{ quit_score }}?')">Quit and save score</button>
+                  data-confirm="End game and save your score of {{ quit_score }}?">Quit and save score</button>
         </form>
       </li>
     {% endif %}
@@ -45,7 +45,7 @@
 {# Phones, upright or on their side: a floating Poké Ball button that opens the
    menu above it. A native popover closes on a tap outside or Esc, and tells
    screen readers whether it's open. The ball can be dragged to another
-   spot (nav.js); it sticks to the nearest side and is remembered. #}
+   spot (site.js); it sticks to the nearest side and is remembered. #}
 <button class="poke-fab framed:hidden" type="button" popovertarget="fab-menu" aria-label="Menu"></button>
 <nav id="fab-menu" popover class="poke-fab-menu" aria-label="Main">
   {{ nav_items('menu w-52 gap-1 p-2') }}
