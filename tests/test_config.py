@@ -25,3 +25,13 @@ def test_create_app_rejects_invalid_urls(monkeypatch):
 
     with pytest.raises(RuntimeError, match="SUPABASE_URL must be a valid URL"):
         create_app()
+
+
+def test_static_files_are_served_from_public(monkeypatch):
+    setup_valid_env(monkeypatch)
+    monkeypatch.setattr("pokemon.database._ensure_db", lambda: None)
+
+    client = create_app().test_client()
+
+    for filename in ["style.css", "base.js", "play.js", "wow_1.png", "bg.png"]:
+        assert client.get(f"/static/{filename}").status_code == 200, filename

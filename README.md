@@ -50,3 +50,22 @@ trigger it manually:
 
 ## For production use:
 - `python -m gunicorn "pokemon:create_app()" -w 1 --log-file - --bind 0.0.0.0:$PORT`
+## Deploying to Vercel
+The app runs on Vercel as a single Python function in Frankfurt (`fra1`, next to the Supabase database).
+
+- `app.py` is the entrypoint Vercel looks for. It calls `create_app()`.
+- `vercel.json` sets the region and the function's 30 s time limit.
+- `.python-version` pins Python 3.14.
+- Static files live in `public/static/`, which Vercel serves from its CDN. Flask serves the same folder locally.
+
+Set these environment variables in the Vercel project:
+
+| Variable | Value |
+|---|---|
+| `FLASK_DATABASE_URL` | Supabase **transaction** pooler URL (port **6543**), which suits short-lived serverless connections |
+| `FLASK_SECRET_KEY` | A long random string |
+| `FLASK_SUPABASE_URL` | Your Supabase project URL |
+| `FLASK_SUPABASE_ANON_KEY` | Your Supabase anon/public key |
+| `FLASK_ENVIRONMENT` | `Production` (makes the login cookie `Secure`) |
+
+Rate limiting (Flask-Limiter) keeps its counters in memory, so on Vercel each function instance counts separately. That's fine for a hobby game. Use a shared store such as Redis via `FLASK_RATELIMIT_STORAGE_URI` if it ever matters.

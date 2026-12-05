@@ -1,0 +1,7 @@
+tests/
+docs/
+.vscode/
+render.yaml
+start.sh
+requirements-dev.txt
+pytest.ini
