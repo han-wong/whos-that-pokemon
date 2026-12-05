@@ -22,18 +22,21 @@
   </ul>
 {% endmacro %}
 
-<nav class="navbar border-b-4 border-[#7a0000] bg-secondary px-3 text-secondary-content phone-landscape:min-h-11 phone-landscape:py-0">
+{# Wide screens: the red menu bar. #}
+<nav class="navbar hidden border-b-4 border-[#7a0000] bg-secondary px-3 text-secondary-content framed:flex" aria-label="Main">
   <div class="mx-auto flex w-full max-w-4xl items-center">
     <a class="flex flex-1 items-center gap-3 font-mono text-lg font-semibold" href="{{ url_for('pages.home') }}">
       <span class="pokedex-lens" aria-hidden="true"></span>
       <span>Who's That Pokémon?</span>
     </a>
-    {{ nav_items('menu menu-horizontal nav-buttons hidden gap-2 framed:flex') }}
-    <details class="dropdown dropdown-end framed:hidden">
-      <summary class="btn btn-square nav-menu-button" aria-label="Menu">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
-      </summary>
-      {{ nav_items('menu dropdown-content z-10 mt-2 w-48 rounded-box bg-base-100 p-2 text-base-content shadow-lg') }}
-    </details>
+    {{ nav_items('menu menu-horizontal nav-buttons gap-2') }}
   </div>
+</nav>
+
+{# Phones, upright or on their side: a floating Poké Ball button that opens the
+   menu above it. A native popover closes on a tap outside or Esc, and tells
+   screen readers whether it's open. #}
+<button class="poke-fab framed:hidden" type="button" popovertarget="fab-menu" aria-label="Menu"></button>
+<nav id="fab-menu" popover class="poke-fab-menu" aria-label="Main">
+  {{ nav_items('menu w-52 gap-1 p-2') }}
 </nav>
