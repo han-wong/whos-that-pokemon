@@ -45,6 +45,12 @@
   --noise: 0;
 }
 
+/* A rotated phone is wider than 640px but short: it should not get the
+   framed desktop card. "framed" means wide and tall enough for the card;
+   "phone-landscape" is a phone on its side. */
+@custom-variant framed (@media (min-width: 640px) and (min-height: 501px));
+@custom-variant phone-landscape (@media (orientation: landscape) and (max-height: 500px));
+
 @theme {
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
@@ -79,7 +85,7 @@
 
   /* From 640px the screen is a framed card on the red case. On phones it
      fills the page below the menu bar, with no frame. */
-  @media (min-width: 640px) {
+  @media (min-width: 640px) and (min-height: 501px) {
     .pokedex-screen {
       border: 6px solid var(--color-neutral);
       box-shadow:
@@ -93,6 +99,44 @@
   .key {
     font-family: var(--font-mono);
     font-size: 1.05rem;
+  }
+
+  /* The Pokémon area is square and shrinks with the screen height, so on
+     a phone the whole game fits without scrolling. --stage-reserve is the
+     height of everything else on the play page; at most 350px wide. */
+  .pokemon-stage {
+    --stage-reserve: 30.5rem;
+    width: min(100%, 350px, max(8.5rem, 100dvh - var(--stage-reserve)));
+    aspect-ratio: 1 / 1;
+  }
+
+  /* From 400px wide the letter keys are larger, so reserve a little more. */
+  @media (min-width: 400px) {
+    .pokemon-stage {
+      --stage-reserve: 31rem;
+    }
+  }
+
+  /* The framed desktop card has more around it, so it reserves more. */
+  @media (min-width: 640px) and (min-height: 501px) {
+    .pokemon-stage {
+      width: min(100%, 350px, max(15rem, 100dvh - 38.5rem));
+    }
+  }
+
+  /* Phone on its side: Pokémon and score on the left, name and letters on
+     the right, so nothing scrolls. */
+  @media (orientation: landscape) and (max-height: 500px) {
+    .play-layout {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .pokemon-stage {
+      width: min(38vw, max(7rem, 100dvh - 10.5rem));
+    }
   }
 
   /* The hidden name: shrinks with the screen so a 12-letter name still

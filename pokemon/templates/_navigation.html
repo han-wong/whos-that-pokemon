@@ -22,14 +22,14 @@
   </ul>
 {% endmacro %}
 
-<nav class="navbar border-b-4 border-[#7a0000] bg-secondary px-3 text-secondary-content">
+<nav class="navbar border-b-4 border-[#7a0000] bg-secondary px-3 text-secondary-content phone-landscape:min-h-11 phone-landscape:py-0">
   <div class="mx-auto flex w-full max-w-4xl items-center">
     <a class="flex flex-1 items-center gap-3 font-mono text-lg font-semibold" href="{{ url_for('pages.home') }}">
       <span class="pokedex-lens" aria-hidden="true"></span>
       <span>Who's That Pokémon?</span>
     </a>
-    {{ nav_items('menu menu-horizontal nav-buttons hidden gap-2 sm:flex') }}
-    <details class="dropdown dropdown-end sm:hidden">
+    {{ nav_items('menu menu-horizontal nav-buttons hidden gap-2 framed:flex') }}
+    <details class="dropdown dropdown-end framed:hidden">
       <summary class="btn btn-square nav-menu-button" aria-label="Menu">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
       </summary>
