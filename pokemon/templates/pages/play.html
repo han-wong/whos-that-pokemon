@@ -4,7 +4,8 @@
 <div class="grid grid-cols-4 gap-2 text-center" id="score-board">
   <div>
     <p class="text-[0.7rem] font-medium tracking-widest text-info/70 uppercase">Life</p>
-    <p class="font-mono text-lg text-error" id="lives" aria-hidden="true">{{ lives }}</p>
+    {% set max_lives = 7 %}
+    <p class="font-mono text-lg tracking-tight text-error" id="lives" data-lives="{{ lives }}" data-max-lives="{{ max_lives }}" aria-hidden="true">{% for i in range(max_lives) %}<span class="{{ 'heart-full' if i < lives else 'heart-lost' }}">{{ '♥' if i < lives else '♡' }}</span>{% endfor %}</p>
     <p class="sr-only" id="lives-sr">{{ lives }} {{ 'life' if lives == 1 else 'lives' }} left</p>
   </div>
   <div>

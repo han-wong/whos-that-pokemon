@@ -9,7 +9,7 @@ function gameIsOngoing() {
 }
 
 function gameIsOver() {
-    const lives = document.getElementById('lives').textContent
+    const lives = document.getElementById('lives').dataset.lives
     return lives === "0" || !lives
 }
 
@@ -102,11 +102,20 @@ function loadKeyboard() {
     );
 }
 
+// Draws every life as a heart: filled for lives left, hollow for lives lost.
 function renderLives(lives) {
-    const length = parseInt(lives, 10)
-    document.getElementById('lives').textContent = Array.from({ length }, (x) => '♥').join('')
+    const element = document.getElementById('lives')
+    const left = parseInt(lives, 10)
+    const max = parseInt(element.dataset.maxLives, 10) || left
+    element.dataset.lives = left
+    element.replaceChildren(...Array.from({ length: max }, (_, i) => {
+        const heart = document.createElement('span')
+        heart.className = i < left ? 'heart-full' : 'heart-lost'
+        heart.textContent = i < left ? '♥' : '♡'
+        return heart
+    }))
     const spoken = document.getElementById('lives-sr')
-    if (spoken) spoken.textContent = `${length} ${length === 1 ? 'life' : 'lives'} left`
+    if (spoken) spoken.textContent = `${left} ${left === 1 ? 'life' : 'lives'} left`
 }
 
 // Screen readers would read the hidden name as "underscore underscore E";
@@ -128,7 +137,7 @@ function start() {
             location.reload()
         }, 3000);
     }
-    renderLives(document.getElementById('lives').textContent)
+    renderLives(document.getElementById('lives').dataset.lives)
     loadGuesses()
     document.documentElement.scroll({ top: document.body.scrollHeight })
 }

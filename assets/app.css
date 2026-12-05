@@ -150,6 +150,11 @@
   border: 1px solid rgb(238 241 248 / 0.18);
 }
 
+/* Lost lives stay as hollow, dimmer hearts. */
+.heart-lost {
+  opacity: 0.55;
+}
+
 /* Menu items show a clear ring when reached with the keyboard (WCAG 2.4.7).
    Outside any layer, so it wins over daisyUI's menu styles. */
 .menu a:focus-visible,
