@@ -5,9 +5,9 @@
   <h1 class="font-mono text-2xl font-semibold">Who's That Pokémon?</h1>
   <div class="mt-3 flex flex-col gap-3 text-base-content/90">
     <p>
-      Guess the Pokémon from its silhouette, one letter at a time. You get seven hearts for each
-      Pokémon, and every wrong letter costs one. Name it and you're on to the next. Short names,
-      hearts left and a long run earn extra points. How many can you solve in a row?
+      Guess the Pokémon from its silhouette: spell its name letter by letter, or pick it from five.
+      Every wrong guess costs a heart. Name it and you're on to the next. How many can you solve
+      in a row?
     </p>
     <p>
       I'm Han, a systems developer in Sweden. My kids love Pokémon, so I built this game for them,
@@ -20,20 +20,30 @@
     </p>
   </div>
 
-  <div class="mt-6 flex flex-wrap gap-3">
-    {% if active_game %}
+  {% if active_game %}
+    <div class="mt-6">
       <a class="btn btn-primary" href="{{ url_for('play.play', game_id=active_game['game_id']) }}">
         Continue your game ({{ active_game['lives'] }} {{ 'life' if active_game['lives'] == 1 else 'lives' }} left)
       </a>
-      <form method="post" action="{{ url_for('play.new_game') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
-        <button class="btn btn-ghost" type="submit">Start a new game instead</button>
-      </form>
-    {% else %}
-      <form method="post" action="{{ url_for('play.new_game') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
-        <button class="btn btn-primary" type="submit">New game</button>
-      </form>
-    {% endif %}
+    </div>
+  {% endif %}
+
+  {# The two game modes. #}
+  <h2 class="mt-6 font-mono text-lg font-semibold">{{ 'Or start a new game' if active_game else 'Choose a game' }}</h2>
+  <div class="mt-3 grid gap-3 min-[480px]:grid-cols-2">
+    <form method="post" action="{{ url_for('play.new_game') }}" class="flex flex-col gap-2 rounded-box bg-base-200 p-4">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <input type="hidden" name="mode" value="letters" />
+      <p class="font-semibold">Spell it</p>
+      <p class="text-sm text-base-content/70">Guess letter by letter. Seven hearts for each Pokémon.</p>
+      <button class="btn btn-primary mt-auto" type="submit">Play Spell it</button>
+    </form>
+    <form method="post" action="{{ url_for('play.new_game') }}" class="flex flex-col gap-2 rounded-box bg-base-200 p-4">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <input type="hidden" name="mode" value="choices" />
+      <p class="font-semibold">Pick from 5</p>
+      <p class="text-sm text-base-content/70">Pick the right name from five. Five hearts for the whole game.</p>
+      <button class="btn btn-primary mt-auto" type="submit">Play Pick from 5</button>
+    </form>
   </div>
 {% endblock %}

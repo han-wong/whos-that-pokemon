@@ -94,7 +94,7 @@ def test_game_over_records_failure_only_once(app_context, monkeypatch):
         "record_failed",
         lambda pokedex_number, **kwargs: failures.append(pokedex_number),
     )
-    monkeypatch.setattr(game_repository, "get_hi_score", lambda: 0)
+    monkeypatch.setattr(game_repository, "get_hi_score", lambda mode="letters": 0)
 
     game_logic.get_game_state(game)
     game_logic.get_game_state(game)

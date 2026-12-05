@@ -3,7 +3,12 @@
 
 {% block content %}
 <h1 class="font-mono text-2xl font-semibold">Hi-scores</h1>
-<p class="mt-1 text-sm text-base-content/70">Top 10 players, best score per player</p>
+{# One list per game mode: picking from five is easier than spelling. #}
+<nav class="tabs tabs-box mt-3 w-fit" aria-label="Game mode">
+  <a class="tab {{ 'tab-active' if mode != 'choices' }}" href="{{ url_for('play.hi_scores', mode='letters') }}"{% if mode != 'choices' %} aria-current="page"{% endif %}>Spell it</a>
+  <a class="tab {{ 'tab-active' if mode == 'choices' }}" href="{{ url_for('play.hi_scores', mode='choices') }}"{% if mode == 'choices' %} aria-current="page"{% endif %}>Pick from 5</a>
+</nav>
+<p class="mt-2 text-sm text-base-content/70">Top 10 players, best score per player</p>
 <div class="mt-4 overflow-x-auto">
   <table class="table table-zebra">
     <thead>
