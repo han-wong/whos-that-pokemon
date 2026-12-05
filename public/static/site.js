@@ -1,3 +1,13 @@
+// Shared page behaviour, loaded on every page.
+
+// A submit button with data-confirm asks before its form is sent. (Inline
+// onclick handlers would need the Content-Security-Policy to allow inline
+// scripts.)
+document.addEventListener('submit', (event) => {
+    const message = event.submitter?.dataset.confirm
+    if (message && !window.confirm(message)) event.preventDefault()
+})
+
 // The floating Poké Ball menu button on phones.
 // Drag it anywhere; when you let go it sticks to the nearest side of the
 // screen, and the spot is remembered for next time. A tap (no drag) opens

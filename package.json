@@ -1,11 +1,13 @@
 {
   "private": true,
-  "description": "Builds public/static/app.css from assets/app.css with Tailwind CSS and daisyUI. The built file is committed, so deploys need no Node step.",
+  "description": "Builds public/static/app.css (Tailwind CSS + daisyUI) and copies the pinned Supabase login library to public/static/vendor. The built files are committed, so deploys need no Node step.",
   "scripts": {
     "build:css": "tailwindcss -i assets/app.css -o public/static/app.css --minify",
-    "watch:css": "tailwindcss -i assets/app.css -o public/static/app.css --watch"
+    "watch:css": "tailwindcss -i assets/app.css -o public/static/app.css --watch",
+    "vendor": "cp node_modules/@supabase/supabase-js/dist/umd/supabase.js public/static/vendor/supabase.js"
   },
   "devDependencies": {
+    "@supabase/supabase-js": "2.120.0",
     "@tailwindcss/cli": "^4",
     "daisyui": "^5",
     "tailwindcss": "^4"

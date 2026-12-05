@@ -54,14 +54,14 @@
   {% if lives and '_' in masked_name %}
     <div class="flex max-w-sm flex-wrap justify-center gap-1.5 phone-landscape:max-w-[32rem]" role="group" aria-label="Letters">
       {% for c in alphabet %}
-        <button class="btn key size-10 p-0 min-[400px]:size-11" id="{{ 'btn' + c }}" onclick="input(this);" value="{{ c }}" aria-label="{{ c }}">{{ c }}</button>
+        <button class="btn key size-10 p-0 min-[400px]:size-11" id="{{ 'btn' + c }}" value="{{ c }}" aria-label="{{ c }}">{{ c }}</button>
       {% endfor %}
     </div>
     {% if quit_url %}
       <form method="post" action="{{ quit_url }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
         <button type="submit" class="btn btn-sm btn-outline btn-accent"
-                onclick="return confirm('End game and save your score of {{ score }}?')">Quit and save score</button>
+                data-confirm="End game and save your score of {{ score }}?">Quit and save score</button>
       </form>
     {% endif %}
   {% elif not lives and not player %}

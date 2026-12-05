@@ -1,3 +1,5 @@
+import os
+
 from dotenv import load_dotenv
 from flask import Flask
 from flask_restful import Api
@@ -11,6 +13,7 @@ from pokemon import game_api as api_module
 from pokemon.game_api import Game
 from pokemon import auth
 from pokemon import csrf
+from pokemon import security_headers
 from pokemon.limits import limiter
 from urllib.parse import urlparse
 
@@ -56,6 +59,14 @@ def create_app():
     app.config.setdefault("MAX_CONTENT_LENGTH", 16 * 1024)
     app.config.setdefault("RATELIMIT_STORAGE_URI", "memory://")
     _validate_config(app)
+    # Flask's own session cookie (CSRF token, current game): HTTPS-only
+    # outside development, never readable by page scripts.
+    # (Flask's defaults already exist, so setdefault wouldn't apply; set
+    # them unless FLASK_SESSION_COOKIE_* says otherwise.)
+    if "FLASK_SESSION_COOKIE_SECURE" not in os.environ:
+        app.config["SESSION_COOKIE_SECURE"] = app.config.get("ENVIRONMENT") != "Development"
+    if "FLASK_SESSION_COOKIE_SAMESITE" not in os.environ:
+        app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
     app.logger.setLevel(
         "DEBUG" if app.config.get("ENVIRONMENT") == "Development" else "INFO"
     )
@@ -65,6 +76,7 @@ def create_app():
     app.register_blueprint(pages.bp)
     app.register_blueprint(play.bp)
     app.register_error_handler(404, errors.page_not_found)
+    app.after_request(security_headers.add_security_headers)
     app.context_processor(auth.inject_current_user)
     app.context_processor(csrf.inject_csrf_token)
     app.logger.debug(f"Current Environment: {app.config.get('ENVIRONMENT')}")
