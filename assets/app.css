@@ -247,7 +247,8 @@
 /* Letter keys are mid-blue keycaps with white letters on the dark
    screen. Used letters fade to a dim outline, so you can still see which
    ones you tried. */
-.btn.key {
+.btn.key,
+.btn.choice {
   background-color: #46588a;
   color: #ffffff;
   border: 0;
@@ -255,19 +256,27 @@
   box-shadow: none;
 }
 
-.btn.key:hover {
+.btn.key:hover,
+.btn.choice:hover {
   background-color: #55689c;
 }
 
-.btn.key:active {
+.btn.key:active,
+.btn.choice:active {
   border-bottom-width: 1px;
   translate: 0 1px;
 }
 
-.btn.key:disabled {
+.btn.key:disabled,
+.btn.choice:disabled {
   background-color: transparent;
   color: rgb(238 241 248 / 0.4);
   border: 1px solid rgb(238 241 248 / 0.18);
+}
+
+/* A wrong pick is also struck through, so it doesn't rely on colour. */
+.btn.choice:disabled {
+  text-decoration: line-through;
 }
 
 /* Lost lives stay as hollow, dimmer hearts. */
@@ -386,4 +395,11 @@
   55%  { transform: scale(0.94); }
   75%  { transform: scale(1.04); }
   100% { transform: scale(1); }
+}
+
+/* The inactive tab on the hi-score page: daisyUI dims it below the WCAG
+   contrast minimum on this dark screen. */
+.tabs .tab:not(.tab-active) {
+  color: #c9d0e3;
+  opacity: 1;
 }

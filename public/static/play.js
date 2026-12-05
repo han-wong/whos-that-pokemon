@@ -5,6 +5,8 @@ function disableInput(key) {
 }
 
 function gameIsOngoing() {
+    // "Pick from 5" shows its choices only while the round is in play.
+    if (document.getElementById('choices')) return true
     return document.getElementById('masked-name')?.textContent.includes('_')
 }
 
@@ -134,7 +136,47 @@ function wireLetterKeys() {
     })
 }
 
+// "Pick from 5": send a pick in the background. A wrong pick greys out that
+// name and takes a heart without reloading; a right one (or the last heart
+// going) reloads to show the reveal or game over. Without JavaScript the
+// form simply posts and the page reloads.
+function wireChoices(form) {
+    let busy = false
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault()
+        const button = event.submitter
+        if (busy || !button || button.disabled) return
+        busy = true
+        const data = new FormData(form)
+        data.set('pokedex_number', button.value)
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: data,
+                headers: { Accept: 'application/json' },
+            })
+            const { result, lives } = await response.json()
+            if (result === 'wrong') {
+                button.disabled = true
+                button.setAttribute('aria-label', `${button.textContent.trim()}, wrong`)
+                renderLives(lives)
+                busy = false
+                return
+            }
+        } catch (error) {
+            // Fall through to a reload, which shows the game as the server has it.
+        }
+        location.reload()
+    })
+}
+
 function start() {
+    const choices = document.getElementById('choices')
+    if (choices) {
+        wireChoices(choices)
+        renderLives(document.getElementById('lives').dataset.lives)
+        return
+    }
     wireLetterKeys()
     if (!gameIsOngoing() && !gameIsOver()) {
         setTimeout(() => {

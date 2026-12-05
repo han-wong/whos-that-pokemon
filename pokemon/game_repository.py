@@ -5,15 +5,15 @@ from flask import current_app
 from pokemon.database import get_db
 
 
-def create_game(pokedex_number, user_id=None):
+def create_game(pokedex_number, user_id=None, mode="letters", lives=7, choices=""):
     """Insert a new game row for the given starting Pokemon and return its game_id."""
     game_id = os.urandom(10).hex()
     db = get_db()
     cur = db.cursor()
     cur.execute(
-        "INSERT INTO game (game_id, guessed_letters, lives, pokedex_number, score, streak, user_id) "
-        "VALUES (%s, %s, %s, %s, %s, %s, %s)",
-        (game_id, "", 7, pokedex_number, 0, 0, user_id),
+        "INSERT INTO game (game_id, guessed_letters, lives, pokedex_number, score, streak, user_id, mode, choices) "
+        "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)",
+        (game_id, "", lives, pokedex_number, 0, 0, user_id, mode, choices),
     )
     db.commit()
     return game_id
@@ -52,7 +52,9 @@ def save_game(game, commit=True):
                  pokedex_number = %s,
                  score = %s,
                  streak = %s,
-                 user_id = %s
+                 user_id = %s,
+                 choices = %s,
+                 wrong_picks = %s
              WHERE game_id = %s""",
         (
             game["guessed_letters"],
@@ -62,6 +64,8 @@ def save_game(game, commit=True):
             game["score"],
             game["streak"],
             game.get("user_id"),
+            game.get("choices", ""),
+            game.get("wrong_picks", ""),
             game["game_id"],
         ),
     )
@@ -91,8 +95,8 @@ def mark_failure_recorded(game_id, commit=True):
     return recorded
 
 
-def get_games_by_score():
-    """Top 10 players by their best score.
+def get_games_by_score(mode="letters"):
+    """Top 10 players by their best score in one game mode.
 
     Each player appears at most once — their highest score is used.
     For logged-in users the current display_name from app_user is shown,
@@ -109,18 +113,20 @@ def get_games_by_score():
            LEFT JOIN app_user u ON u.user_id = g.user_id
            WHERE (g.player IS NOT NULL OR g.user_id IS NOT NULL)
              AND g.score != 0
+             AND g.mode = %s
            GROUP BY COALESCE(u.display_name, g.player)
            ORDER BY score DESC
-           LIMIT 10"""
+           LIMIT 10""",
+        (mode,),
     )
     return cur.fetchall()
 
 
-def get_hi_score():
-    """The single highest score across all games, or 0 if none yet."""
+def get_hi_score(mode="letters"):
+    """The single highest score in one game mode, or 0 if none yet."""
     db = get_db()
     cur = db.cursor()
-    cur.execute("SELECT max(score) FROM game;")
+    cur.execute("SELECT max(score) FROM game WHERE mode = %s", (mode,))
     row = cur.fetchone()
     score = row["max"] if row else None
     return score if score else 0

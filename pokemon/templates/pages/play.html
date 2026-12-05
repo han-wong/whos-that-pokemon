@@ -13,7 +13,7 @@
 <div class="grid grid-cols-4 gap-2 text-center phone-landscape:grid-cols-2 phone-landscape:gap-y-0.5" id="score-board">
   <div>
     <p class="text-[0.7rem] font-medium tracking-widest text-info/70 uppercase">Life</p>
-    {% set max_lives = 7 %}
+    {% set max_lives = max_lives | default(7) %}
     <p class="font-mono text-lg tracking-tight text-error" id="lives" data-lives="{{ lives }}" data-max-lives="{{ max_lives }}" aria-hidden="true">{% for i in range(max_lives) %}<span class="{{ 'heart-full' if i < lives else 'heart-lost' }}">{{ '♥' if i < lives else '♡' }}</span>{% endfor %}</p>
     <p class="sr-only" id="lives-sr">{{ lives }} {{ 'life' if lives == 1 else 'lives' }} left</p>
   </div>
@@ -55,7 +55,7 @@
     </div>
   {% endif %}
 
-  {% if lives and '_' in masked_name %}
+  {% if lives and '_' in masked_name and mode != 'choices' %}
     <p class="masked-name font-mono whitespace-pre" id="masked-name" aria-hidden="true">{{ masked_name }}</p>
     {% set letters = masked_name.split(' ') | reject('equalto', '') | list %}
     <p class="sr-only" id="masked-name-sr" aria-live="polite">{{ letters | length }} letters: {{ letters | map('replace', '_', 'blank') | join(', ') }}</p>
@@ -64,11 +64,26 @@
   {% endif %}
 
   {% if lives and '_' in masked_name %}
-    <div class="flex max-w-sm flex-wrap justify-center gap-1.5 phone-landscape:max-w-[32rem]" role="group" aria-label="Letters">
-      {% for c in alphabet %}
-        <button class="btn key size-10 p-0 min-[400px]:size-11" id="{{ 'btn' + c }}" value="{{ c }}" aria-label="{{ c }}">{{ c }}</button>
-      {% endfor %}
-    </div>
+    {% if mode == 'choices' %}
+      {# Pick-from-5: a plain form, so it works without JavaScript too;
+         play.js sends picks in the background so a wrong one doesn't reload. #}
+      <form method="post" action="{{ url_for('play.pick', game_id=request.args.get('game_id', '')) }}"
+            class="grid w-full max-w-sm grid-cols-2 gap-2 phone-landscape:max-w-[32rem]" id="choices"
+            role="group" aria-label="Which Pokémon is it?">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+        {% for number, name, picked_wrong in choices %}
+          <button type="submit" name="pokedex_number" value="{{ number }}"
+                  class="btn choice {{ 'col-span-2' if loop.last and loop.length is odd }} h-auto min-h-11 py-2 leading-tight"
+                  {% if picked_wrong %}disabled aria-label="{{ name }}, wrong"{% endif %}>{{ name }}</button>
+        {% endfor %}
+      </form>
+    {% else %}
+      <div class="flex max-w-sm flex-wrap justify-center gap-1.5 phone-landscape:max-w-[32rem]" role="group" aria-label="Letters">
+        {% for c in alphabet %}
+          <button class="btn key size-10 p-0 min-[400px]:size-11" id="{{ 'btn' + c }}" value="{{ c }}" aria-label="{{ c }}">{{ c }}</button>
+        {% endfor %}
+      </div>
+    {% endif %}
     {% if quit_url %}
       <form method="post" action="{{ quit_url }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
@@ -82,9 +97,10 @@
     <div class="flex flex-wrap justify-center gap-3">
       <form method="post" action="{{ url_for('play.new_game') }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+        <input type="hidden" name="mode" value="{{ mode }}" />
         <button type="submit" class="btn btn-primary">Try again</button>
       </form>
-      <a class="btn btn-outline btn-accent" href="{{ url_for('play.hi_scores') }}">See hi-scores</a>
+      <a class="btn btn-outline btn-accent" href="{{ url_for('play.hi_scores', mode=mode) }}">See hi-scores</a>
     </div>
   {% elif not lives and not player %}
     <div class="w-full rounded-box bg-base-200 p-4 text-left">
@@ -108,9 +124,10 @@
     <div class="flex flex-wrap justify-center gap-3">
       <form method="post" action="{{ url_for('play.new_game') }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+        <input type="hidden" name="mode" value="{{ mode }}" />
         <button type="submit" class="btn btn-primary">New game</button>
       </form>
-      <a class="btn btn-outline btn-accent" href="{{ url_for('play.hi_scores') }}">See hi-scores</a>
+      <a class="btn btn-outline btn-accent" href="{{ url_for('play.hi_scores', mode=mode) }}">See hi-scores</a>
     </div>
   {% endif %}
 </div>

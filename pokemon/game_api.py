@@ -100,6 +100,8 @@ class Game(Resource):
         if not game["lives"]:
             if game["player"]:
                 raise abort(400, 'Game is over!')
+            if not game["score"]:
+                raise abort(400, 'A game with no points is not saved.')
             if current_user:
                 profile = user_repository.get_user(current_user["id"])
                 if not profile:
@@ -110,6 +112,9 @@ class Game(Resource):
                 game["player"] = parse_player_name()
             game_repository.save_game(game)
             return game, 201
+
+        if game.get("mode") == "choices":
+            raise abort(400, 'This game is played by picking a name, not letters.')
 
         guesses = parse_guesses()
 

@@ -15,6 +15,17 @@ CHAR_MAP = {
 MIN_POKEMON_NUMBER = 1
 MAX_POKEMON_NUMBER = 899
 
+# Game modes. "letters": spell the name, 7 hearts per Pokemon.
+# "choices": pick the name from five, 5 hearts for the whole game.
+MODES = ("letters", "choices")
+LETTER_LIVES = 7
+CHOICE_LIVES = 5
+CHOICE_COUNT = 5
+
+# Last Pokedex number of each generation, for picking wrong answers from
+# the same generation as the right one.
+GENERATION_ENDS = (151, 251, 386, 493, 649, 721, 809, 898)
+
 
 def normalize_name(name):
     """Convert a raw Pokémon name to a guessable form using only A-Z and spaces.
@@ -45,10 +56,77 @@ def normalize_name(name):
     return re.sub(r" +", " ", "".join(result)).strip()
 
 
-def start_new_game(user_id=None):
+def start_new_game(user_id=None, mode="letters"):
     """Pick a random starting Pokemon and create a fresh game. Returns the new game_id."""
+    if mode not in MODES:
+        mode = "letters"
     starting_pokemon = random.randrange(MIN_POKEMON_NUMBER, MAX_POKEMON_NUMBER)
+    if mode == "choices":
+        return game_repository.create_game(
+            starting_pokemon, user_id=user_id, mode=mode, lives=CHOICE_LIVES,
+            choices=make_choices(starting_pokemon),
+        )
     return game_repository.create_game(starting_pokemon, user_id=user_id)
+
+
+def generation_range(pokedex_number):
+    """First and last Pokedex number of the generation this Pokemon is from."""
+    start = MIN_POKEMON_NUMBER
+    for end in GENERATION_ENDS:
+        if pokedex_number <= end:
+            return start, end
+        start = end + 1
+    return start, GENERATION_ENDS[-1]
+
+
+def make_choices(answer):
+    """The right Pokedex number plus four others from the same generation,
+    shuffled, as a comma-separated string."""
+    answer = int(answer)
+    first, last = generation_range(answer)
+    others = random.sample([n for n in range(first, last + 1) if n != answer], CHOICE_COUNT - 1)
+    picks = others + [answer]
+    random.shuffle(picks)
+    return ",".join(str(n) for n in picks)
+
+
+def split_numbers(text):
+    """'4,25,7' -> [4, 25, 7]; '' -> []."""
+    return [int(n) for n in (text or "").split(",") if n]
+
+
+def get_choices(game):
+    """The current round's five options as (pokedex_number, name, picked_wrong)."""
+    wrong = set(split_numbers(game.get("wrong_picks")))
+    return [
+        (n, pokemon_client.get_pokemon(n)["name"], n in wrong)
+        for n in split_numbers(game.get("choices"))
+    ]
+
+
+def pick(game, pokedex_number):
+    """Apply one pick in a "choices" game. Returns "correct", "wrong",
+    "over" (that wrong pick used the last heart) or "ignored" (not a valid
+    pick right now: wrong mode, round not in play, not an option, or
+    already picked)."""
+    if game.get("mode") != "choices" or get_round_outcome(game) != "guessing":
+        return "ignored"
+    options = split_numbers(game.get("choices"))
+    wrong = split_numbers(game.get("wrong_picks"))
+    if pokedex_number not in options or pokedex_number in wrong:
+        return "ignored"
+
+    if pokedex_number == int(game["pokedex_number"]):
+        # Reveal every letter, so the round reads as solved everywhere else.
+        name = normalize_name(pokemon_client.get_pokemon(game["pokedex_number"])["name"])
+        game["guessed_letters"] = "".join(sorted(set(name.replace(" ", ""))))
+        result = "correct"
+    else:
+        game["lives"] -= 1
+        game["wrong_picks"] = ",".join(str(n) for n in wrong + [pokedex_number])
+        result = "over" if game["lives"] <= 0 else "wrong"
+    game_repository.save_game(game)
+    return result
 
 
 def load_game(game_id, for_update=False):
@@ -137,6 +215,20 @@ def round_points(name, lives_left, solved_before):
     return sum(p for _, p in parts), parts
 
 
+FIRST_TRY_BONUS = 50
+
+
+def choice_round_points(first_try, solved_before):
+    """Points for picking the right name in a "choices" game, as (total, parts):
+    100 base, +50 on the first try, 10 per Pokemon already solved this game."""
+    parts = [
+        ("Base", BASE_POINTS),
+        ("First try", FIRST_TRY_BONUS if first_try else 0),
+        ("In a row", solved_before * POINTS_PER_SOLVED),
+    ]
+    return sum(p for _, p in parts), parts
+
+
 def load_next_pokemon(game):
     """Round was won: award points, count it as solved, and move to a new Pokemon.
 
@@ -146,13 +238,22 @@ def load_next_pokemon(game):
     Returns the saved game and the round's points as (total, parts).
     """
     pokemon = pokemon_client.get_pokemon(game["pokedex_number"])
-    points, parts = round_points(pokemon["name"], game["lives"], game["streak"])
+    choices_mode = game.get("mode") == "choices"
+    if choices_mode:
+        # Hearts last the whole game in this mode, so they aren't refilled.
+        first_try = not split_numbers(game.get("wrong_picks"))
+        points, parts = choice_round_points(first_try, game["streak"])
+    else:
+        points, parts = round_points(pokemon["name"], game["lives"], game["streak"])
+        game["lives"] = LETTER_LIVES
     game["score"] += points
     pokemon_repository.record_solved(game["pokedex_number"], commit=False)
     game["streak"] += 1
     game["guessed_letters"] = ""
-    game["lives"] = 7
     game["pokedex_number"] = random.randrange(MIN_POKEMON_NUMBER, MAX_POKEMON_NUMBER)
+    if choices_mode:
+        game["choices"] = make_choices(game["pokedex_number"])
+        game["wrong_picks"] = ""
     saved_game = game_repository.save_game(game, commit=False)
     game_repository.commit()
     return saved_game, (points, parts)
@@ -193,7 +294,7 @@ def get_game_state(game):
     if outcome == "guessing":
         return (
             "Who's That Pokémon?",
-            game_repository.get_hi_score(),
+            game_repository.get_hi_score(game.get("mode", "letters")),
             pokemon["silhouette"],
             None,
         )
@@ -210,4 +311,4 @@ def get_game_state(game):
             game_repository.commit()
 
     message = "It's {}!".format(pokemon["name"])
-    return (message, game_repository.get_hi_score(), pokemon["original"], points)
+    return (message, game_repository.get_hi_score(game.get("mode", "letters")), pokemon["original"], points)

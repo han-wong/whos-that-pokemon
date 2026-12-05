@@ -63,6 +63,12 @@ def _ensure_db():
     cur.execute(
         "ALTER TABLE game ADD COLUMN IF NOT EXISTS failure_recorded BOOLEAN NOT NULL DEFAULT FALSE"
     )
+    # Game modes: "letters" (spell the name) or "choices" (pick from five).
+    # choices holds the current round's five Pokédex numbers, wrong_picks the
+    # ones already picked wrongly this round, both comma-separated.
+    cur.execute("ALTER TABLE game ADD COLUMN IF NOT EXISTS mode TEXT NOT NULL DEFAULT 'letters'")
+    cur.execute("ALTER TABLE game ADD COLUMN IF NOT EXISTS choices TEXT NOT NULL DEFAULT ''")
+    cur.execute("ALTER TABLE game ADD COLUMN IF NOT EXISTS wrong_picks TEXT NOT NULL DEFAULT ''")
     cur.execute(
         """CREATE TABLE IF NOT EXISTS app_user (
             id SERIAL PRIMARY KEY,
