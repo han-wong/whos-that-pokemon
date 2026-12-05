@@ -1,7 +1,3 @@
-window.addEventListener("load", (event) => {
-    document.querySelector(".animation-start").className = "animation-grow"
-});
-
 function disableInput(key) {
     disabledKeys += key
     const input = document.getElementById('btn' + key)
