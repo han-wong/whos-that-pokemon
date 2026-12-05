@@ -81,7 +81,7 @@ def get_masked_name(game):
 
 
 def handle_guess(game, letters):
-    """Apply one or more new guessed letters in order, updating lives/streak/guessed_letters.
+    """Apply one or more new guessed letters in order, updating lives/guessed_letters.
     Stops early if lives run out mid-batch. Writes to the database once, after the whole batch.
     """
 
@@ -98,7 +98,6 @@ def handle_guess(game, letters):
 
         if letter not in name:
             game["lives"] -= 1
-            game["streak"] = 0
 
         game["guessed_letters"] += letter
         game["masked_name"] = get_masked_name(game)
@@ -110,18 +109,45 @@ def handle_guess(game, letters):
     return load_game(game["game_id"])
 
 
-def load_next_pokemon(game):
-    """Round was won: award points, bump the streak, and move to a new Pokemon.
+BASE_POINTS = 100
+SHORT_NAME_LETTERS = 12  # names this long or longer get no short-name bonus
+POINTS_PER_LETTER_UNDER = 10
+POINTS_PER_LIFE = 10
+POINTS_PER_SOLVED = 10
 
-    Points = 100 base
-           + difficulty bonus (0-100, based on community fail rate)
-           + streak bonus (10 per round on current streak)
-           + accuracy bonus (10 per life remaining when the round was solved).
-    Lives are reset after scoring so the accuracy bonus uses the actual
-    lives remaining at the moment the round ended.
+
+def round_points(name, lives_left, solved_before):
+    """Points for solving one Pokemon, as (total, parts).
+
+    - 100 base
+    - short-name bonus: 10 for each letter under 12, since a short name gives
+      fewer letters to go on (MEW +90, CRABOMINABLE +0)
+    - 10 per life left when it was solved
+    - 10 per Pokemon already solved this game
+
+    parts is a list of (label, points) for the breakdown on the reveal.
     """
-    difficulty_bonus = pokemon_repository.get_difficulty_bonus(game["pokedex_number"])
-    game["score"] += 100 + difficulty_bonus + game["streak"] * 10 + game["lives"] * 10
+    letters = sum(1 for c in normalize_name(name) if c != " ")
+    parts = [
+        ("Base", BASE_POINTS),
+        ("Short name", max(0, SHORT_NAME_LETTERS - letters) * POINTS_PER_LETTER_UNDER),
+        ("Lives left", lives_left * POINTS_PER_LIFE),
+        ("In a row", solved_before * POINTS_PER_SOLVED),
+    ]
+    return sum(p for _, p in parts), parts
+
+
+def load_next_pokemon(game):
+    """Round was won: award points, count it as solved, and move to a new Pokemon.
+
+    game["streak"] counts the Pokemon solved this game (missing one ends the
+    game, so that is also how many are solved in a row). Lives are reset
+    after scoring so the lives bonus uses the lives left when it was solved.
+    Returns the saved game and the round's points as (total, parts).
+    """
+    pokemon = pokemon_client.get_pokemon(game["pokedex_number"])
+    points, parts = round_points(pokemon["name"], game["lives"], game["streak"])
+    game["score"] += points
     pokemon_repository.record_solved(game["pokedex_number"], commit=False)
     game["streak"] += 1
     game["guessed_letters"] = ""
@@ -129,7 +155,7 @@ def load_next_pokemon(game):
     game["pokedex_number"] = random.randrange(MIN_POKEMON_NUMBER, MAX_POKEMON_NUMBER)
     saved_game = game_repository.save_game(game, commit=False)
     game_repository.commit()
-    return saved_game
+    return saved_game, (points, parts)
 
 
 def is_game_owner(game, user_id):
@@ -154,7 +180,9 @@ def get_round_outcome(game):
 
 def get_game_state(game):
     """Orchestrates: checks the round outcome, applies the matching side effect
-    (advance to next Pokemon / persist game-over), and returns what to display."""
+    (advance to next Pokemon / persist game-over), and returns what to display:
+    (message, hi_score, image, points), where points is the solved round's
+    (total, parts) and None otherwise."""
 
     pokemon = pokemon_client.get_pokemon(game["pokedex_number"])
     outcome = get_round_outcome(game)
@@ -167,10 +195,12 @@ def get_game_state(game):
             "Who's That Pokémon?",
             game_repository.get_hi_score(),
             pokemon["silhouette"],
+            None,
         )
 
+    points = None
     if outcome == "won_round":
-        load_next_pokemon(game)
+        _, points = load_next_pokemon(game)
     else:  # game_over
         # get_game_state is reached on every page load.  Claim the terminal
         # update atomically so refreshing a game-over page cannot inflate the
@@ -180,4 +210,4 @@ def get_game_state(game):
             game_repository.commit()
 
     message = "It's {}!".format(pokemon["name"])
-    return (message, game_repository.get_hi_score(), pokemon["original"])
+    return (message, game_repository.get_hi_score(), pokemon["original"], points)

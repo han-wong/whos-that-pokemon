@@ -155,7 +155,7 @@ def test_handle_guess_correct_letter_does_not_cost_a_life(app_context, monkeypat
     assert "M" in result["guessed_letters"]
 
 
-def test_handle_guess_wrong_letter_costs_a_life_and_resets_streak(app_context, monkeypatch):
+def test_handle_guess_wrong_letter_costs_a_life_but_keeps_the_solved_count(app_context, monkeypatch):
     mock_pokemon(monkeypatch, name="MEW")
     game = make_game(guessed_letters="", lives=7, streak=3)
     game["masked_name"] = game_logic.get_masked_name(game)
@@ -164,7 +164,8 @@ def test_handle_guess_wrong_letter_costs_a_life_and_resets_streak(app_context, m
     result = game_logic.handle_guess(game, "Z")
 
     assert result["lives"] == 6
-    assert result["streak"] == 0
+    # A wrong letter already costs a life; it doesn't also wipe the run.
+    assert result["streak"] == 3
 
 
 def test_handle_guess_batch_processes_multiple_letters_in_one_call(app_context, monkeypatch):
@@ -213,15 +214,31 @@ def test_handle_guess_ignores_letters_already_correctly_guessed(app_context, mon
 # --- load_next_pokemon ---
 
 def test_load_next_pokemon_resets_round_state_and_scores_points(monkeypatch):
+    mock_pokemon(monkeypatch, name="MEW")
     game = make_game(guessed_letters="MEW", lives=3, score=100, streak=2)
     mock_repository(monkeypatch, game)
-    monkeypatch.setattr(pokemon_repository, "get_difficulty_bonus", lambda pokedex_number: 0)
     monkeypatch.setattr(pokemon_repository, "record_solved", lambda pokedex_number, **kwargs: None)
 
-    result = game_logic.load_next_pokemon(game)
+    result, (points, parts) = game_logic.load_next_pokemon(game)
 
     assert result["guessed_letters"] == ""
     assert result["lives"] == 7
     assert result["streak"] == 3  # incremented from 2
-    # score = previous 100 + 100 base + difficulty 0 + (streak=2)*10 + (lives=3)*10 = 250
-    assert result["score"] == 250
+    # 100 base + (12 - 3 letters) * 10 short name + 3 lives * 10 + 2 solved * 10 = 240
+    assert points == 240
+    assert dict(parts) == {"Base": 100, "Short name": 90, "Lives left": 30, "In a row": 20}
+    assert result["score"] == 340
+
+
+@pytest.mark.parametrize("name, short_name_bonus", [
+    ("MEW", 90),
+    ("PIKACHU", 50),
+    ("MR. MIME", 60),        # the dot and the space aren't letters: MRMIME is 6
+    ("CRABOMINABLE", 0),
+    ("FLETCHINDER", 10),
+])
+def test_round_points_short_name_bonus(name, short_name_bonus):
+    total, parts = game_logic.round_points(name, lives_left=0, solved_before=0)
+
+    assert dict(parts)["Short name"] == short_name_bonus
+    assert total == 100 + short_name_bonus
