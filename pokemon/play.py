@@ -101,13 +101,14 @@ def play():
         if current_user:
             profile = user_repository.get_user(current_user["id"])
             if profile:
-                # Logged-in user with a display name: persist user_id so the
-                # leaderboard JOIN always shows their current name, then redirect.
+                # Logged-in user with a display name: save the score under
+                # their name (user_id too, so the leaderboard JOIN always shows
+                # their current name), then show the game-over page with the
+                # Pokémon revealed rather than jumping to the hi-scores.
                 game["user_id"] = current_user["id"]
                 game["player"] = profile["display_name"]
                 game_repository.save_game(game)
                 session.pop("game_id", None)
-                return redirect(url_for("play.hi_scores"))
             # Logged in but no display name set yet — fall through to show the
             # profile prompt in the template.
 

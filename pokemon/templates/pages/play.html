@@ -80,6 +80,16 @@
         </form>
       {% endif %}
     </div>
+  {% elif not lives %}
+    {# The score is already saved (logged in with a display name). #}
+    <p class="text-sm text-base-content/70">Score saved as <span class="font-semibold text-base-content">{{ player }}</span>.</p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <form method="post" action="{{ url_for('play.new_game') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+        <button type="submit" class="btn btn-primary">New game</button>
+      </form>
+      <a class="btn btn-outline btn-accent" href="{{ url_for('play.hi_scores') }}">See hi-scores</a>
+    </div>
   {% endif %}
 </div>
 </div>
