@@ -124,7 +124,7 @@ def play():
             session.pop("game_id", None)
             return redirect(url_for("play.hi_scores"))
 
-    (message, hi_score, image) = game_logic.get_game_state(game)
+    (message, hi_score, image, points) = game_logic.get_game_state(game)
     return render_template(
         "pages/play.html",
         alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ",
@@ -137,4 +137,5 @@ def play():
         pokemon=image,
         score=game["score"],
         streak=game["streak"],
+        points=points,
     )

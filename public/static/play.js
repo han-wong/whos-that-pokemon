@@ -139,7 +139,7 @@ function start() {
     if (!gameIsOngoing() && !gameIsOver()) {
         setTimeout(() => {
             location.reload()
-        }, 3000);
+        }, 4000);
     }
     renderLives(document.getElementById('lives').dataset.lives)
     loadGuesses()

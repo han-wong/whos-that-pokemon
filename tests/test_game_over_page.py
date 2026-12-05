@@ -28,7 +28,7 @@ def game_over(monkeypatch):
     def setup(score, user=None, display_name=None):
         game = lost_game(score)
         monkeypatch.setattr("pokemon.game_logic.load_game", lambda *a, **k: game)
-        monkeypatch.setattr("pokemon.game_logic.get_game_state", lambda g: ("It's PIKACHU!", 4040, "aW1n"))
+        monkeypatch.setattr("pokemon.game_logic.get_game_state", lambda g: ("It's PIKACHU!", 4040, "aW1n", None))
         monkeypatch.setattr("pokemon.game_repository.save_game", lambda g, **k: saved.append(dict(g)))
         monkeypatch.setattr("pokemon.play.get_current_user", lambda: user)
         monkeypatch.setattr(
