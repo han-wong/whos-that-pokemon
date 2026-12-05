@@ -1,30 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="pokedex">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content="{{ csrf_token }}" />
-    <title>
-      Pokemon Hangman -{% block title %}
-
-      {% endblock %}
-    </title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/solid.min.css" integrity="sha512-pZlKGs7nEqF4zoG0egeK167l6yovsuL8ap30d07kA5AJUq+WysFlQ02DLXAmN3n0+H3JVz5ni8SJZnrOaYXWBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css" integrity="sha512-d0olNN35C6VLiulAobxYHZiXJmq+vl+BGIgAxQtD5+kqudro/xNMvv2yIHAciGHpExsIbKX3iLg+0B6d0k4+ZA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css" />
-    <link rel="stylesheet" href="{{ url_for('static', filename = 'style.css') }}" />
+    <title>{% block title %}{% endblock %}{% if self.title() | trim %} · {% endif %}Who's That Pokémon?</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}" />
   </head>
-  <body>
+  <body class="pokedex-page flex min-h-dvh flex-col text-base-content antialiased">
     {% include '_navigation.html' %}
-    <section class="hero is-danger is-fullheight-with-navbar">
-      <div class="container hero-body is-flex-direction-column is-flex-grow-0 is-max-desktop mb-3 p-4">
-        <div class="pokedex-screen">
-          {% block content %}
-
-          {% endblock %}
-        </div>
+    {# On phones, upright or on their side, the screen fills everything below the menu bar. On screens at least 640px wide and 501px tall it is a framed card on the red case. #}
+    <main class="flex flex-1 justify-center framed:items-start framed:px-3 framed:pt-8 framed:pb-10">
+      <div class="pokedex-screen w-full bg-base-100 p-4 phone-landscape:px-5 phone-landscape:py-2 framed:max-w-md framed:rounded-box framed:p-6">
+        {% block content %}{% endblock %}
       </div>
-    </section>
-    <script src="{{ url_for('static', filename='base.js') }}" defer></script>
+    </main>
   </body>
 </html>

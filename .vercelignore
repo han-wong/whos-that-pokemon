@@ -5,3 +5,7 @@ render.yaml
 start.sh
 requirements-dev.txt
 pytest.ini
+node_modules/
+assets/
+package.json
+package-lock.json

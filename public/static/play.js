@@ -9,7 +9,7 @@ function gameIsOngoing() {
 }
 
 function gameIsOver() {
-    const lives = document.getElementById('lives').textContent
+    const lives = document.getElementById('lives').dataset.lives
     return lives === "0" || !lives
 }
 
@@ -41,6 +41,7 @@ async function flushBatch() {
 
     if (lives) {
         document.getElementById('masked-name').textContent = masked_name;
+        renderMaskedNameForScreenReaders(masked_name);
         if (!masked_name.includes('_')) {
             location.reload();
             return
@@ -101,9 +102,29 @@ function loadKeyboard() {
     );
 }
 
+// Draws every life as a heart: filled for lives left, hollow for lives lost.
 function renderLives(lives) {
-    length = parseInt(lives, 10)
-    document.getElementById('lives').textContent = Array.from({ length }, (x) => '♥').join('')
+    const element = document.getElementById('lives')
+    const left = parseInt(lives, 10)
+    const max = parseInt(element.dataset.maxLives, 10) || left
+    element.dataset.lives = left
+    element.replaceChildren(...Array.from({ length: max }, (_, i) => {
+        const heart = document.createElement('span')
+        heart.className = i < left ? 'heart-full' : 'heart-lost'
+        heart.textContent = i < left ? '♥' : '♡'
+        return heart
+    }))
+    const spoken = document.getElementById('lives-sr')
+    if (spoken) spoken.textContent = `${left} ${left === 1 ? 'life' : 'lives'} left`
+}
+
+// Screen readers would read the hidden name as "underscore underscore E";
+// say "5 letters: blank, blank, blank, E, blank" instead.
+function renderMaskedNameForScreenReaders(maskedName) {
+    const spoken = document.getElementById('masked-name-sr')
+    if (!spoken) return
+    const letters = maskedName.split(' ').filter(Boolean)
+    spoken.textContent = `${letters.length} letters: ` + letters.map((c) => (c === '_' ? 'blank' : c)).join(', ')
 }
 
 function renderStreak(streak) {
@@ -116,7 +137,7 @@ function start() {
             location.reload()
         }, 3000);
     }
-    renderLives(document.getElementById('lives').textContent)
+    renderLives(document.getElementById('lives').dataset.lives)
     loadGuesses()
     document.documentElement.scroll({ top: document.body.scrollHeight })
 }

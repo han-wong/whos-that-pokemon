@@ -1,0 +1,378 @@
+/* Source for public/static/app.css. Build with: npm run build:css */
+@import "tailwindcss";
+@source "../pokemon/templates";
+@source "../public/static/*.js";
+
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* The Pokédex: a dark navy screen set in a red case, with Pokédex blue
+   for actions and Pikachu yellow for highlights. */
+@plugin "daisyui/theme" {
+  name: "pokedex";
+  default: true;
+  color-scheme: dark;
+
+  --color-base-100: #1b1f3b;
+  --color-base-200: #232849;
+  --color-base-300: #2a3a5c;
+  --color-base-content: #eef1f8;
+  --color-primary: #2a75bb;
+  --color-primary-content: #ffffff;
+  --color-secondary: #cc0000;
+  --color-secondary-content: #ffffff;
+  --color-accent: #ffcb05;
+  --color-accent-content: #14172c;
+  --color-neutral: #14172c;
+  --color-neutral-content: #eef1f8;
+  --color-info: #9fd6ff;
+  --color-info-content: #14172c;
+  --color-success: #3ccf7a;
+  --color-success-content: #0b2a17;
+  --color-warning: #ffcb05;
+  --color-warning-content: #14172c;
+  --color-error: #ff5a64;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* A rotated phone is wider than 640px but short: it should not get the
+   framed desktop card. "framed" means wide and tall enough for the card;
+   "phone-landscape" is a phone on its side. */
+@custom-variant framed (@media (min-width: 640px) and (min-height: 501px));
+@custom-variant phone-landscape (@media (orientation: landscape) and (max-height: 500px));
+
+@theme {
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* Page and Pokédex case ------------------------------------------------ */
+
+@layer components {
+  /* The red background sits on its own fixed layer instead of using
+     background-attachment: fixed, which makes scrolling jerky on phones. */
+  .pokedex-page {
+    background-color: #cc0000;
+  }
+
+  .pokedex-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #cc0000 url("bg.png") center / cover no-repeat;
+  }
+
+  .pokedex-lens {
+    display: inline-block;
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #9fd6ff 0%, #2a75bb 45%, #1c4f80 100%);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 2px #1c4f80;
+  }
+
+  /* From 640px the screen is a framed card on the red case. On phones it
+     fills the page below the menu bar, with no frame. */
+  @media (min-width: 640px) and (min-height: 501px) {
+    .pokedex-screen {
+      border: 6px solid var(--color-neutral);
+      box-shadow:
+        inset 0 0 0 2px var(--color-primary),
+        0 10px 30px rgb(0 0 0 / 0.35);
+    }
+  }
+
+  /* Letter keys: the template gives each one fixed square size (size-10,
+     size-11 from 400px), so every key lines up whatever the letter's width. */
+  .key {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+  }
+
+  /* The Pokémon area is square and shrinks with the screen height, so on
+     a phone the whole game fits without scrolling. --stage-reserve is the
+     height of everything else on the play page; at most 350px wide. */
+  .pokemon-stage {
+    --stage-reserve: 26.25rem;
+    width: min(100%, 350px, max(8.5rem, 100dvh - var(--stage-reserve)));
+    aspect-ratio: 1 / 1;
+  }
+
+  /* From 400px wide the letter keys are larger, so reserve a little more. */
+  @media (min-width: 400px) {
+    .pokemon-stage {
+      --stage-reserve: 26.75rem;
+    }
+  }
+
+  /* The framed desktop card has more around it, so it reserves more. */
+  @media (min-width: 640px) and (min-height: 501px) {
+    .pokemon-stage {
+      width: min(100%, 350px, max(15rem, 100dvh - 38.5rem));
+    }
+  }
+
+  /* Phone on its side: Pokémon and score on the left, name and letters on
+     the right, so nothing scrolls. */
+  @media (orientation: landscape) and (max-height: 500px) {
+    .play-layout {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .pokemon-stage {
+      width: min(38vw, max(7rem, 100dvh - 7.5rem));
+    }
+  }
+
+  /* The hidden name: shrinks with the screen so a 12-letter name still
+     fits on a phone, up to 1.5rem on wider screens. */
+  .masked-name {
+    font-size: clamp(0.95rem, 5.2vw, 1.5rem);
+    letter-spacing: 0.15em;
+  }
+
+  /* A form button in a menu looks like the links around it. */
+  .menu-form-button {
+    width: 100%;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+  }
+
+}
+
+/* Menu items on the red bar look like buttons: a white tint and edge,
+   brighter on hover. Outside any layer, so they win over daisyUI's menu. */
+.nav-buttons > li > a,
+.nav-buttons > li > form {
+  background-color: rgb(255 255 255 / 0.14);
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: var(--radius-field);
+  color: #ffffff;
+}
+
+.nav-buttons > li > a:hover,
+.nav-buttons > li > form:hover {
+  background-color: rgb(255 255 255 / 0.28);
+}
+
+/* Phones: a floating Poké Ball button in the bottom-right corner opens
+   the menu just above it, instead of a red bar across the top. */
+.poke-fab {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 20;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 9999px;
+  background: linear-gradient(#cc0000 0 45%, #14172c 45% 55%, #f4f4f4 55%);
+  border: 3px solid #14172c;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.45);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+/* The white centre button of the ball. */
+.poke-fab::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 1.1rem;
+  height: 1.1rem;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: #f4f4f4;
+  border: 3px solid #14172c;
+}
+
+.poke-fab:hover,
+.poke-fab:active {
+  transform: scale(1.06);
+}
+
+.poke-fab:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.poke-fab-menu {
+  position: fixed;
+  inset: auto 1rem calc(5rem + env(safe-area-inset-bottom)) auto;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--radius-box);
+  background: var(--color-base-200);
+  color: var(--color-base-content);
+  border: 1px solid var(--color-base-300);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+}
+
+.poke-fab-menu::backdrop {
+  background: rgb(0 0 0 / 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poke-fab {
+    transition: none;
+  }
+}
+
+/* Letter keys are mid-blue keycaps with white letters on the dark
+   screen. Used letters fade to a dim outline, so you can still see which
+   ones you tried. */
+.btn.key {
+  background-color: #46588a;
+  color: #ffffff;
+  border: 0;
+  border-bottom: 3px solid #2c3a63;
+  box-shadow: none;
+}
+
+.btn.key:hover {
+  background-color: #55689c;
+}
+
+.btn.key:active {
+  border-bottom-width: 1px;
+  translate: 0 1px;
+}
+
+.btn.key:disabled {
+  background-color: transparent;
+  color: rgb(238 241 248 / 0.4);
+  border: 1px solid rgb(238 241 248 / 0.18);
+}
+
+/* Lost lives stay as hollow, dimmer hearts. */
+.heart-lost {
+  opacity: 0.55;
+}
+
+/* Menu items show a clear ring when reached with the keyboard (WCAG 2.4.7).
+   Outside any layer, so it wins over daisyUI's menu styles. */
+.menu a:focus-visible,
+.menu button:focus-visible,
+.dropdown > summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Pokémon entrance and reveal ------------------------------------------- */
+
+@layer components {
+  #pokemon-container {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* The blue burst lives on its own oversized layer so it can turn slowly
+     without showing its corners. */
+  #pokemon-container::before {
+    content: "";
+    position: absolute;
+    inset: -25%;
+    background: url("wow_1.png") center / cover no-repeat;
+    /* Turns a little and settles: motion that runs on its own for more
+       than 5 seconds would need a pause control (WCAG 2.2.2). */
+    animation: poke-rays-turn 4.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .pokemon-figure {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* A new silhouette swoops in from the distance and lands with a spring. */
+  .pokemon-figure.is-guessing {
+    animation: poke-swoop-in 0.7s cubic-bezier(0.22, 1.2, 0.36, 1) 0.05s both;
+  }
+
+  /* Correct guess: white flash, silhouette fills with colour, bounce. */
+  #pokemon-container.is-reveal::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: #fff;
+    pointer-events: none;
+    animation: poke-flash 0.6s ease-out both;
+  }
+
+  .pokemon-figure.is-reveal {
+    animation: poke-bounce 0.6s ease-out 0.1s both;
+  }
+
+  .pokemon-figure.is-reveal img {
+    animation: poke-fill-colour 0.5s ease-out 0.1s both;
+  }
+
+  /* Game over: a calm fade into colour, no celebration. */
+  .pokemon-figure.is-lost img {
+    animation: poke-fill-colour 1.2s ease-in-out 0.2s both;
+  }
+
+  /* For people who turn motion down: no turning, swooping, flashing or
+     bouncing, just a short fade. */
+  @media (prefers-reduced-motion: reduce) {
+    #pokemon-container.is-reveal::after {
+      display: none;
+    }
+
+    #pokemon-container::before,
+    .pokemon-figure.is-guessing,
+    .pokemon-figure.is-reveal {
+      animation: none;
+    }
+
+    .pokemon-figure.is-reveal img,
+    .pokemon-figure.is-lost img {
+      animation: poke-fill-colour 0.4s ease-out both;
+    }
+  }
+}
+
+@keyframes poke-rays-turn {
+  from { transform: rotate(-40deg); }
+  to   { transform: rotate(0deg); }
+}
+
+@keyframes poke-swoop-in {
+  0%   { transform: translateY(40px) scale(0.3); opacity: 0; }
+  55%  { transform: translateY(-6px) scale(1.08); opacity: 1; }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes poke-flash {
+  0%   { opacity: 0; }
+  15%  { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+@keyframes poke-fill-colour {
+  from { filter: brightness(0); }
+  to   { filter: brightness(1); }
+}
+
+@keyframes poke-bounce {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.18); }
+  55%  { transform: scale(0.94); }
+  75%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}

@@ -1,9 +1,7 @@
 {% extends 'base.html' %}
-
-{% block header %}
-  <h2>{% block title %}About{% endblock title %}</h2>
-{% endblock header %}
+{% block title %}About{% endblock %}
 
 {% block content %}
-  <p>This is a message board for friendly messages.</p>
-{% endblock content %}
+  <h1 class="font-mono text-2xl font-semibold">About</h1>
+  <p class="mt-3">A Pokémon guessing game by Han Wong, built with Flask.</p>
+{% endblock %}

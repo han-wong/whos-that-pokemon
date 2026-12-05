@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "description": "Builds public/static/app.css from assets/app.css with Tailwind CSS and daisyUI. The built file is committed, so deploys need no Node step.",
+  "scripts": {
+    "build:css": "tailwindcss -i assets/app.css -o public/static/app.css --minify",
+    "watch:css": "tailwindcss -i assets/app.css -o public/static/app.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4",
+    "daisyui": "^5",
+    "tailwindcss": "^4"
+  }
+}

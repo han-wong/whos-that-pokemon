@@ -1,34 +1,31 @@
 {% extends 'base.html' %}
-{% block header %}
-<h2>
-  {% block title %}
-  Hi-Scores
-  {% endblock %}
-</h2>
-{% endblock %}
+{% block title %}Hi-scores{% endblock %}
 
 {% block content %}
-<p class="subtitle is-6 mb-3">Top 10 players — best score per player</p>
-<table class="table is-fullwidth is-striped">
-  <thead>
-    <tr>
-      <th><abbr title="Position">Pos</abbr></th>
-      <th>Player</th>
-      <th>Score</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for game in games %}
-    <tr>
-      <th><span class="rank-badge">{{ loop.index }}</span></th>
-      <td>{{ game['player'] }}</td>
-      <td>{{ game['score'] }}</td>
-    </tr>
-    {% else %}
-    <tr>
-      <td colspan="3">No hi-scores yet — be the first!</td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+<h1 class="font-mono text-2xl font-semibold">Hi-scores</h1>
+<p class="mt-1 text-sm text-base-content/70">Top 10 players, best score per player</p>
+<div class="mt-4 overflow-x-auto">
+  <table class="table table-zebra">
+    <thead>
+      <tr class="text-info">
+        <th class="w-px"><abbr title="Position" class="no-underline">#</abbr></th>
+        <th>Player</th>
+        <th class="text-right">Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for game in games %}
+        <tr>
+          <th><span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-accent font-bold text-accent-content">{{ loop.index }}</span></th>
+          <td>{{ game['player'] }}</td>
+          <td class="text-right font-mono">{{ game['score'] }}</td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="3">No hi-scores yet. Be the first!</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
 {% endblock %}
