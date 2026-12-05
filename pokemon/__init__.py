@@ -48,7 +48,9 @@ def _validate_config(app):
 
 def create_app():
     """Create and configure the Flask application for Pokemon Hangman."""
-    app = Flask(__name__)
+    # Static files live in public/static so Vercel can serve them from its CDN.
+    # Flask serves the same folder when the app runs anywhere else.
+    app = Flask(__name__, static_folder="../public/static")
 
     app.config.from_prefixed_env()
     app.config.setdefault("MAX_CONTENT_LENGTH", 16 * 1024)
