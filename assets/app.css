@@ -188,7 +188,15 @@
   border: 3px solid #14172c;
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.45);
   cursor: pointer;
+  /* The ball can be dragged, so a finger on it doesn't scroll the page. */
+  touch-action: none;
   transition: transform 0.15s ease;
+}
+
+.poke-fab.is-dragging {
+  cursor: grabbing;
+  transform: scale(1.12);
+  transition: none;
 }
 
 /* The white centre button of the ball. */

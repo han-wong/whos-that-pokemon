@@ -33,5 +33,5 @@ def test_static_files_are_served_from_public(monkeypatch):
 
     client = create_app().test_client()
 
-    for filename in ["app.css", "play.js", "wow_1.png", "bg.png"]:
+    for filename in ["app.css", "play.js", "nav.js", "wow_1.png", "bg.png"]:
         assert client.get(f"/static/{filename}").status_code == 200, filename
