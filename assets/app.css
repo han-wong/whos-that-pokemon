@@ -129,18 +129,19 @@
   background-color: rgb(255 255 255 / 0.28);
 }
 
-/* Letter keys are light keycaps on the dark screen. Used letters fade to
-   a dim outline, so you can still see which ones you tried. */
+/* Letter keys are mid-blue keycaps with white letters on the dark
+   screen. Used letters fade to a dim outline, so you can still see which
+   ones you tried. */
 .btn.key {
-  background-color: #eef1f8;
-  color: #14172c;
+  background-color: #46588a;
+  color: #ffffff;
   border: 0;
-  border-bottom: 3px solid #9aa6c4;
+  border-bottom: 3px solid #2c3a63;
   box-shadow: none;
 }
 
 .btn.key:hover {
-  background-color: #ffffff;
+  background-color: #55689c;
 }
 
 .btn.key:active {
