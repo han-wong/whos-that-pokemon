@@ -170,6 +170,8 @@ def play():
         streak=game["streak"],
         points=points,
         mode=game.get("mode", "letters"),
+        # A new Pokémon, nothing tried yet: the silhouette swoops in.
+        fresh_round=not game["guessed_letters"] and not game.get("wrong_picks"),
         max_lives=game_logic.CHOICE_LIVES if game.get("mode") == "choices" else game_logic.LETTER_LIVES,
         choices=game_logic.get_choices(game) if game.get("mode") == "choices" and game["lives"] and "_" in game["masked_name"] else [],
     )

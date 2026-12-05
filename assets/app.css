@@ -318,9 +318,12 @@
     z-index: 1;
   }
 
-  /* A new silhouette swoops in from the distance and lands with a spring. */
-  .pokemon-figure.is-guessing {
-    animation: poke-swoop-in 0.7s cubic-bezier(0.22, 1.2, 0.36, 1) 0.05s both;
+  /* A new silhouette swoops in from the distance and lands with a spring.
+     Only for a new Pokémon (is-fresh), not when a round in play is
+     reloaded, and it starts as a small dark dot: starting see-through
+     showed the white centre of the burst for a moment, like a flash. */
+  .pokemon-figure.is-guessing.is-fresh {
+    animation: poke-swoop-in 0.6s cubic-bezier(0.22, 1.2, 0.36, 1) both;
   }
 
   /* Correct guess: white flash, silhouette fills with colour, bounce. */
@@ -355,7 +358,7 @@
     }
 
     #pokemon-container::before,
-    .pokemon-figure.is-guessing,
+    .pokemon-figure.is-guessing.is-fresh,
     .pokemon-figure.is-reveal {
       animation: none;
     }
@@ -373,8 +376,8 @@
 }
 
 @keyframes poke-swoop-in {
-  0%   { transform: translateY(40px) scale(0.3); opacity: 0; }
-  55%  { transform: translateY(-6px) scale(1.08); opacity: 1; }
+  0%   { transform: translateY(40px) scale(0.15); }
+  55%  { transform: translateY(-6px) scale(1.08); }
   100% { transform: translateY(0) scale(1); }
 }
 
@@ -403,3 +406,11 @@
   color: #c9d0e3;
   opacity: 1;
 }
+
+/* Hi-score list: gold, silver and bronze for the top three, and the
+   number one row edged in the accent yellow. */
+.hi-score-rank.rank-1 { background-color: #ffcb05; color: #1b1f3b; }
+.hi-score-rank.rank-2 { background-color: #c9d0e3; color: #1b1f3b; }
+.hi-score-rank.rank-3 { background-color: #d08a4e; color: #1b1f3b; }
+.hi-score-rank.rank-rest { background-color: #2a3a5c; color: #eef1f8; }
+.hi-score-row.is-first { box-shadow: inset 0 0 0 1px #ffcb05; }

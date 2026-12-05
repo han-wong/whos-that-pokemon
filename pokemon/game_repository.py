@@ -95,27 +95,31 @@ def mark_failure_recorded(game_id, commit=True):
     return recorded
 
 
-def get_games_by_score(mode="letters"):
-    """Top 10 players by their best score in one game mode.
+# A game is on the hi-score list once it is finished (no hearts left) and
+# saved under a name. Games still in play, or left unfinished, don't count,
+# and neither do finished games nobody put a name to.
+FINISHED_AND_NAMED = "g.player IS NOT NULL AND g.lives = 0 AND g.score > 0"
 
-    Each player appears at most once — their highest score is used.
-    For logged-in users the current display_name from app_user is shown,
-    so renames are reflected immediately. Guest scores use the player text
-    saved on the game row.
+
+def get_games_by_score(mode="letters"):
+    """The 10 best finished games in one game mode, best first.
+
+    Every game is its own row, arcade style, so one player can appear more
+    than once. Logged-in players show their current display name, so a
+    rename is reflected; guests show the name they typed.
     """
     db = get_db()
     cur = db.cursor()
     cur.execute(
-        """SELECT
+        f"""SELECT
                COALESCE(u.display_name, g.player) AS player,
-               MAX(g.score) AS score
+               g.score,
+               g.created
            FROM game g
            LEFT JOIN app_user u ON u.user_id = g.user_id
-           WHERE (g.player IS NOT NULL OR g.user_id IS NOT NULL)
-             AND g.score != 0
+           WHERE {FINISHED_AND_NAMED}
              AND g.mode = %s
-           GROUP BY COALESCE(u.display_name, g.player)
-           ORDER BY score DESC
+           ORDER BY g.score DESC, g.created ASC
            LIMIT 10""",
         (mode,),
     )
@@ -123,10 +127,10 @@ def get_games_by_score(mode="letters"):
 
 
 def get_hi_score(mode="letters"):
-    """The single highest score in one game mode, or 0 if none yet."""
+    """The top score on one mode's hi-score list, or 0 if it's empty."""
     db = get_db()
     cur = db.cursor()
-    cur.execute("SELECT max(score) FROM game WHERE mode = %s", (mode,))
+    cur.execute(f"SELECT max(g.score) FROM game g WHERE {FINISHED_AND_NAMED} AND g.mode = %s", (mode,))
     row = cur.fetchone()
     score = row["max"] if row else None
     return score if score else 0

@@ -33,7 +33,7 @@
 
 {% set pokemon_state = 'is-guessing' if lives and '_' in masked_name else ('is-reveal' if lives else 'is-lost') %}
 <div class="pokemon-stage {{ pokemon_state }} mx-auto mt-3 flex items-center justify-center rounded-box" id="pokemon-container">
-  <div class="pokemon-figure {{ pokemon_state }} flex h-[88%] w-[88%] items-center justify-center">
+  <div class="pokemon-figure {{ pokemon_state }} {{ 'is-fresh' if fresh_round }} flex h-[88%] w-[88%] items-center justify-center">
     <img class="block h-full w-full object-contain" src="data:image/png;base64,{{ pokemon }}" alt="{{ 'Silhouette of the Pokémon to guess' if pokemon_state == 'is-guessing' else 'The Pokémon, revealed' }}" />
   </div>
 </div>
