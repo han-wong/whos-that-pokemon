@@ -4,9 +4,9 @@ A hangman game where you guess Pokemon names, with a persistent hi-scores leader
 
 ## Dependencies
 
-This app calls a separate Pokemon image API service (`stone-cedar-potassium`) to fetch
-sprites and generate silhouettes. That service must be deployed/running and reachable
-via the `FLASK_POKEMON_API_URL` env var before this app will work correctly.
+Pokémon names come from `pokemon/data/pokedex.json` (Pokédex #1–898). Sprites are fetched
+from pokemondb.net on first use and the silhouettes are made with Pillow, all in this app.
+(This used to be a separate image API service, `stone-cedar-potassium`, now merged in.)
 
 ## Create a virtual environment
 - `python -m venv venv`
@@ -22,7 +22,6 @@ Create a `.env` file in the project root with:
 ```
 FLASK_ENVIRONMENT=Development
 FLASK_DATABASE_URL=<your Supabase Postgres connection string>
-FLASK_POKEMON_API_URL=<url of the deployed pokemon-api service, e.g. https://pokemon-api.onrender.com/api/pokemon/>
 FLASK_SECRET_KEY=<any random string, used for sessions>
 FLASK_SUPABASE_URL=<your Supabase project URL>
 FLASK_SUPABASE_ANON_KEY=<your Supabase anon/public key>

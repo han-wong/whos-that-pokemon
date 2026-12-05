@@ -1,0 +1,3594 @@
+{
+ "1": {
+  "name": "Bulbasaur",
+  "sprite": "bulbasaur.png"
+ },
+ "2": {
+  "name": "Ivysaur",
+  "sprite": "ivysaur.png"
+ },
+ "3": {
+  "name": "Venusaur",
+  "sprite": "venusaur.png"
+ },
+ "4": {
+  "name": "Charmander",
+  "sprite": "charmander.png"
+ },
+ "5": {
+  "name": "Charmeleon",
+  "sprite": "charmeleon.png"
+ },
+ "6": {
+  "name": "Charizard",
+  "sprite": "charizard.png"
+ },
+ "7": {
+  "name": "Squirtle",
+  "sprite": "squirtle.png"
+ },
+ "8": {
+  "name": "Wartortle",
+  "sprite": "wartortle.png"
+ },
+ "9": {
+  "name": "Blastoise",
+  "sprite": "blastoise.png"
+ },
+ "10": {
+  "name": "Caterpie",
+  "sprite": "caterpie.png"
+ },
+ "11": {
+  "name": "Metapod",
+  "sprite": "metapod.png"
+ },
+ "12": {
+  "name": "Butterfree",
+  "sprite": "butterfree.png"
+ },
+ "13": {
+  "name": "Weedle",
+  "sprite": "weedle.png"
+ },
+ "14": {
+  "name": "Kakuna",
+  "sprite": "kakuna.png"
+ },
+ "15": {
+  "name": "Beedrill",
+  "sprite": "beedrill.png"
+ },
+ "16": {
+  "name": "Pidgey",
+  "sprite": "pidgey.png"
+ },
+ "17": {
+  "name": "Pidgeotto",
+  "sprite": "pidgeotto.png"
+ },
+ "18": {
+  "name": "Pidgeot",
+  "sprite": "pidgeot.png"
+ },
+ "19": {
+  "name": "Rattata",
+  "sprite": "rattata.png"
+ },
+ "20": {
+  "name": "Raticate",
+  "sprite": "raticate.png"
+ },
+ "21": {
+  "name": "Spearow",
+  "sprite": "spearow.png"
+ },
+ "22": {
+  "name": "Fearow",
+  "sprite": "fearow.png"
+ },
+ "23": {
+  "name": "Ekans",
+  "sprite": "ekans.png"
+ },
+ "24": {
+  "name": "Arbok",
+  "sprite": "arbok.png"
+ },
+ "25": {
+  "name": "Pikachu",
+  "sprite": "pikachu.png"
+ },
+ "26": {
+  "name": "Raichu",
+  "sprite": "raichu.png"
+ },
+ "27": {
+  "name": "Sandshrew",
+  "sprite": "sandshrew.png"
+ },
+ "28": {
+  "name": "Sandslash",
+  "sprite": "sandslash.png"
+ },
+ "29": {
+  "name": "Nidoran♀",
+  "sprite": "nidoran-f.png"
+ },
+ "30": {
+  "name": "Nidorina",
+  "sprite": "nidorina.png"
+ },
+ "31": {
+  "name": "Nidoqueen",
+  "sprite": "nidoqueen.png"
+ },
+ "32": {
+  "name": "Nidoran♂",
+  "sprite": "nidoran-m.png"
+ },
+ "33": {
+  "name": "Nidorino",
+  "sprite": "nidorino.png"
+ },
+ "34": {
+  "name": "Nidoking",
+  "sprite": "nidoking.png"
+ },
+ "35": {
+  "name": "Clefairy",
+  "sprite": "clefairy.png"
+ },
+ "36": {
+  "name": "Clefable",
+  "sprite": "clefable.png"
+ },
+ "37": {
+  "name": "Vulpix",
+  "sprite": "vulpix.png"
+ },
+ "38": {
+  "name": "Ninetales",
+  "sprite": "ninetales.png"
+ },
+ "39": {
+  "name": "Jigglypuff",
+  "sprite": "jigglypuff.png"
+ },
+ "40": {
+  "name": "Wigglytuff",
+  "sprite": "wigglytuff.png"
+ },
+ "41": {
+  "name": "Zubat",
+  "sprite": "zubat.png"
+ },
+ "42": {
+  "name": "Golbat",
+  "sprite": "golbat.png"
+ },
+ "43": {
+  "name": "Oddish",
+  "sprite": "oddish.png"
+ },
+ "44": {
+  "name": "Gloom",
+  "sprite": "gloom.png"
+ },
+ "45": {
+  "name": "Vileplume",
+  "sprite": "vileplume.png"
+ },
+ "46": {
+  "name": "Paras",
+  "sprite": "paras.png"
+ },
+ "47": {
+  "name": "Parasect",
+  "sprite": "parasect.png"
+ },
+ "48": {
+  "name": "Venonat",
+  "sprite": "venonat.png"
+ },
+ "49": {
+  "name": "Venomoth",
+  "sprite": "venomoth.png"
+ },
+ "50": {
+  "name": "Diglett",
+  "sprite": "diglett.png"
+ },
+ "51": {
+  "name": "Dugtrio",
+  "sprite": "dugtrio.png"
+ },
+ "52": {
+  "name": "Meowth",
+  "sprite": "meowth.png"
+ },
+ "53": {
+  "name": "Persian",
+  "sprite": "persian.png"
+ },
+ "54": {
+  "name": "Psyduck",
+  "sprite": "psyduck.png"
+ },
+ "55": {
+  "name": "Golduck",
+  "sprite": "golduck.png"
+ },
+ "56": {
+  "name": "Mankey",
+  "sprite": "mankey.png"
+ },
+ "57": {
+  "name": "Primeape",
+  "sprite": "primeape.png"
+ },
+ "58": {
+  "name": "Growlithe",
+  "sprite": "growlithe.png"
+ },
+ "59": {
+  "name": "Arcanine",
+  "sprite": "arcanine.png"
+ },
+ "60": {
+  "name": "Poliwag",
+  "sprite": "poliwag.png"
+ },
+ "61": {
+  "name": "Poliwhirl",
+  "sprite": "poliwhirl.png"
+ },
+ "62": {
+  "name": "Poliwrath",
+  "sprite": "poliwrath.png"
+ },
+ "63": {
+  "name": "Abra",
+  "sprite": "abra.png"
+ },
+ "64": {
+  "name": "Kadabra",
+  "sprite": "kadabra.png"
+ },
+ "65": {
+  "name": "Alakazam",
+  "sprite": "alakazam.png"
+ },
+ "66": {
+  "name": "Machop",
+  "sprite": "machop.png"
+ },
+ "67": {
+  "name": "Machoke",
+  "sprite": "machoke.png"
+ },
+ "68": {
+  "name": "Machamp",
+  "sprite": "machamp.png"
+ },
+ "69": {
+  "name": "Bellsprout",
+  "sprite": "bellsprout.png"
+ },
+ "70": {
+  "name": "Weepinbell",
+  "sprite": "weepinbell.png"
+ },
+ "71": {
+  "name": "Victreebel",
+  "sprite": "victreebel.png"
+ },
+ "72": {
+  "name": "Tentacool",
+  "sprite": "tentacool.png"
+ },
+ "73": {
+  "name": "Tentacruel",
+  "sprite": "tentacruel.png"
+ },
+ "74": {
+  "name": "Geodude",
+  "sprite": "geodude.png"
+ },
+ "75": {
+  "name": "Graveler",
+  "sprite": "graveler.png"
+ },
+ "76": {
+  "name": "Golem",
+  "sprite": "golem.png"
+ },
+ "77": {
+  "name": "Ponyta",
+  "sprite": "ponyta.png"
+ },
+ "78": {
+  "name": "Rapidash",
+  "sprite": "rapidash.png"
+ },
+ "79": {
+  "name": "Slowpoke",
+  "sprite": "slowpoke.png"
+ },
+ "80": {
+  "name": "Slowbro",
+  "sprite": "slowbro.png"
+ },
+ "81": {
+  "name": "Magnemite",
+  "sprite": "magnemite.png"
+ },
+ "82": {
+  "name": "Magneton",
+  "sprite": "magneton.png"
+ },
+ "83": {
+  "name": "Farfetch'd",
+  "sprite": "farfetchd.png"
+ },
+ "84": {
+  "name": "Doduo",
+  "sprite": "doduo.png"
+ },
+ "85": {
+  "name": "Dodrio",
+  "sprite": "dodrio.png"
+ },
+ "86": {
+  "name": "Seel",
+  "sprite": "seel.png"
+ },
+ "87": {
+  "name": "Dewgong",
+  "sprite": "dewgong.png"
+ },
+ "88": {
+  "name": "Grimer",
+  "sprite": "grimer.png"
+ },
+ "89": {
+  "name": "Muk",
+  "sprite": "muk.png"
+ },
+ "90": {
+  "name": "Shellder",
+  "sprite": "shellder.png"
+ },
+ "91": {
+  "name": "Cloyster",
+  "sprite": "cloyster.png"
+ },
+ "92": {
+  "name": "Gastly",
+  "sprite": "gastly.png"
+ },
+ "93": {
+  "name": "Haunter",
+  "sprite": "haunter.png"
+ },
+ "94": {
+  "name": "Gengar",
+  "sprite": "gengar.png"
+ },
+ "95": {
+  "name": "Onix",
+  "sprite": "onix.png"
+ },
+ "96": {
+  "name": "Drowzee",
+  "sprite": "drowzee.png"
+ },
+ "97": {
+  "name": "Hypno",
+  "sprite": "hypno.png"
+ },
+ "98": {
+  "name": "Krabby",
+  "sprite": "krabby.png"
+ },
+ "99": {
+  "name": "Kingler",
+  "sprite": "kingler.png"
+ },
+ "100": {
+  "name": "Voltorb",
+  "sprite": "voltorb.png"
+ },
+ "101": {
+  "name": "Electrode",
+  "sprite": "electrode.png"
+ },
+ "102": {
+  "name": "Exeggcute",
+  "sprite": "exeggcute.png"
+ },
+ "103": {
+  "name": "Exeggutor",
+  "sprite": "exeggutor.png"
+ },
+ "104": {
+  "name": "Cubone",
+  "sprite": "cubone.png"
+ },
+ "105": {
+  "name": "Marowak",
+  "sprite": "marowak.png"
+ },
+ "106": {
+  "name": "Hitmonlee",
+  "sprite": "hitmonlee.png"
+ },
+ "107": {
+  "name": "Hitmonchan",
+  "sprite": "hitmonchan.png"
+ },
+ "108": {
+  "name": "Lickitung",
+  "sprite": "lickitung.png"
+ },
+ "109": {
+  "name": "Koffing",
+  "sprite": "koffing.png"
+ },
+ "110": {
+  "name": "Weezing",
+  "sprite": "weezing.png"
+ },
+ "111": {
+  "name": "Rhyhorn",
+  "sprite": "rhyhorn.png"
+ },
+ "112": {
+  "name": "Rhydon",
+  "sprite": "rhydon.png"
+ },
+ "113": {
+  "name": "Chansey",
+  "sprite": "chansey.png"
+ },
+ "114": {
+  "name": "Tangela",
+  "sprite": "tangela.png"
+ },
+ "115": {
+  "name": "Kangaskhan",
+  "sprite": "kangaskhan.png"
+ },
+ "116": {
+  "name": "Horsea",
+  "sprite": "horsea.png"
+ },
+ "117": {
+  "name": "Seadra",
+  "sprite": "seadra.png"
+ },
+ "118": {
+  "name": "Goldeen",
+  "sprite": "goldeen.png"
+ },
+ "119": {
+  "name": "Seaking",
+  "sprite": "seaking.png"
+ },
+ "120": {
+  "name": "Staryu",
+  "sprite": "staryu.png"
+ },
+ "121": {
+  "name": "Starmie",
+  "sprite": "starmie.png"
+ },
+ "122": {
+  "name": "Mr. Mime",
+  "sprite": "mr-mime.png"
+ },
+ "123": {
+  "name": "Scyther",
+  "sprite": "scyther.png"
+ },
+ "124": {
+  "name": "Jynx",
+  "sprite": "jynx.png"
+ },
+ "125": {
+  "name": "Electabuzz",
+  "sprite": "electabuzz.png"
+ },
+ "126": {
+  "name": "Magmar",
+  "sprite": "magmar.png"
+ },
+ "127": {
+  "name": "Pinsir",
+  "sprite": "pinsir.png"
+ },
+ "128": {
+  "name": "Tauros",
+  "sprite": "tauros.png"
+ },
+ "129": {
+  "name": "Magikarp",
+  "sprite": "magikarp.png"
+ },
+ "130": {
+  "name": "Gyarados",
+  "sprite": "gyarados.png"
+ },
+ "131": {
+  "name": "Lapras",
+  "sprite": "lapras.png"
+ },
+ "132": {
+  "name": "Ditto",
+  "sprite": "ditto.png"
+ },
+ "133": {
+  "name": "Eevee",
+  "sprite": "eevee.png"
+ },
+ "134": {
+  "name": "Vaporeon",
+  "sprite": "vaporeon.png"
+ },
+ "135": {
+  "name": "Jolteon",
+  "sprite": "jolteon.png"
+ },
+ "136": {
+  "name": "Flareon",
+  "sprite": "flareon.png"
+ },
+ "137": {
+  "name": "Porygon",
+  "sprite": "porygon.png"
+ },
+ "138": {
+  "name": "Omanyte",
+  "sprite": "omanyte.png"
+ },
+ "139": {
+  "name": "Omastar",
+  "sprite": "omastar.png"
+ },
+ "140": {
+  "name": "Kabuto",
+  "sprite": "kabuto.png"
+ },
+ "141": {
+  "name": "Kabutops",
+  "sprite": "kabutops.png"
+ },
+ "142": {
+  "name": "Aerodactyl",
+  "sprite": "aerodactyl.png"
+ },
+ "143": {
+  "name": "Snorlax",
+  "sprite": "snorlax.png"
+ },
+ "144": {
+  "name": "Articuno",
+  "sprite": "articuno.png"
+ },
+ "145": {
+  "name": "Zapdos",
+  "sprite": "zapdos.png"
+ },
+ "146": {
+  "name": "Moltres",
+  "sprite": "moltres.png"
+ },
+ "147": {
+  "name": "Dratini",
+  "sprite": "dratini.png"
+ },
+ "148": {
+  "name": "Dragonair",
+  "sprite": "dragonair.png"
+ },
+ "149": {
+  "name": "Dragonite",
+  "sprite": "dragonite.png"
+ },
+ "150": {
+  "name": "Mewtwo",
+  "sprite": "mewtwo.png"
+ },
+ "151": {
+  "name": "Mew",
+  "sprite": "mew.png"
+ },
+ "152": {
+  "name": "Chikorita",
+  "sprite": "chikorita.png"
+ },
+ "153": {
+  "name": "Bayleef",
+  "sprite": "bayleef.png"
+ },
+ "154": {
+  "name": "Meganium",
+  "sprite": "meganium.png"
+ },
+ "155": {
+  "name": "Cyndaquil",
+  "sprite": "cyndaquil.png"
+ },
+ "156": {
+  "name": "Quilava",
+  "sprite": "quilava.png"
+ },
+ "157": {
+  "name": "Typhlosion",
+  "sprite": "typhlosion.png"
+ },
+ "158": {
+  "name": "Totodile",
+  "sprite": "totodile.png"
+ },
+ "159": {
+  "name": "Croconaw",
+  "sprite": "croconaw.png"
+ },
+ "160": {
+  "name": "Feraligatr",
+  "sprite": "feraligatr.png"
+ },
+ "161": {
+  "name": "Sentret",
+  "sprite": "sentret.png"
+ },
+ "162": {
+  "name": "Furret",
+  "sprite": "furret.png"
+ },
+ "163": {
+  "name": "Hoothoot",
+  "sprite": "hoothoot.png"
+ },
+ "164": {
+  "name": "Noctowl",
+  "sprite": "noctowl.png"
+ },
+ "165": {
+  "name": "Ledyba",
+  "sprite": "ledyba.png"
+ },
+ "166": {
+  "name": "Ledian",
+  "sprite": "ledian.png"
+ },
+ "167": {
+  "name": "Spinarak",
+  "sprite": "spinarak.png"
+ },
+ "168": {
+  "name": "Ariados",
+  "sprite": "ariados.png"
+ },
+ "169": {
+  "name": "Crobat",
+  "sprite": "crobat.png"
+ },
+ "170": {
+  "name": "Chinchou",
+  "sprite": "chinchou.png"
+ },
+ "171": {
+  "name": "Lanturn",
+  "sprite": "lanturn.png"
+ },
+ "172": {
+  "name": "Pichu",
+  "sprite": "pichu.png"
+ },
+ "173": {
+  "name": "Cleffa",
+  "sprite": "cleffa.png"
+ },
+ "174": {
+  "name": "Igglybuff",
+  "sprite": "igglybuff.png"
+ },
+ "175": {
+  "name": "Togepi",
+  "sprite": "togepi.png"
+ },
+ "176": {
+  "name": "Togetic",
+  "sprite": "togetic.png"
+ },
+ "177": {
+  "name": "Natu",
+  "sprite": "natu.png"
+ },
+ "178": {
+  "name": "Xatu",
+  "sprite": "xatu.png"
+ },
+ "179": {
+  "name": "Mareep",
+  "sprite": "mareep.png"
+ },
+ "180": {
+  "name": "Flaaffy",
+  "sprite": "flaaffy.png"
+ },
+ "181": {
+  "name": "Ampharos",
+  "sprite": "ampharos.png"
+ },
+ "182": {
+  "name": "Bellossom",
+  "sprite": "bellossom.png"
+ },
+ "183": {
+  "name": "Marill",
+  "sprite": "marill.png"
+ },
+ "184": {
+  "name": "Azumarill",
+  "sprite": "azumarill.png"
+ },
+ "185": {
+  "name": "Sudowoodo",
+  "sprite": "sudowoodo.png"
+ },
+ "186": {
+  "name": "Politoed",
+  "sprite": "politoed.png"
+ },
+ "187": {
+  "name": "Hoppip",
+  "sprite": "hoppip.png"
+ },
+ "188": {
+  "name": "Skiploom",
+  "sprite": "skiploom.png"
+ },
+ "189": {
+  "name": "Jumpluff",
+  "sprite": "jumpluff.png"
+ },
+ "190": {
+  "name": "Aipom",
+  "sprite": "aipom.png"
+ },
+ "191": {
+  "name": "Sunkern",
+  "sprite": "sunkern.png"
+ },
+ "192": {
+  "name": "Sunflora",
+  "sprite": "sunflora.png"
+ },
+ "193": {
+  "name": "Yanma",
+  "sprite": "yanma.png"
+ },
+ "194": {
+  "name": "Wooper",
+  "sprite": "wooper.png"
+ },
+ "195": {
+  "name": "Quagsire",
+  "sprite": "quagsire.png"
+ },
+ "196": {
+  "name": "Espeon",
+  "sprite": "espeon.png"
+ },
+ "197": {
+  "name": "Umbreon",
+  "sprite": "umbreon.png"
+ },
+ "198": {
+  "name": "Murkrow",
+  "sprite": "murkrow.png"
+ },
+ "199": {
+  "name": "Slowking",
+  "sprite": "slowking.png"
+ },
+ "200": {
+  "name": "Misdreavus",
+  "sprite": "misdreavus.png"
+ },
+ "201": {
+  "name": "Unown",
+  "sprite": "unown.png"
+ },
+ "202": {
+  "name": "Wobbuffet",
+  "sprite": "wobbuffet.png"
+ },
+ "203": {
+  "name": "Girafarig",
+  "sprite": "girafarig.png"
+ },
+ "204": {
+  "name": "Pineco",
+  "sprite": "pineco.png"
+ },
+ "205": {
+  "name": "Forretress",
+  "sprite": "forretress.png"
+ },
+ "206": {
+  "name": "Dunsparce",
+  "sprite": "dunsparce.png"
+ },
+ "207": {
+  "name": "Gligar",
+  "sprite": "gligar.png"
+ },
+ "208": {
+  "name": "Steelix",
+  "sprite": "steelix.png"
+ },
+ "209": {
+  "name": "Snubbull",
+  "sprite": "snubbull.png"
+ },
+ "210": {
+  "name": "Granbull",
+  "sprite": "granbull.png"
+ },
+ "211": {
+  "name": "Qwilfish",
+  "sprite": "qwilfish.png"
+ },
+ "212": {
+  "name": "Scizor",
+  "sprite": "scizor.png"
+ },
+ "213": {
+  "name": "Shuckle",
+  "sprite": "shuckle.png"
+ },
+ "214": {
+  "name": "Heracross",
+  "sprite": "heracross.png"
+ },
+ "215": {
+  "name": "Sneasel",
+  "sprite": "sneasel.png"
+ },
+ "216": {
+  "name": "Teddiursa",
+  "sprite": "teddiursa.png"
+ },
+ "217": {
+  "name": "Ursaring",
+  "sprite": "ursaring.png"
+ },
+ "218": {
+  "name": "Slugma",
+  "sprite": "slugma.png"
+ },
+ "219": {
+  "name": "Magcargo",
+  "sprite": "magcargo.png"
+ },
+ "220": {
+  "name": "Swinub",
+  "sprite": "swinub.png"
+ },
+ "221": {
+  "name": "Piloswine",
+  "sprite": "piloswine.png"
+ },
+ "222": {
+  "name": "Corsola",
+  "sprite": "corsola.png"
+ },
+ "223": {
+  "name": "Remoraid",
+  "sprite": "remoraid.png"
+ },
+ "224": {
+  "name": "Octillery",
+  "sprite": "octillery.png"
+ },
+ "225": {
+  "name": "Delibird",
+  "sprite": "delibird.png"
+ },
+ "226": {
+  "name": "Mantine",
+  "sprite": "mantine.png"
+ },
+ "227": {
+  "name": "Skarmory",
+  "sprite": "skarmory.png"
+ },
+ "228": {
+  "name": "Houndour",
+  "sprite": "houndour.png"
+ },
+ "229": {
+  "name": "Houndoom",
+  "sprite": "houndoom.png"
+ },
+ "230": {
+  "name": "Kingdra",
+  "sprite": "kingdra.png"
+ },
+ "231": {
+  "name": "Phanpy",
+  "sprite": "phanpy.png"
+ },
+ "232": {
+  "name": "Donphan",
+  "sprite": "donphan.png"
+ },
+ "233": {
+  "name": "Porygon2",
+  "sprite": "porygon2.png"
+ },
+ "234": {
+  "name": "Stantler",
+  "sprite": "stantler.png"
+ },
+ "235": {
+  "name": "Smeargle",
+  "sprite": "smeargle.png"
+ },
+ "236": {
+  "name": "Tyrogue",
+  "sprite": "tyrogue.png"
+ },
+ "237": {
+  "name": "Hitmontop",
+  "sprite": "hitmontop.png"
+ },
+ "238": {
+  "name": "Smoochum",
+  "sprite": "smoochum.png"
+ },
+ "239": {
+  "name": "Elekid",
+  "sprite": "elekid.png"
+ },
+ "240": {
+  "name": "Magby",
+  "sprite": "magby.png"
+ },
+ "241": {
+  "name": "Miltank",
+  "sprite": "miltank.png"
+ },
+ "242": {
+  "name": "Blissey",
+  "sprite": "blissey.png"
+ },
+ "243": {
+  "name": "Raikou",
+  "sprite": "raikou.png"
+ },
+ "244": {
+  "name": "Entei",
+  "sprite": "entei.png"
+ },
+ "245": {
+  "name": "Suicune",
+  "sprite": "suicune.png"
+ },
+ "246": {
+  "name": "Larvitar",
+  "sprite": "larvitar.png"
+ },
+ "247": {
+  "name": "Pupitar",
+  "sprite": "pupitar.png"
+ },
+ "248": {
+  "name": "Tyranitar",
+  "sprite": "tyranitar.png"
+ },
+ "249": {
+  "name": "Lugia",
+  "sprite": "lugia.png"
+ },
+ "250": {
+  "name": "Ho-oh",
+  "sprite": "ho-oh.png"
+ },
+ "251": {
+  "name": "Celebi",
+  "sprite": "celebi.png"
+ },
+ "252": {
+  "name": "Treecko",
+  "sprite": "treecko.png"
+ },
+ "253": {
+  "name": "Grovyle",
+  "sprite": "grovyle.png"
+ },
+ "254": {
+  "name": "Sceptile",
+  "sprite": "sceptile.png"
+ },
+ "255": {
+  "name": "Torchic",
+  "sprite": "torchic.png"
+ },
+ "256": {
+  "name": "Combusken",
+  "sprite": "combusken.png"
+ },
+ "257": {
+  "name": "Blaziken",
+  "sprite": "blaziken.png"
+ },
+ "258": {
+  "name": "Mudkip",
+  "sprite": "mudkip.png"
+ },
+ "259": {
+  "name": "Marshtomp",
+  "sprite": "marshtomp.png"
+ },
+ "260": {
+  "name": "Swampert",
+  "sprite": "swampert.png"
+ },
+ "261": {
+  "name": "Poochyena",
+  "sprite": "poochyena.png"
+ },
+ "262": {
+  "name": "Mightyena",
+  "sprite": "mightyena.png"
+ },
+ "263": {
+  "name": "Zigzagoon",
+  "sprite": "zigzagoon.png"
+ },
+ "264": {
+  "name": "Linoone",
+  "sprite": "linoone.png"
+ },
+ "265": {
+  "name": "Wurmple",
+  "sprite": "wurmple.png"
+ },
+ "266": {
+  "name": "Silcoon",
+  "sprite": "silcoon.png"
+ },
+ "267": {
+  "name": "Beautifly",
+  "sprite": "beautifly.png"
+ },
+ "268": {
+  "name": "Cascoon",
+  "sprite": "cascoon.png"
+ },
+ "269": {
+  "name": "Dustox",
+  "sprite": "dustox.png"
+ },
+ "270": {
+  "name": "Lotad",
+  "sprite": "lotad.png"
+ },
+ "271": {
+  "name": "Lombre",
+  "sprite": "lombre.png"
+ },
+ "272": {
+  "name": "Ludicolo",
+  "sprite": "ludicolo.png"
+ },
+ "273": {
+  "name": "Seedot",
+  "sprite": "seedot.png"
+ },
+ "274": {
+  "name": "Nuzleaf",
+  "sprite": "nuzleaf.png"
+ },
+ "275": {
+  "name": "Shiftry",
+  "sprite": "shiftry.png"
+ },
+ "276": {
+  "name": "Taillow",
+  "sprite": "taillow.png"
+ },
+ "277": {
+  "name": "Swellow",
+  "sprite": "swellow.png"
+ },
+ "278": {
+  "name": "Wingull",
+  "sprite": "wingull.png"
+ },
+ "279": {
+  "name": "Pelipper",
+  "sprite": "pelipper.png"
+ },
+ "280": {
+  "name": "Ralts",
+  "sprite": "ralts.png"
+ },
+ "281": {
+  "name": "Kirlia",
+  "sprite": "kirlia.png"
+ },
+ "282": {
+  "name": "Gardevoir",
+  "sprite": "gardevoir.png"
+ },
+ "283": {
+  "name": "Surskit",
+  "sprite": "surskit.png"
+ },
+ "284": {
+  "name": "Masquerain",
+  "sprite": "masquerain.png"
+ },
+ "285": {
+  "name": "Shroomish",
+  "sprite": "shroomish.png"
+ },
+ "286": {
+  "name": "Breloom",
+  "sprite": "breloom.png"
+ },
+ "287": {
+  "name": "Slakoth",
+  "sprite": "slakoth.png"
+ },
+ "288": {
+  "name": "Vigoroth",
+  "sprite": "vigoroth.png"
+ },
+ "289": {
+  "name": "Slaking",
+  "sprite": "slaking.png"
+ },
+ "290": {
+  "name": "Nincada",
+  "sprite": "nincada.png"
+ },
+ "291": {
+  "name": "Ninjask",
+  "sprite": "ninjask.png"
+ },
+ "292": {
+  "name": "Shedinja",
+  "sprite": "shedinja.png"
+ },
+ "293": {
+  "name": "Whismur",
+  "sprite": "whismur.png"
+ },
+ "294": {
+  "name": "Loudred",
+  "sprite": "loudred.png"
+ },
+ "295": {
+  "name": "Exploud",
+  "sprite": "exploud.png"
+ },
+ "296": {
+  "name": "Makuhita",
+  "sprite": "makuhita.png"
+ },
+ "297": {
+  "name": "Hariyama",
+  "sprite": "hariyama.png"
+ },
+ "298": {
+  "name": "Azurill",
+  "sprite": "azurill.png"
+ },
+ "299": {
+  "name": "Nosepass",
+  "sprite": "nosepass.png"
+ },
+ "300": {
+  "name": "Skitty",
+  "sprite": "skitty.png"
+ },
+ "301": {
+  "name": "Delcatty",
+  "sprite": "delcatty.png"
+ },
+ "302": {
+  "name": "Sableye",
+  "sprite": "sableye.png"
+ },
+ "303": {
+  "name": "Mawile",
+  "sprite": "mawile.png"
+ },
+ "304": {
+  "name": "Aron",
+  "sprite": "aron.png"
+ },
+ "305": {
+  "name": "Lairon",
+  "sprite": "lairon.png"
+ },
+ "306": {
+  "name": "Aggron",
+  "sprite": "aggron.png"
+ },
+ "307": {
+  "name": "Meditite",
+  "sprite": "meditite.png"
+ },
+ "308": {
+  "name": "Medicham",
+  "sprite": "medicham.png"
+ },
+ "309": {
+  "name": "Electrike",
+  "sprite": "electrike.png"
+ },
+ "310": {
+  "name": "Manectric",
+  "sprite": "manectric.png"
+ },
+ "311": {
+  "name": "Plusle",
+  "sprite": "plusle.png"
+ },
+ "312": {
+  "name": "Minun",
+  "sprite": "minun.png"
+ },
+ "313": {
+  "name": "Volbeat",
+  "sprite": "volbeat.png"
+ },
+ "314": {
+  "name": "Illumise",
+  "sprite": "illumise.png"
+ },
+ "315": {
+  "name": "Roselia",
+  "sprite": "roselia.png"
+ },
+ "316": {
+  "name": "Gulpin",
+  "sprite": "gulpin.png"
+ },
+ "317": {
+  "name": "Swalot",
+  "sprite": "swalot.png"
+ },
+ "318": {
+  "name": "Carvanha",
+  "sprite": "carvanha.png"
+ },
+ "319": {
+  "name": "Sharpedo",
+  "sprite": "sharpedo.png"
+ },
+ "320": {
+  "name": "Wailmer",
+  "sprite": "wailmer.png"
+ },
+ "321": {
+  "name": "Wailord",
+  "sprite": "wailord.png"
+ },
+ "322": {
+  "name": "Numel",
+  "sprite": "numel.png"
+ },
+ "323": {
+  "name": "Camerupt",
+  "sprite": "camerupt.png"
+ },
+ "324": {
+  "name": "Torkoal",
+  "sprite": "torkoal.png"
+ },
+ "325": {
+  "name": "Spoink",
+  "sprite": "spoink.png"
+ },
+ "326": {
+  "name": "Grumpig",
+  "sprite": "grumpig.png"
+ },
+ "327": {
+  "name": "Spinda",
+  "sprite": "spinda.png"
+ },
+ "328": {
+  "name": "Trapinch",
+  "sprite": "trapinch.png"
+ },
+ "329": {
+  "name": "Vibrava",
+  "sprite": "vibrava.png"
+ },
+ "330": {
+  "name": "Flygon",
+  "sprite": "flygon.png"
+ },
+ "331": {
+  "name": "Cacnea",
+  "sprite": "cacnea.png"
+ },
+ "332": {
+  "name": "Cacturne",
+  "sprite": "cacturne.png"
+ },
+ "333": {
+  "name": "Swablu",
+  "sprite": "swablu.png"
+ },
+ "334": {
+  "name": "Altaria",
+  "sprite": "altaria.png"
+ },
+ "335": {
+  "name": "Zangoose",
+  "sprite": "zangoose.png"
+ },
+ "336": {
+  "name": "Seviper",
+  "sprite": "seviper.png"
+ },
+ "337": {
+  "name": "Lunatone",
+  "sprite": "lunatone.png"
+ },
+ "338": {
+  "name": "Solrock",
+  "sprite": "solrock.png"
+ },
+ "339": {
+  "name": "Barboach",
+  "sprite": "barboach.png"
+ },
+ "340": {
+  "name": "Whiscash",
+  "sprite": "whiscash.png"
+ },
+ "341": {
+  "name": "Corphish",
+  "sprite": "corphish.png"
+ },
+ "342": {
+  "name": "Crawdaunt",
+  "sprite": "crawdaunt.png"
+ },
+ "343": {
+  "name": "Baltoy",
+  "sprite": "baltoy.png"
+ },
+ "344": {
+  "name": "Claydol",
+  "sprite": "claydol.png"
+ },
+ "345": {
+  "name": "Lileep",
+  "sprite": "lileep.png"
+ },
+ "346": {
+  "name": "Cradily",
+  "sprite": "cradily.png"
+ },
+ "347": {
+  "name": "Anorith",
+  "sprite": "anorith.png"
+ },
+ "348": {
+  "name": "Armaldo",
+  "sprite": "armaldo.png"
+ },
+ "349": {
+  "name": "Feebas",
+  "sprite": "feebas.png"
+ },
+ "350": {
+  "name": "Milotic",
+  "sprite": "milotic.png"
+ },
+ "351": {
+  "name": "Castform",
+  "sprite": "castform.png"
+ },
+ "352": {
+  "name": "Kecleon",
+  "sprite": "kecleon.png"
+ },
+ "353": {
+  "name": "Shuppet",
+  "sprite": "shuppet.png"
+ },
+ "354": {
+  "name": "Banette",
+  "sprite": "banette.png"
+ },
+ "355": {
+  "name": "Duskull",
+  "sprite": "duskull.png"
+ },
+ "356": {
+  "name": "Dusclops",
+  "sprite": "dusclops.png"
+ },
+ "357": {
+  "name": "Tropius",
+  "sprite": "tropius.png"
+ },
+ "358": {
+  "name": "Chimecho",
+  "sprite": "chimecho.png"
+ },
+ "359": {
+  "name": "Absol",
+  "sprite": "absol.png"
+ },
+ "360": {
+  "name": "Wynaut",
+  "sprite": "wynaut.png"
+ },
+ "361": {
+  "name": "Snorunt",
+  "sprite": "snorunt.png"
+ },
+ "362": {
+  "name": "Glalie",
+  "sprite": "glalie.png"
+ },
+ "363": {
+  "name": "Spheal",
+  "sprite": "spheal.png"
+ },
+ "364": {
+  "name": "Sealeo",
+  "sprite": "sealeo.png"
+ },
+ "365": {
+  "name": "Walrein",
+  "sprite": "walrein.png"
+ },
+ "366": {
+  "name": "Clamperl",
+  "sprite": "clamperl.png"
+ },
+ "367": {
+  "name": "Huntail",
+  "sprite": "huntail.png"
+ },
+ "368": {
+  "name": "Gorebyss",
+  "sprite": "gorebyss.png"
+ },
+ "369": {
+  "name": "Relicanth",
+  "sprite": "relicanth.png"
+ },
+ "370": {
+  "name": "Luvdisc",
+  "sprite": "luvdisc.png"
+ },
+ "371": {
+  "name": "Bagon",
+  "sprite": "bagon.png"
+ },
+ "372": {
+  "name": "Shelgon",
+  "sprite": "shelgon.png"
+ },
+ "373": {
+  "name": "Salamence",
+  "sprite": "salamence.png"
+ },
+ "374": {
+  "name": "Beldum",
+  "sprite": "beldum.png"
+ },
+ "375": {
+  "name": "Metang",
+  "sprite": "metang.png"
+ },
+ "376": {
+  "name": "Metagross",
+  "sprite": "metagross.png"
+ },
+ "377": {
+  "name": "Regirock",
+  "sprite": "regirock.png"
+ },
+ "378": {
+  "name": "Regice",
+  "sprite": "regice.png"
+ },
+ "379": {
+  "name": "Registeel",
+  "sprite": "registeel.png"
+ },
+ "380": {
+  "name": "Latias",
+  "sprite": "latias.png"
+ },
+ "381": {
+  "name": "Latios",
+  "sprite": "latios.png"
+ },
+ "382": {
+  "name": "Kyogre",
+  "sprite": "kyogre.png"
+ },
+ "383": {
+  "name": "Groudon",
+  "sprite": "groudon.png"
+ },
+ "384": {
+  "name": "Rayquaza",
+  "sprite": "rayquaza.png"
+ },
+ "385": {
+  "name": "Jirachi",
+  "sprite": "jirachi.png"
+ },
+ "386": {
+  "name": "Deoxys",
+  "sprite": "deoxys-normal.png"
+ },
+ "387": {
+  "name": "Turtwig",
+  "sprite": "turtwig.png"
+ },
+ "388": {
+  "name": "Grotle",
+  "sprite": "grotle.png"
+ },
+ "389": {
+  "name": "Torterra",
+  "sprite": "torterra.png"
+ },
+ "390": {
+  "name": "Chimchar",
+  "sprite": "chimchar.png"
+ },
+ "391": {
+  "name": "Monferno",
+  "sprite": "monferno.png"
+ },
+ "392": {
+  "name": "Infernape",
+  "sprite": "infernape.png"
+ },
+ "393": {
+  "name": "Piplup",
+  "sprite": "piplup.png"
+ },
+ "394": {
+  "name": "Prinplup",
+  "sprite": "prinplup.png"
+ },
+ "395": {
+  "name": "Empoleon",
+  "sprite": "empoleon.png"
+ },
+ "396": {
+  "name": "Starly",
+  "sprite": "starly.png"
+ },
+ "397": {
+  "name": "Staravia",
+  "sprite": "staravia.png"
+ },
+ "398": {
+  "name": "Staraptor",
+  "sprite": "staraptor.png"
+ },
+ "399": {
+  "name": "Bidoof",
+  "sprite": "bidoof.png"
+ },
+ "400": {
+  "name": "Bibarel",
+  "sprite": "bibarel.png"
+ },
+ "401": {
+  "name": "Kricketot",
+  "sprite": "kricketot.png"
+ },
+ "402": {
+  "name": "Kricketune",
+  "sprite": "kricketune.png"
+ },
+ "403": {
+  "name": "Shinx",
+  "sprite": "shinx.png"
+ },
+ "404": {
+  "name": "Luxio",
+  "sprite": "luxio.png"
+ },
+ "405": {
+  "name": "Luxray",
+  "sprite": "luxray.png"
+ },
+ "406": {
+  "name": "Budew",
+  "sprite": "budew.png"
+ },
+ "407": {
+  "name": "Roserade",
+  "sprite": "roserade.png"
+ },
+ "408": {
+  "name": "Cranidos",
+  "sprite": "cranidos.png"
+ },
+ "409": {
+  "name": "Rampardos",
+  "sprite": "rampardos.png"
+ },
+ "410": {
+  "name": "Shieldon",
+  "sprite": "shieldon.png"
+ },
+ "411": {
+  "name": "Bastiodon",
+  "sprite": "bastiodon.png"
+ },
+ "412": {
+  "name": "Burmy",
+  "sprite": "burmy.png"
+ },
+ "413": {
+  "name": "Wormadam",
+  "sprite": "wormadam-plant.png"
+ },
+ "414": {
+  "name": "Mothim",
+  "sprite": "mothim.png"
+ },
+ "415": {
+  "name": "Combee",
+  "sprite": "combee.png"
+ },
+ "416": {
+  "name": "Vespiquen",
+  "sprite": "vespiquen.png"
+ },
+ "417": {
+  "name": "Pachirisu",
+  "sprite": "pachirisu.png"
+ },
+ "418": {
+  "name": "Buizel",
+  "sprite": "buizel.png"
+ },
+ "419": {
+  "name": "Floatzel",
+  "sprite": "floatzel.png"
+ },
+ "420": {
+  "name": "Cherubi",
+  "sprite": "cherubi.png"
+ },
+ "421": {
+  "name": "Cherrim",
+  "sprite": "cherrim.png"
+ },
+ "422": {
+  "name": "Shellos",
+  "sprite": "shellos.png"
+ },
+ "423": {
+  "name": "Gastrodon",
+  "sprite": "gastrodon.png"
+ },
+ "424": {
+  "name": "Ambipom",
+  "sprite": "ambipom.png"
+ },
+ "425": {
+  "name": "Drifloon",
+  "sprite": "drifloon.png"
+ },
+ "426": {
+  "name": "Drifblim",
+  "sprite": "drifblim.png"
+ },
+ "427": {
+  "name": "Buneary",
+  "sprite": "buneary.png"
+ },
+ "428": {
+  "name": "Lopunny",
+  "sprite": "lopunny.png"
+ },
+ "429": {
+  "name": "Mismagius",
+  "sprite": "mismagius.png"
+ },
+ "430": {
+  "name": "Honchkrow",
+  "sprite": "honchkrow.png"
+ },
+ "431": {
+  "name": "Glameow",
+  "sprite": "glameow.png"
+ },
+ "432": {
+  "name": "Purugly",
+  "sprite": "purugly.png"
+ },
+ "433": {
+  "name": "Chingling",
+  "sprite": "chingling.png"
+ },
+ "434": {
+  "name": "Stunky",
+  "sprite": "stunky.png"
+ },
+ "435": {
+  "name": "Skuntank",
+  "sprite": "skuntank.png"
+ },
+ "436": {
+  "name": "Bronzor",
+  "sprite": "bronzor.png"
+ },
+ "437": {
+  "name": "Bronzong",
+  "sprite": "bronzong.png"
+ },
+ "438": {
+  "name": "Bonsly",
+  "sprite": "bonsly.png"
+ },
+ "439": {
+  "name": "Mime Jr.",
+  "sprite": "mime-jr.png"
+ },
+ "440": {
+  "name": "Happiny",
+  "sprite": "happiny.png"
+ },
+ "441": {
+  "name": "Chatot",
+  "sprite": "chatot.png"
+ },
+ "442": {
+  "name": "Spiritomb",
+  "sprite": "spiritomb.png"
+ },
+ "443": {
+  "name": "Gible",
+  "sprite": "gible.png"
+ },
+ "444": {
+  "name": "Gabite",
+  "sprite": "gabite.png"
+ },
+ "445": {
+  "name": "Garchomp",
+  "sprite": "garchomp.png"
+ },
+ "446": {
+  "name": "Munchlax",
+  "sprite": "munchlax.png"
+ },
+ "447": {
+  "name": "Riolu",
+  "sprite": "riolu.png"
+ },
+ "448": {
+  "name": "Lucario",
+  "sprite": "lucario.png"
+ },
+ "449": {
+  "name": "Hippopotas",
+  "sprite": "hippopotas.png"
+ },
+ "450": {
+  "name": "Hippowdon",
+  "sprite": "hippowdon.png"
+ },
+ "451": {
+  "name": "Skorupi",
+  "sprite": "skorupi.png"
+ },
+ "452": {
+  "name": "Drapion",
+  "sprite": "drapion.png"
+ },
+ "453": {
+  "name": "Croagunk",
+  "sprite": "croagunk.png"
+ },
+ "454": {
+  "name": "Toxicroak",
+  "sprite": "toxicroak.png"
+ },
+ "455": {
+  "name": "Carnivine",
+  "sprite": "carnivine.png"
+ },
+ "456": {
+  "name": "Finneon",
+  "sprite": "finneon.png"
+ },
+ "457": {
+  "name": "Lumineon",
+  "sprite": "lumineon.png"
+ },
+ "458": {
+  "name": "Mantyke",
+  "sprite": "mantyke.png"
+ },
+ "459": {
+  "name": "Snover",
+  "sprite": "snover.png"
+ },
+ "460": {
+  "name": "Abomasnow",
+  "sprite": "abomasnow.png"
+ },
+ "461": {
+  "name": "Weavile",
+  "sprite": "weavile.png"
+ },
+ "462": {
+  "name": "Magnezone",
+  "sprite": "magnezone.png"
+ },
+ "463": {
+  "name": "Lickilicky",
+  "sprite": "lickilicky.png"
+ },
+ "464": {
+  "name": "Rhyperior",
+  "sprite": "rhyperior.png"
+ },
+ "465": {
+  "name": "Tangrowth",
+  "sprite": "tangrowth.png"
+ },
+ "466": {
+  "name": "Electivire",
+  "sprite": "electivire.png"
+ },
+ "467": {
+  "name": "Magmortar",
+  "sprite": "magmortar.png"
+ },
+ "468": {
+  "name": "Togekiss",
+  "sprite": "togekiss.png"
+ },
+ "469": {
+  "name": "Yanmega",
+  "sprite": "yanmega.png"
+ },
+ "470": {
+  "name": "Leafeon",
+  "sprite": "leafeon.png"
+ },
+ "471": {
+  "name": "Glaceon",
+  "sprite": "glaceon.png"
+ },
+ "472": {
+  "name": "Gliscor",
+  "sprite": "gliscor.png"
+ },
+ "473": {
+  "name": "Mamoswine",
+  "sprite": "mamoswine.png"
+ },
+ "474": {
+  "name": "Porygon-Z",
+  "sprite": "porygon-z.png"
+ },
+ "475": {
+  "name": "Gallade",
+  "sprite": "gallade.png"
+ },
+ "476": {
+  "name": "Probopass",
+  "sprite": "probopass.png"
+ },
+ "477": {
+  "name": "Dusknoir",
+  "sprite": "dusknoir.png"
+ },
+ "478": {
+  "name": "Froslass",
+  "sprite": "froslass.png"
+ },
+ "479": {
+  "name": "Rotom",
+  "sprite": "rotom.png"
+ },
+ "480": {
+  "name": "Uxie",
+  "sprite": "uxie.png"
+ },
+ "481": {
+  "name": "Mesprit",
+  "sprite": "mesprit.png"
+ },
+ "482": {
+  "name": "Azelf",
+  "sprite": "azelf.png"
+ },
+ "483": {
+  "name": "Dialga",
+  "sprite": "dialga.png"
+ },
+ "484": {
+  "name": "Palkia",
+  "sprite": "palkia.png"
+ },
+ "485": {
+  "name": "Heatran",
+  "sprite": "heatran.png"
+ },
+ "486": {
+  "name": "Regigigas",
+  "sprite": "regigigas.png"
+ },
+ "487": {
+  "name": "Giratina",
+  "sprite": "giratina-altered.png"
+ },
+ "488": {
+  "name": "Cresselia",
+  "sprite": "cresselia.png"
+ },
+ "489": {
+  "name": "Phione",
+  "sprite": "phione.png"
+ },
+ "490": {
+  "name": "Manaphy",
+  "sprite": "manaphy.png"
+ },
+ "491": {
+  "name": "Darkrai",
+  "sprite": "darkrai.png"
+ },
+ "492": {
+  "name": "Shaymin",
+  "sprite": "shaymin-land.png"
+ },
+ "493": {
+  "name": "Arceus",
+  "sprite": "arceus.png"
+ },
+ "494": {
+  "name": "Victini",
+  "sprite": "victini.png"
+ },
+ "495": {
+  "name": "Snivy",
+  "sprite": "snivy.png"
+ },
+ "496": {
+  "name": "Servine",
+  "sprite": "servine.png"
+ },
+ "497": {
+  "name": "Serperior",
+  "sprite": "serperior.png"
+ },
+ "498": {
+  "name": "Tepig",
+  "sprite": "tepig.png"
+ },
+ "499": {
+  "name": "Pignite",
+  "sprite": "pignite.png"
+ },
+ "500": {
+  "name": "Emboar",
+  "sprite": "emboar.png"
+ },
+ "501": {
+  "name": "Oshawott",
+  "sprite": "oshawott.png"
+ },
+ "502": {
+  "name": "Dewott",
+  "sprite": "dewott.png"
+ },
+ "503": {
+  "name": "Samurott",
+  "sprite": "samurott.png"
+ },
+ "504": {
+  "name": "Patrat",
+  "sprite": "patrat.png"
+ },
+ "505": {
+  "name": "Watchog",
+  "sprite": "watchog.png"
+ },
+ "506": {
+  "name": "Lillipup",
+  "sprite": "lillipup.png"
+ },
+ "507": {
+  "name": "Herdier",
+  "sprite": "herdier.png"
+ },
+ "508": {
+  "name": "Stoutland",
+  "sprite": "stoutland.png"
+ },
+ "509": {
+  "name": "Purrloin",
+  "sprite": "purrloin.png"
+ },
+ "510": {
+  "name": "Liepard",
+  "sprite": "liepard.png"
+ },
+ "511": {
+  "name": "Pansage",
+  "sprite": "pansage.png"
+ },
+ "512": {
+  "name": "Simisage",
+  "sprite": "simisage.png"
+ },
+ "513": {
+  "name": "Pansear",
+  "sprite": "pansear.png"
+ },
+ "514": {
+  "name": "Simisear",
+  "sprite": "simisear.png"
+ },
+ "515": {
+  "name": "Panpour",
+  "sprite": "panpour.png"
+ },
+ "516": {
+  "name": "Simipour",
+  "sprite": "simipour.png"
+ },
+ "517": {
+  "name": "Munna",
+  "sprite": "munna.png"
+ },
+ "518": {
+  "name": "Musharna",
+  "sprite": "musharna.png"
+ },
+ "519": {
+  "name": "Pidove",
+  "sprite": "pidove.png"
+ },
+ "520": {
+  "name": "Tranquill",
+  "sprite": "tranquill.png"
+ },
+ "521": {
+  "name": "Unfezant",
+  "sprite": "unfezant.png"
+ },
+ "522": {
+  "name": "Blitzle",
+  "sprite": "blitzle.png"
+ },
+ "523": {
+  "name": "Zebstrika",
+  "sprite": "zebstrika.png"
+ },
+ "524": {
+  "name": "Roggenrola",
+  "sprite": "roggenrola.png"
+ },
+ "525": {
+  "name": "Boldore",
+  "sprite": "boldore.png"
+ },
+ "526": {
+  "name": "Gigalith",
+  "sprite": "gigalith.png"
+ },
+ "527": {
+  "name": "Woobat",
+  "sprite": "woobat.png"
+ },
+ "528": {
+  "name": "Swoobat",
+  "sprite": "swoobat.png"
+ },
+ "529": {
+  "name": "Drilbur",
+  "sprite": "drilbur.png"
+ },
+ "530": {
+  "name": "Excadrill",
+  "sprite": "excadrill.png"
+ },
+ "531": {
+  "name": "Audino",
+  "sprite": "audino.png"
+ },
+ "532": {
+  "name": "Timburr",
+  "sprite": "timburr.png"
+ },
+ "533": {
+  "name": "Gurdurr",
+  "sprite": "gurdurr.png"
+ },
+ "534": {
+  "name": "Conkeldurr",
+  "sprite": "conkeldurr.png"
+ },
+ "535": {
+  "name": "Tympole",
+  "sprite": "tympole.png"
+ },
+ "536": {
+  "name": "Palpitoad",
+  "sprite": "palpitoad.png"
+ },
+ "537": {
+  "name": "Seismitoad",
+  "sprite": "seismitoad.png"
+ },
+ "538": {
+  "name": "Throh",
+  "sprite": "throh.png"
+ },
+ "539": {
+  "name": "Sawk",
+  "sprite": "sawk.png"
+ },
+ "540": {
+  "name": "Sewaddle",
+  "sprite": "sewaddle.png"
+ },
+ "541": {
+  "name": "Swadloon",
+  "sprite": "swadloon.png"
+ },
+ "542": {
+  "name": "Leavanny",
+  "sprite": "leavanny.png"
+ },
+ "543": {
+  "name": "Venipede",
+  "sprite": "venipede.png"
+ },
+ "544": {
+  "name": "Whirlipede",
+  "sprite": "whirlipede.png"
+ },
+ "545": {
+  "name": "Scolipede",
+  "sprite": "scolipede.png"
+ },
+ "546": {
+  "name": "Cottonee",
+  "sprite": "cottonee.png"
+ },
+ "547": {
+  "name": "Whimsicott",
+  "sprite": "whimsicott.png"
+ },
+ "548": {
+  "name": "Petilil",
+  "sprite": "petilil.png"
+ },
+ "549": {
+  "name": "Lilligant",
+  "sprite": "lilligant.png"
+ },
+ "550": {
+  "name": "Basculin",
+  "sprite": "basculin-red-striped.png"
+ },
+ "551": {
+  "name": "Sandile",
+  "sprite": "sandile.png"
+ },
+ "552": {
+  "name": "Krokorok",
+  "sprite": "krokorok.png"
+ },
+ "553": {
+  "name": "Krookodile",
+  "sprite": "krookodile.png"
+ },
+ "554": {
+  "name": "Darumaka",
+  "sprite": "darumaka.png"
+ },
+ "555": {
+  "name": "Darmanitan",
+  "sprite": "darmanitan-standard.png"
+ },
+ "556": {
+  "name": "Maractus",
+  "sprite": "maractus.png"
+ },
+ "557": {
+  "name": "Dwebble",
+  "sprite": "dwebble.png"
+ },
+ "558": {
+  "name": "Crustle",
+  "sprite": "crustle.png"
+ },
+ "559": {
+  "name": "Scraggy",
+  "sprite": "scraggy.png"
+ },
+ "560": {
+  "name": "Scrafty",
+  "sprite": "scrafty.png"
+ },
+ "561": {
+  "name": "Sigilyph",
+  "sprite": "sigilyph.png"
+ },
+ "562": {
+  "name": "Yamask",
+  "sprite": "yamask.png"
+ },
+ "563": {
+  "name": "Cofagrigus",
+  "sprite": "cofagrigus.png"
+ },
+ "564": {
+  "name": "Tirtouga",
+  "sprite": "tirtouga.png"
+ },
+ "565": {
+  "name": "Carracosta",
+  "sprite": "carracosta.png"
+ },
+ "566": {
+  "name": "Archen",
+  "sprite": "archen.png"
+ },
+ "567": {
+  "name": "Archeops",
+  "sprite": "archeops.png"
+ },
+ "568": {
+  "name": "Trubbish",
+  "sprite": "trubbish.png"
+ },
+ "569": {
+  "name": "Garbodor",
+  "sprite": "garbodor.png"
+ },
+ "570": {
+  "name": "Zorua",
+  "sprite": "zorua.png"
+ },
+ "571": {
+  "name": "Zoroark",
+  "sprite": "zoroark.png"
+ },
+ "572": {
+  "name": "Minccino",
+  "sprite": "minccino.png"
+ },
+ "573": {
+  "name": "Cinccino",
+  "sprite": "cinccino.png"
+ },
+ "574": {
+  "name": "Gothita",
+  "sprite": "gothita.png"
+ },
+ "575": {
+  "name": "Gothorita",
+  "sprite": "gothorita.png"
+ },
+ "576": {
+  "name": "Gothitelle",
+  "sprite": "gothitelle.png"
+ },
+ "577": {
+  "name": "Solosis",
+  "sprite": "solosis.png"
+ },
+ "578": {
+  "name": "Duosion",
+  "sprite": "duosion.png"
+ },
+ "579": {
+  "name": "Reuniclus",
+  "sprite": "reuniclus.png"
+ },
+ "580": {
+  "name": "Ducklett",
+  "sprite": "ducklett.png"
+ },
+ "581": {
+  "name": "Swanna",
+  "sprite": "swanna.png"
+ },
+ "582": {
+  "name": "Vanillite",
+  "sprite": "vanillite.png"
+ },
+ "583": {
+  "name": "Vanillish",
+  "sprite": "vanillish.png"
+ },
+ "584": {
+  "name": "Vanilluxe",
+  "sprite": "vanilluxe.png"
+ },
+ "585": {
+  "name": "Deerling",
+  "sprite": "deerling.png"
+ },
+ "586": {
+  "name": "Sawsbuck",
+  "sprite": "sawsbuck.png"
+ },
+ "587": {
+  "name": "Emolga",
+  "sprite": "emolga.png"
+ },
+ "588": {
+  "name": "Karrablast",
+  "sprite": "karrablast.png"
+ },
+ "589": {
+  "name": "Escavalier",
+  "sprite": "escavalier.png"
+ },
+ "590": {
+  "name": "Foongus",
+  "sprite": "foongus.png"
+ },
+ "591": {
+  "name": "Amoonguss",
+  "sprite": "amoonguss.png"
+ },
+ "592": {
+  "name": "Frillish",
+  "sprite": "frillish.png"
+ },
+ "593": {
+  "name": "Jellicent",
+  "sprite": "jellicent.png"
+ },
+ "594": {
+  "name": "Alomomola",
+  "sprite": "alomomola.png"
+ },
+ "595": {
+  "name": "Joltik",
+  "sprite": "joltik.png"
+ },
+ "596": {
+  "name": "Galvantula",
+  "sprite": "galvantula.png"
+ },
+ "597": {
+  "name": "Ferroseed",
+  "sprite": "ferroseed.png"
+ },
+ "598": {
+  "name": "Ferrothorn",
+  "sprite": "ferrothorn.png"
+ },
+ "599": {
+  "name": "Klink",
+  "sprite": "klink.png"
+ },
+ "600": {
+  "name": "Klang",
+  "sprite": "klang.png"
+ },
+ "601": {
+  "name": "Klinklang",
+  "sprite": "klinklang.png"
+ },
+ "602": {
+  "name": "Tynamo",
+  "sprite": "tynamo.png"
+ },
+ "603": {
+  "name": "Eelektrik",
+  "sprite": "eelektrik.png"
+ },
+ "604": {
+  "name": "Eelektross",
+  "sprite": "eelektross.png"
+ },
+ "605": {
+  "name": "Elgyem",
+  "sprite": "elgyem.png"
+ },
+ "606": {
+  "name": "Beheeyem",
+  "sprite": "beheeyem.png"
+ },
+ "607": {
+  "name": "Litwick",
+  "sprite": "litwick.png"
+ },
+ "608": {
+  "name": "Lampent",
+  "sprite": "lampent.png"
+ },
+ "609": {
+  "name": "Chandelure",
+  "sprite": "chandelure.png"
+ },
+ "610": {
+  "name": "Axew",
+  "sprite": "axew.png"
+ },
+ "611": {
+  "name": "Fraxure",
+  "sprite": "fraxure.png"
+ },
+ "612": {
+  "name": "Haxorus",
+  "sprite": "haxorus.png"
+ },
+ "613": {
+  "name": "Cubchoo",
+  "sprite": "cubchoo.png"
+ },
+ "614": {
+  "name": "Beartic",
+  "sprite": "beartic.png"
+ },
+ "615": {
+  "name": "Cryogonal",
+  "sprite": "cryogonal.png"
+ },
+ "616": {
+  "name": "Shelmet",
+  "sprite": "shelmet.png"
+ },
+ "617": {
+  "name": "Accelgor",
+  "sprite": "accelgor.png"
+ },
+ "618": {
+  "name": "Stunfisk",
+  "sprite": "stunfisk.png"
+ },
+ "619": {
+  "name": "Mienfoo",
+  "sprite": "mienfoo.png"
+ },
+ "620": {
+  "name": "Mienshao",
+  "sprite": "mienshao.png"
+ },
+ "621": {
+  "name": "Druddigon",
+  "sprite": "druddigon.png"
+ },
+ "622": {
+  "name": "Golett",
+  "sprite": "golett.png"
+ },
+ "623": {
+  "name": "Golurk",
+  "sprite": "golurk.png"
+ },
+ "624": {
+  "name": "Pawniard",
+  "sprite": "pawniard.png"
+ },
+ "625": {
+  "name": "Bisharp",
+  "sprite": "bisharp.png"
+ },
+ "626": {
+  "name": "Bouffalant",
+  "sprite": "bouffalant.png"
+ },
+ "627": {
+  "name": "Rufflet",
+  "sprite": "rufflet.png"
+ },
+ "628": {
+  "name": "Braviary",
+  "sprite": "braviary.png"
+ },
+ "629": {
+  "name": "Vullaby",
+  "sprite": "vullaby.png"
+ },
+ "630": {
+  "name": "Mandibuzz",
+  "sprite": "mandibuzz.png"
+ },
+ "631": {
+  "name": "Heatmor",
+  "sprite": "heatmor.png"
+ },
+ "632": {
+  "name": "Durant",
+  "sprite": "durant.png"
+ },
+ "633": {
+  "name": "Deino",
+  "sprite": "deino.png"
+ },
+ "634": {
+  "name": "Zweilous",
+  "sprite": "zweilous.png"
+ },
+ "635": {
+  "name": "Hydreigon",
+  "sprite": "hydreigon.png"
+ },
+ "636": {
+  "name": "Larvesta",
+  "sprite": "larvesta.png"
+ },
+ "637": {
+  "name": "Volcarona",
+  "sprite": "volcarona.png"
+ },
+ "638": {
+  "name": "Cobalion",
+  "sprite": "cobalion.png"
+ },
+ "639": {
+  "name": "Terrakion",
+  "sprite": "terrakion.png"
+ },
+ "640": {
+  "name": "Virizion",
+  "sprite": "virizion.png"
+ },
+ "641": {
+  "name": "Tornadus",
+  "sprite": "tornadus-incarnate.png"
+ },
+ "642": {
+  "name": "Thundurus",
+  "sprite": "thundurus-incarnate.png"
+ },
+ "643": {
+  "name": "Reshiram",
+  "sprite": "reshiram.png"
+ },
+ "644": {
+  "name": "Zekrom",
+  "sprite": "zekrom.png"
+ },
+ "645": {
+  "name": "Landorus",
+  "sprite": "landorus-incarnate.png"
+ },
+ "646": {
+  "name": "Kyurem",
+  "sprite": "kyurem.png"
+ },
+ "647": {
+  "name": "Keldeo",
+  "sprite": "keldeo-ordinary.png"
+ },
+ "648": {
+  "name": "Meloetta",
+  "sprite": "meloetta-aria.png"
+ },
+ "649": {
+  "name": "Genesect",
+  "sprite": "genesect.png"
+ },
+ "650": {
+  "name": "Chespin",
+  "sprite": "chespin.png"
+ },
+ "651": {
+  "name": "Quilladin",
+  "sprite": "quilladin.png"
+ },
+ "652": {
+  "name": "Chesnaught",
+  "sprite": "chesnaught.png"
+ },
+ "653": {
+  "name": "Fennekin",
+  "sprite": "fennekin.png"
+ },
+ "654": {
+  "name": "Braixen",
+  "sprite": "braixen.png"
+ },
+ "655": {
+  "name": "Delphox",
+  "sprite": "delphox.png"
+ },
+ "656": {
+  "name": "Froakie",
+  "sprite": "froakie.png"
+ },
+ "657": {
+  "name": "Frogadier",
+  "sprite": "frogadier.png"
+ },
+ "658": {
+  "name": "Greninja",
+  "sprite": "greninja.png"
+ },
+ "659": {
+  "name": "Bunnelby",
+  "sprite": "bunnelby.png"
+ },
+ "660": {
+  "name": "Diggersby",
+  "sprite": "diggersby.png"
+ },
+ "661": {
+  "name": "Fletchling",
+  "sprite": "fletchling.png"
+ },
+ "662": {
+  "name": "Fletchinder",
+  "sprite": "fletchinder.png"
+ },
+ "663": {
+  "name": "Talonflame",
+  "sprite": "talonflame.png"
+ },
+ "664": {
+  "name": "Scatterbug",
+  "sprite": "scatterbug.png"
+ },
+ "665": {
+  "name": "Spewpa",
+  "sprite": "spewpa.png"
+ },
+ "666": {
+  "name": "Vivillon",
+  "sprite": "vivillon.png"
+ },
+ "667": {
+  "name": "Litleo",
+  "sprite": "litleo.png"
+ },
+ "668": {
+  "name": "Pyroar",
+  "sprite": "pyroar.png"
+ },
+ "669": {
+  "name": "Flabébé",
+  "sprite": "flabebe.png"
+ },
+ "670": {
+  "name": "Floette",
+  "sprite": "floette.png"
+ },
+ "671": {
+  "name": "Florges",
+  "sprite": "florges.png"
+ },
+ "672": {
+  "name": "Skiddo",
+  "sprite": "skiddo.png"
+ },
+ "673": {
+  "name": "Gogoat",
+  "sprite": "gogoat.png"
+ },
+ "674": {
+  "name": "Pancham",
+  "sprite": "pancham.png"
+ },
+ "675": {
+  "name": "Pangoro",
+  "sprite": "pangoro.png"
+ },
+ "676": {
+  "name": "Furfrou",
+  "sprite": "furfrou.png"
+ },
+ "677": {
+  "name": "Espurr",
+  "sprite": "espurr.png"
+ },
+ "678": {
+  "name": "Meowstic",
+  "sprite": "meowstic-male.png"
+ },
+ "679": {
+  "name": "Honedge",
+  "sprite": "honedge.png"
+ },
+ "680": {
+  "name": "Doublade",
+  "sprite": "doublade.png"
+ },
+ "681": {
+  "name": "Aegislash",
+  "sprite": "aegislash-shield.png"
+ },
+ "682": {
+  "name": "Spritzee",
+  "sprite": "spritzee.png"
+ },
+ "683": {
+  "name": "Aromatisse",
+  "sprite": "aromatisse.png"
+ },
+ "684": {
+  "name": "Swirlix",
+  "sprite": "swirlix.png"
+ },
+ "685": {
+  "name": "Slurpuff",
+  "sprite": "slurpuff.png"
+ },
+ "686": {
+  "name": "Inkay",
+  "sprite": "inkay.png"
+ },
+ "687": {
+  "name": "Malamar",
+  "sprite": "malamar.png"
+ },
+ "688": {
+  "name": "Binacle",
+  "sprite": "binacle.png"
+ },
+ "689": {
+  "name": "Barbaracle",
+  "sprite": "barbaracle.png"
+ },
+ "690": {
+  "name": "Skrelp",
+  "sprite": "skrelp.png"
+ },
+ "691": {
+  "name": "Dragalge",
+  "sprite": "dragalge.png"
+ },
+ "692": {
+  "name": "Clauncher",
+  "sprite": "clauncher.png"
+ },
+ "693": {
+  "name": "Clawitzer",
+  "sprite": "clawitzer.png"
+ },
+ "694": {
+  "name": "Helioptile",
+  "sprite": "helioptile.png"
+ },
+ "695": {
+  "name": "Heliolisk",
+  "sprite": "heliolisk.png"
+ },
+ "696": {
+  "name": "Tyrunt",
+  "sprite": "tyrunt.png"
+ },
+ "697": {
+  "name": "Tyrantrum",
+  "sprite": "tyrantrum.png"
+ },
+ "698": {
+  "name": "Amaura",
+  "sprite": "amaura.png"
+ },
+ "699": {
+  "name": "Aurorus",
+  "sprite": "aurorus.png"
+ },
+ "700": {
+  "name": "Sylveon",
+  "sprite": "sylveon.png"
+ },
+ "701": {
+  "name": "Hawlucha",
+  "sprite": "hawlucha.png"
+ },
+ "702": {
+  "name": "Dedenne",
+  "sprite": "dedenne.png"
+ },
+ "703": {
+  "name": "Carbink",
+  "sprite": "carbink.png"
+ },
+ "704": {
+  "name": "Goomy",
+  "sprite": "goomy.png"
+ },
+ "705": {
+  "name": "Sliggoo",
+  "sprite": "sliggoo.png"
+ },
+ "706": {
+  "name": "Goodra",
+  "sprite": "goodra.png"
+ },
+ "707": {
+  "name": "Klefki",
+  "sprite": "klefki.png"
+ },
+ "708": {
+  "name": "Phantump",
+  "sprite": "phantump.png"
+ },
+ "709": {
+  "name": "Trevenant",
+  "sprite": "trevenant.png"
+ },
+ "710": {
+  "name": "Pumpkaboo",
+  "sprite": "pumpkaboo-average.png"
+ },
+ "711": {
+  "name": "Gourgeist",
+  "sprite": "gourgeist-average.png"
+ },
+ "712": {
+  "name": "Bergmite",
+  "sprite": "bergmite.png"
+ },
+ "713": {
+  "name": "Avalugg",
+  "sprite": "avalugg.png"
+ },
+ "714": {
+  "name": "Noibat",
+  "sprite": "noibat.png"
+ },
+ "715": {
+  "name": "Noivern",
+  "sprite": "noivern.png"
+ },
+ "716": {
+  "name": "Xerneas",
+  "sprite": "xerneas.png"
+ },
+ "717": {
+  "name": "Yveltal",
+  "sprite": "yveltal.png"
+ },
+ "718": {
+  "name": "Zygarde",
+  "sprite": "zygarde-50.png"
+ },
+ "719": {
+  "name": "Diancie",
+  "sprite": "diancie.png"
+ },
+ "720": {
+  "name": "Hoopa",
+  "sprite": "hoopa-confined.png"
+ },
+ "721": {
+  "name": "Volcanion",
+  "sprite": "volcanion.png"
+ },
+ "722": {
+  "name": "Rowlet",
+  "sprite": "rowlet.png"
+ },
+ "723": {
+  "name": "Dartrix",
+  "sprite": "dartrix.png"
+ },
+ "724": {
+  "name": "Decidueye",
+  "sprite": "decidueye.png"
+ },
+ "725": {
+  "name": "Litten",
+  "sprite": "litten.png"
+ },
+ "726": {
+  "name": "Torracat",
+  "sprite": "torracat.png"
+ },
+ "727": {
+  "name": "Incineroar",
+  "sprite": "incineroar.png"
+ },
+ "728": {
+  "name": "Popplio",
+  "sprite": "popplio.png"
+ },
+ "729": {
+  "name": "Brionne",
+  "sprite": "brionne.png"
+ },
+ "730": {
+  "name": "Primarina",
+  "sprite": "primarina.png"
+ },
+ "731": {
+  "name": "Pikipek",
+  "sprite": "pikipek.png"
+ },
+ "732": {
+  "name": "Trumbeak",
+  "sprite": "trumbeak.png"
+ },
+ "733": {
+  "name": "Toucannon",
+  "sprite": "toucannon.png"
+ },
+ "734": {
+  "name": "Yungoos",
+  "sprite": "yungoos.png"
+ },
+ "735": {
+  "name": "Gumshoos",
+  "sprite": "gumshoos.png"
+ },
+ "736": {
+  "name": "Grubbin",
+  "sprite": "grubbin.png"
+ },
+ "737": {
+  "name": "Charjabug",
+  "sprite": "charjabug.png"
+ },
+ "738": {
+  "name": "Vikavolt",
+  "sprite": "vikavolt.png"
+ },
+ "739": {
+  "name": "Crabrawler",
+  "sprite": "crabrawler.png"
+ },
+ "740": {
+  "name": "Crabominable",
+  "sprite": "crabominable.png"
+ },
+ "741": {
+  "name": "Oricorio",
+  "sprite": "oricorio-baile.png"
+ },
+ "742": {
+  "name": "Cutiefly",
+  "sprite": "cutiefly.png"
+ },
+ "743": {
+  "name": "Ribombee",
+  "sprite": "ribombee.png"
+ },
+ "744": {
+  "name": "Rockruff",
+  "sprite": "rockruff.png"
+ },
+ "745": {
+  "name": "Lycanroc",
+  "sprite": "lycanroc-midday.png"
+ },
+ "746": {
+  "name": "Wishiwashi",
+  "sprite": "wishiwashi-solo.png"
+ },
+ "747": {
+  "name": "Mareanie",
+  "sprite": "mareanie.png"
+ },
+ "748": {
+  "name": "Toxapex",
+  "sprite": "toxapex.png"
+ },
+ "749": {
+  "name": "Mudbray",
+  "sprite": "mudbray.png"
+ },
+ "750": {
+  "name": "Mudsdale",
+  "sprite": "mudsdale.png"
+ },
+ "751": {
+  "name": "Dewpider",
+  "sprite": "dewpider.png"
+ },
+ "752": {
+  "name": "Araquanid",
+  "sprite": "araquanid.png"
+ },
+ "753": {
+  "name": "Fomantis",
+  "sprite": "fomantis.png"
+ },
+ "754": {
+  "name": "Lurantis",
+  "sprite": "lurantis.png"
+ },
+ "755": {
+  "name": "Morelull",
+  "sprite": "morelull.png"
+ },
+ "756": {
+  "name": "Shiinotic",
+  "sprite": "shiinotic.png"
+ },
+ "757": {
+  "name": "Salandit",
+  "sprite": "salandit.png"
+ },
+ "758": {
+  "name": "Salazzle",
+  "sprite": "salazzle.png"
+ },
+ "759": {
+  "name": "Stufful",
+  "sprite": "stufful.png"
+ },
+ "760": {
+  "name": "Bewear",
+  "sprite": "bewear.png"
+ },
+ "761": {
+  "name": "Bounsweet",
+  "sprite": "bounsweet.png"
+ },
+ "762": {
+  "name": "Steenee",
+  "sprite": "steenee.png"
+ },
+ "763": {
+  "name": "Tsareena",
+  "sprite": "tsareena.png"
+ },
+ "764": {
+  "name": "Comfey",
+  "sprite": "comfey.png"
+ },
+ "765": {
+  "name": "Oranguru",
+  "sprite": "oranguru.png"
+ },
+ "766": {
+  "name": "Passimian",
+  "sprite": "passimian.png"
+ },
+ "767": {
+  "name": "Wimpod",
+  "sprite": "wimpod.png"
+ },
+ "768": {
+  "name": "Golisopod",
+  "sprite": "golisopod.png"
+ },
+ "769": {
+  "name": "Sandygast",
+  "sprite": "sandygast.png"
+ },
+ "770": {
+  "name": "Palossand",
+  "sprite": "palossand.png"
+ },
+ "771": {
+  "name": "Pyukumuku",
+  "sprite": "pyukumuku.png"
+ },
+ "772": {
+  "name": "Type: Null",
+  "sprite": "type-null.png"
+ },
+ "773": {
+  "name": "Silvally",
+  "sprite": "silvally.png"
+ },
+ "774": {
+  "name": "Minior",
+  "sprite": "minior-meteor.png"
+ },
+ "775": {
+  "name": "Komala",
+  "sprite": "komala.png"
+ },
+ "776": {
+  "name": "Turtonator",
+  "sprite": "turtonator.png"
+ },
+ "777": {
+  "name": "Togedemaru",
+  "sprite": "togedemaru.png"
+ },
+ "778": {
+  "name": "Mimikyu",
+  "sprite": "mimikyu.png"
+ },
+ "779": {
+  "name": "Bruxish",
+  "sprite": "bruxish.png"
+ },
+ "780": {
+  "name": "Drampa",
+  "sprite": "drampa.png"
+ },
+ "781": {
+  "name": "Dhelmise",
+  "sprite": "dhelmise.png"
+ },
+ "782": {
+  "name": "Jangmo-o",
+  "sprite": "jangmo-o.png"
+ },
+ "783": {
+  "name": "Hakamo-o",
+  "sprite": "hakamo-o.png"
+ },
+ "784": {
+  "name": "Kommo-o",
+  "sprite": "kommo-o.png"
+ },
+ "785": {
+  "name": "Tapu Koko",
+  "sprite": "tapu-koko.png"
+ },
+ "786": {
+  "name": "Tapu Lele",
+  "sprite": "tapu-lele.png"
+ },
+ "787": {
+  "name": "Tapu Bulu",
+  "sprite": "tapu-bulu.png"
+ },
+ "788": {
+  "name": "Tapu Fini",
+  "sprite": "tapu-fini.png"
+ },
+ "789": {
+  "name": "Cosmog",
+  "sprite": "cosmog.png"
+ },
+ "790": {
+  "name": "Cosmoem",
+  "sprite": "cosmoem.png"
+ },
+ "791": {
+  "name": "Solgaleo",
+  "sprite": "solgaleo.png"
+ },
+ "792": {
+  "name": "Lunala",
+  "sprite": "lunala.png"
+ },
+ "793": {
+  "name": "Nihilego",
+  "sprite": "nihilego.png"
+ },
+ "794": {
+  "name": "Buzzwole",
+  "sprite": "buzzwole.png"
+ },
+ "795": {
+  "name": "Pheromosa",
+  "sprite": "pheromosa.png"
+ },
+ "796": {
+  "name": "Xurkitree",
+  "sprite": "xurkitree.png"
+ },
+ "797": {
+  "name": "Celesteela",
+  "sprite": "celesteela.png"
+ },
+ "798": {
+  "name": "Kartana",
+  "sprite": "kartana.png"
+ },
+ "799": {
+  "name": "Guzzlord",
+  "sprite": "guzzlord.png"
+ },
+ "800": {
+  "name": "Necrozma",
+  "sprite": "necrozma.png"
+ },
+ "801": {
+  "name": "Magearna",
+  "sprite": "magearna.png"
+ },
+ "802": {
+  "name": "Marshadow",
+  "sprite": "marshadow.png"
+ },
+ "803": {
+  "name": "Poipole",
+  "sprite": "poipole.png"
+ },
+ "804": {
+  "name": "Naganadel",
+  "sprite": "naganadel.png"
+ },
+ "805": {
+  "name": "Stakataka",
+  "sprite": "stakataka.png"
+ },
+ "806": {
+  "name": "Blacephalon",
+  "sprite": "blacephalon.png"
+ },
+ "807": {
+  "name": "Zeraora",
+  "sprite": "zeraora.png"
+ },
+ "808": {
+  "name": "Meltan",
+  "sprite": "meltan.png"
+ },
+ "809": {
+  "name": "Melmetal",
+  "sprite": "melmetal.png"
+ },
+ "810": {
+  "name": "Grookey",
+  "sprite": "grookey.png"
+ },
+ "811": {
+  "name": "Thwackey",
+  "sprite": "thwackey.png"
+ },
+ "812": {
+  "name": "Rillaboom",
+  "sprite": "rillaboom.png"
+ },
+ "813": {
+  "name": "Scorbunny",
+  "sprite": "scorbunny.png"
+ },
+ "814": {
+  "name": "Raboot",
+  "sprite": "raboot.png"
+ },
+ "815": {
+  "name": "Cinderace",
+  "sprite": "cinderace.png"
+ },
+ "816": {
+  "name": "Sobble",
+  "sprite": "sobble.png"
+ },
+ "817": {
+  "name": "Drizzile",
+  "sprite": "drizzile.png"
+ },
+ "818": {
+  "name": "Inteleon",
+  "sprite": "inteleon.png"
+ },
+ "819": {
+  "name": "Skwovet",
+  "sprite": "skwovet.png"
+ },
+ "820": {
+  "name": "Greedent",
+  "sprite": "greedent.png"
+ },
+ "821": {
+  "name": "Rookidee",
+  "sprite": "rookidee.png"
+ },
+ "822": {
+  "name": "Corvisquire",
+  "sprite": "corvisquire.png"
+ },
+ "823": {
+  "name": "Corviknight",
+  "sprite": "corviknight.png"
+ },
+ "824": {
+  "name": "Blipbug",
+  "sprite": "blipbug.png"
+ },
+ "825": {
+  "name": "Dottler",
+  "sprite": "dottler.png"
+ },
+ "826": {
+  "name": "Orbeetle",
+  "sprite": "orbeetle.png"
+ },
+ "827": {
+  "name": "Nickit",
+  "sprite": "nickit.png"
+ },
+ "828": {
+  "name": "Thievul",
+  "sprite": "thievul.png"
+ },
+ "829": {
+  "name": "Gossifleur",
+  "sprite": "gossifleur.png"
+ },
+ "830": {
+  "name": "Eldegoss",
+  "sprite": "eldegoss.png"
+ },
+ "831": {
+  "name": "Wooloo",
+  "sprite": "wooloo.png"
+ },
+ "832": {
+  "name": "Dubwool",
+  "sprite": "dubwool.png"
+ },
+ "833": {
+  "name": "Chewtle",
+  "sprite": "chewtle.png"
+ },
+ "834": {
+  "name": "Drednaw",
+  "sprite": "drednaw.png"
+ },
+ "835": {
+  "name": "Yamper",
+  "sprite": "yamper.png"
+ },
+ "836": {
+  "name": "Boltund",
+  "sprite": "boltund.png"
+ },
+ "837": {
+  "name": "Rolycoly",
+  "sprite": "rolycoly.png"
+ },
+ "838": {
+  "name": "Carkol",
+  "sprite": "carkol.png"
+ },
+ "839": {
+  "name": "Coalossal",
+  "sprite": "coalossal.png"
+ },
+ "840": {
+  "name": "Applin",
+  "sprite": "applin.png"
+ },
+ "841": {
+  "name": "Flapple",
+  "sprite": "flapple.png"
+ },
+ "842": {
+  "name": "Appletun",
+  "sprite": "appletun.png"
+ },
+ "843": {
+  "name": "Silicobra",
+  "sprite": "silicobra.png"
+ },
+ "844": {
+  "name": "Sandaconda",
+  "sprite": "sandaconda.png"
+ },
+ "845": {
+  "name": "Cramorant",
+  "sprite": "cramorant.png"
+ },
+ "846": {
+  "name": "Arrokuda",
+  "sprite": "arrokuda.png"
+ },
+ "847": {
+  "name": "Barraskewda",
+  "sprite": "barraskewda.png"
+ },
+ "848": {
+  "name": "Toxel",
+  "sprite": "toxel.png"
+ },
+ "849": {
+  "name": "Toxtricity",
+  "sprite": "toxtricity-low-key.png"
+ },
+ "850": {
+  "name": "Sizzlipede",
+  "sprite": "sizzlipede.png"
+ },
+ "851": {
+  "name": "Centiskorch",
+  "sprite": "centiskorch.png"
+ },
+ "852": {
+  "name": "Clobbopus",
+  "sprite": "clobbopus.png"
+ },
+ "853": {
+  "name": "Grapploct",
+  "sprite": "grapploct.png"
+ },
+ "854": {
+  "name": "Sinistea",
+  "sprite": "sinistea.png"
+ },
+ "855": {
+  "name": "Polteageist",
+  "sprite": "polteageist.png"
+ },
+ "856": {
+  "name": "Hatenna",
+  "sprite": "hatenna.png"
+ },
+ "857": {
+  "name": "Hattrem",
+  "sprite": "hattrem.png"
+ },
+ "858": {
+  "name": "Hatterene",
+  "sprite": "hatterene.png"
+ },
+ "859": {
+  "name": "Impidimp",
+  "sprite": "impidimp.png"
+ },
+ "860": {
+  "name": "Morgrem",
+  "sprite": "morgrem.png"
+ },
+ "861": {
+  "name": "Grimmsnarl",
+  "sprite": "grimmsnarl.png"
+ },
+ "862": {
+  "name": "Obstagoon",
+  "sprite": "obstagoon.png"
+ },
+ "863": {
+  "name": "Perrserker",
+  "sprite": "perrserker.png"
+ },
+ "864": {
+  "name": "Cursola",
+  "sprite": "cursola.png"
+ },
+ "865": {
+  "name": "Sirfetch'd",
+  "sprite": "sirfetchd.png"
+ },
+ "866": {
+  "name": "Mr. Rime",
+  "sprite": "mr-rime.png"
+ },
+ "867": {
+  "name": "Runerigus",
+  "sprite": "runerigus.png"
+ },
+ "868": {
+  "name": "Milcery",
+  "sprite": "milcery.png"
+ },
+ "869": {
+  "name": "Alcremie",
+  "sprite": "alcremie.png"
+ },
+ "870": {
+  "name": "Falinks",
+  "sprite": "falinks.png"
+ },
+ "871": {
+  "name": "Pincurchin",
+  "sprite": "pincurchin.png"
+ },
+ "872": {
+  "name": "Snom",
+  "sprite": "snom.png"
+ },
+ "873": {
+  "name": "Frosmoth",
+  "sprite": "frosmoth.png"
+ },
+ "874": {
+  "name": "Stonjourner",
+  "sprite": "stonjourner.png"
+ },
+ "875": {
+  "name": "Eiscue",
+  "sprite": "eiscue-ice.png"
+ },
+ "876": {
+  "name": "Indeedee",
+  "sprite": "indeedee-male.png"
+ },
+ "877": {
+  "name": "Morpeko",
+  "sprite": "morpeko-full-belly.png"
+ },
+ "878": {
+  "name": "Cufant",
+  "sprite": "cufant.png"
+ },
+ "879": {
+  "name": "Copperajah",
+  "sprite": "copperajah.png"
+ },
+ "880": {
+  "name": "Dracozolt",
+  "sprite": "dracozolt.png"
+ },
+ "881": {
+  "name": "Arctozolt",
+  "sprite": "arctozolt.png"
+ },
+ "882": {
+  "name": "Dracovish",
+  "sprite": "dracovish.png"
+ },
+ "883": {
+  "name": "Arctovish",
+  "sprite": "arctovish.png"
+ },
+ "884": {
+  "name": "Duraludon",
+  "sprite": "duraludon.png"
+ },
+ "885": {
+  "name": "Dreepy",
+  "sprite": "dreepy.png"
+ },
+ "886": {
+  "name": "Drakloak",
+  "sprite": "drakloak.png"
+ },
+ "887": {
+  "name": "Dragapult",
+  "sprite": "dragapult.png"
+ },
+ "888": {
+  "name": "Zacian",
+  "sprite": "zacian-crowned.png"
+ },
+ "889": {
+  "name": "Zamazenta",
+  "sprite": "zamazenta-crowned.png"
+ },
+ "890": {
+  "name": "Eternatus",
+  "sprite": "eternatus.png"
+ },
+ "891": {
+  "name": "Kubfu",
+  "sprite": "kubfu.png"
+ },
+ "892": {
+  "name": "Urshifu",
+  "sprite": "urshifu-single-strike.png"
+ },
+ "893": {
+  "name": "Zarude",
+  "sprite": "zarude.png"
+ },
+ "894": {
+  "name": "Regieleki",
+  "sprite": "regieleki.png"
+ },
+ "895": {
+  "name": "Regidrago",
+  "sprite": "regidrago.png"
+ },
+ "896": {
+  "name": "Glastrier",
+  "sprite": "glastrier.png"
+ },
+ "897": {
+  "name": "Spectrier",
+  "sprite": "spectrier.png"
+ },
+ "898": {
+  "name": "Calyrex",
+  "sprite": "calyrex.png"
+ }
+}

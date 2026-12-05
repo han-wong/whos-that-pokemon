@@ -22,7 +22,6 @@ REQUIRED_CONFIG = [
     "SECRET_KEY",
     "SUPABASE_URL",
     "SUPABASE_ANON_KEY",
-    "POKEMON_API_URL",
 ]
 
 
@@ -44,7 +43,6 @@ def _validate_config(app):
         )
 
     _validate_url(app.config["DATABASE_URL"], "DATABASE_URL", {"postgres", "postgresql"})
-    _validate_url(app.config["POKEMON_API_URL"], "POKEMON_API_URL", {"http", "https"})
     _validate_url(app.config["SUPABASE_URL"], "SUPABASE_URL", {"http", "https"})
 
 

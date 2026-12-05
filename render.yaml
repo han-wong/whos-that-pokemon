@@ -12,8 +12,6 @@ services:
         value: Production
       - key: FLASK_SECRET_KEY
         generateValue: true
-      - key: FLASK_POKEMON_API_URL
-        sync: false
       - key: FLASK_SUPABASE_URL
         sync: false
       - key: FLASK_SUPABASE_ANON_KEY
