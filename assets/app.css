@@ -84,12 +84,9 @@
       0 10px 30px rgb(0 0 0 / 0.35);
   }
 
-  /* Letter keys: one fixed square size, so every key lines up whatever
-     the letter's width. */
+  /* Letter keys: the template gives each one fixed square size (size-10,
+     size-11 from 400px), so every key lines up whatever the letter's width. */
   .key {
-    width: 2.5rem;
-    height: 2.5rem;
-    padding: 0;
     font-family: var(--font-mono);
     font-size: 1.05rem;
   }
@@ -109,12 +106,6 @@
     font: inherit;
   }
 
-  @media (min-width: 400px) {
-    .key {
-      width: 2.75rem;
-      height: 2.75rem;
-    }
-  }
 }
 
 /* Pokémon entrance and reveal ------------------------------------------- */
