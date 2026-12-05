@@ -8,29 +8,30 @@
   <a class="tab {{ 'tab-active' if mode != 'choices' }}" href="{{ url_for('play.hi_scores', mode='letters') }}"{% if mode != 'choices' %} aria-current="page"{% endif %}>Spell it</a>
   <a class="tab {{ 'tab-active' if mode == 'choices' }}" href="{{ url_for('play.hi_scores', mode='choices') }}"{% if mode == 'choices' %} aria-current="page"{% endif %}>Pick from 5</a>
 </nav>
-<p class="mt-2 text-sm text-base-content/70">Top 10 players, best score per player</p>
-<div class="mt-4 overflow-x-auto">
-  <table class="table table-zebra">
-    <thead>
-      <tr class="text-info">
-        <th class="w-px"><abbr title="Position" class="no-underline">#</abbr></th>
-        <th>Player</th>
-        <th class="text-right">Score</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for game in games %}
-        <tr>
-          <th><span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-accent font-bold text-accent-content">{{ loop.index }}</span></th>
-          <td>{{ game['player'] }}</td>
-          <td class="text-right font-mono">{{ game['score'] }}</td>
-        </tr>
-      {% else %}
-        <tr>
-          <td colspan="3">No hi-scores yet. Be the first!</td>
-        </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
+<p class="mt-2 text-sm text-base-content/70">The 10 best finished games, saved under a name.</p>
+
+{% if games %}
+  <ol class="hi-score-list mt-4 flex flex-col gap-2">
+    {% for game in games %}
+      <li class="hi-score-row {{ 'is-first' if loop.first }} flex items-center gap-3 rounded-box bg-base-200 px-3 py-2">
+        <span class="hi-score-rank rank-{{ loop.index if loop.index <= 3 else 'rest' }} inline-flex size-8 shrink-0 items-center justify-center rounded-full font-mono font-bold" aria-hidden="true">{{ loop.index }}</span>
+        <span class="flex min-w-0 flex-1 flex-col">
+          <span class="truncate font-semibold">{{ game['player'] }}</span>
+          {% if game['created'] %}
+            <span class="text-xs text-base-content/60">{{ game['created'].strftime('%-d %b %Y') }}</span>
+          {% endif %}
+        </span>
+        <span class="font-mono text-lg tabular-nums {{ 'text-accent' if loop.first }}">{{ '{:,}'.format(game['score']).replace(',', ' ') }}</span>
+      </li>
+    {% endfor %}
+  </ol>
+{% else %}
+  <p class="mt-4 rounded-box bg-base-200 p-4">No hi-scores yet. Be the first!</p>
+{% endif %}
+
+<form method="post" action="{{ url_for('play.new_game') }}" class="mt-5">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+  <input type="hidden" name="mode" value="{{ mode }}" />
+  <button type="submit" class="btn btn-primary">Play {{ 'Pick from 5' if mode == 'choices' else 'Spell it' }}</button>
+</form>
 {% endblock %}
