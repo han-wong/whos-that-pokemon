@@ -42,7 +42,7 @@
   {% if lives and '_' in masked_name %}
     <div class="flex max-w-sm flex-wrap justify-center gap-1.5" role="group" aria-label="Letters">
       {% for c in alphabet %}
-        <button class="btn btn-soft key size-10 p-0 min-[400px]:size-11" id="{{ 'btn' + c }}" onclick="input(this);" value="{{ c }}" aria-label="{{ c }}">{{ c }}</button>
+        <button class="btn key size-10 p-0 min-[400px]:size-11" id="{{ 'btn' + c }}" onclick="input(this);" value="{{ c }}" aria-label="{{ c }}">{{ c }}</button>
       {% endfor %}
     </div>
     {% if score > 0 %}

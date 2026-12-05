@@ -108,6 +108,48 @@
 
 }
 
+/* Menu items on the red bar look like buttons: a white tint and edge,
+   brighter on hover. Outside any layer, so they win over daisyUI's menu. */
+.nav-buttons > li > a,
+.nav-buttons > li > form,
+.nav-menu-button {
+  background-color: rgb(255 255 255 / 0.14);
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: var(--radius-field);
+  color: #ffffff;
+}
+
+.nav-buttons > li > a:hover,
+.nav-buttons > li > form:hover,
+.nav-menu-button:hover {
+  background-color: rgb(255 255 255 / 0.28);
+}
+
+/* Letter keys are light keycaps on the dark screen. Used letters fade to
+   a dim outline, so you can still see which ones you tried. */
+.btn.key {
+  background-color: #eef1f8;
+  color: #14172c;
+  border: 0;
+  border-bottom: 3px solid #9aa6c4;
+  box-shadow: none;
+}
+
+.btn.key:hover {
+  background-color: #ffffff;
+}
+
+.btn.key:active {
+  border-bottom-width: 1px;
+  translate: 0 1px;
+}
+
+.btn.key:disabled {
+  background-color: transparent;
+  color: rgb(238 241 248 / 0.4);
+  border: 1px solid rgb(238 241 248 / 0.18);
+}
+
 /* Menu items show a clear ring when reached with the keyboard (WCAG 2.4.7).
    Outside any layer, so it wins over daisyUI's menu styles. */
 .menu a:focus-visible,
