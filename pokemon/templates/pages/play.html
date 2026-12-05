@@ -33,8 +33,9 @@
   </div>
 </div>
 
-<div class="container" id="pokemon-container">
-  <div class="animation-start">
+{% set pokemon_state = 'is-guessing' if lives and '_' in masked_name else ('is-reveal' if lives else 'is-lost') %}
+<div class="container {{ pokemon_state }}" id="pokemon-container">
+  <div class="pokemon-figure {{ pokemon_state }}">
     <img src="data:image/png;base64,{{ pokemon }}" />
   </div>
 </div>
