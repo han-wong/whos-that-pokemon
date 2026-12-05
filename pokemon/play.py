@@ -95,8 +95,9 @@ def play():
 
     session["game_id"] = game_id
 
-    # Game over — try to finalise the score.
-    if not game["lives"] and not game["player"]:
+    # Game over — try to finalise the score. A game with no points has
+    # nothing for the hi-score list, so it isn't saved under a name.
+    if not game["lives"] and not game["player"] and game["score"]:
         current_user = get_current_user()
         if current_user:
             profile = user_repository.get_user(current_user["id"])
@@ -117,7 +118,7 @@ def play():
         current_app.logger.debug(f"request.form = {request.form}")
         player = request.form.get("player-name") or ""
 
-        if not game["player"] and 3 <= len(player) <= 20:
+        if not game["lives"] and game["score"] and not game["player"] and 3 <= len(player) <= 20:
             game["player"] = player
             game_repository.save_game(game)
             session.pop("game_id", None)
