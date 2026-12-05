@@ -95,19 +95,21 @@ def play():
 
     session["game_id"] = game_id
 
-    # Game over — try to finalise the score.
-    if not game["lives"] and not game["player"]:
+    # Game over — try to finalise the score. A game with no points has
+    # nothing for the hi-score list, so it isn't saved under a name.
+    if not game["lives"] and not game["player"] and game["score"]:
         current_user = get_current_user()
         if current_user:
             profile = user_repository.get_user(current_user["id"])
             if profile:
-                # Logged-in user with a display name: persist user_id so the
-                # leaderboard JOIN always shows their current name, then redirect.
+                # Logged-in user with a display name: save the score under
+                # their name (user_id too, so the leaderboard JOIN always shows
+                # their current name), then show the game-over page with the
+                # Pokémon revealed rather than jumping to the hi-scores.
                 game["user_id"] = current_user["id"]
                 game["player"] = profile["display_name"]
                 game_repository.save_game(game)
                 session.pop("game_id", None)
-                return redirect(url_for("play.hi_scores"))
             # Logged in but no display name set yet — fall through to show the
             # profile prompt in the template.
 
@@ -116,7 +118,7 @@ def play():
         current_app.logger.debug(f"request.form = {request.form}")
         player = request.form.get("player-name") or ""
 
-        if not game["player"] and 3 <= len(player) <= 20:
+        if not game["lives"] and game["score"] and not game["player"] and 3 <= len(player) <= 20:
             game["player"] = player
             game_repository.save_game(game)
             session.pop("game_id", None)

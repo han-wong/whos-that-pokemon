@@ -64,6 +64,16 @@
                 data-confirm="End game and save your score of {{ score }}?">Quit and save score</button>
       </form>
     {% endif %}
+  {% elif not lives and not player and not score %}
+    {# No points, so nothing to put on the hi-score list. #}
+    <p class="text-sm text-base-content/70">No points this time.</p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <form method="post" action="{{ url_for('play.new_game') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+        <button type="submit" class="btn btn-primary">Try again</button>
+      </form>
+      <a class="btn btn-outline btn-accent" href="{{ url_for('play.hi_scores') }}">See hi-scores</a>
+    </div>
   {% elif not lives and not player %}
     <div class="w-full rounded-box bg-base-200 p-4 text-left">
       {% if current_user %}
@@ -79,6 +89,16 @@
           <button class="btn btn-primary self-start" type="submit">Save score</button>
         </form>
       {% endif %}
+    </div>
+  {% elif not lives %}
+    {# The score is already saved (logged in with a display name). #}
+    <p class="text-sm text-base-content/70">Score saved as <span class="font-semibold text-base-content">{{ player }}</span>.</p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <form method="post" action="{{ url_for('play.new_game') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+        <button type="submit" class="btn btn-primary">New game</button>
+      </form>
+      <a class="btn btn-outline btn-accent" href="{{ url_for('play.hi_scores') }}">See hi-scores</a>
     </div>
   {% endif %}
 </div>
