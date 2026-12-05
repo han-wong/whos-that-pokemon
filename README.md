@@ -1,4 +1,4 @@
-# Pokemon Hangman (Flask)
+# Who's That Pokémon? (Flask)
 
 A hangman game where you guess Pokemon names, with a persistent hi-scores leaderboard.
 
@@ -31,7 +31,7 @@ FLASK_SUPABASE_ANON_KEY=<your Supabase anon/public key>
 ## Initialize git (for a fresh clone pointing at the existing GitHub repo)
 - `git init`
 - `git branch -m main`
-- `git remote add origin git@github.com:han-wong/fabulous-simple-freckle.git`
+- `git remote add origin git@github.com:han-wong/whos-that-pokemon.git`
 - `git fetch origin`
 - `git branch --set-upstream-to=origin/main main`
 - `git reset --hard origin/main`
