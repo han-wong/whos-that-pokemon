@@ -7,10 +7,11 @@
     <title>{% block title %}{% endblock %}{% if self.title() | trim %} · {% endif %}Who's That Pokémon?</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}" />
   </head>
-  <body class="pokedex-page min-h-dvh text-base-content antialiased">
+  <body class="pokedex-page flex min-h-dvh flex-col text-base-content antialiased">
     {% include '_navigation.html' %}
-    <main class="flex justify-center px-3 pt-4 pb-10 sm:pt-8">
-      <div class="pokedex-screen w-full max-w-md rounded-box bg-base-100 p-4 sm:p-6">
+    {# On phones the screen fills everything below the menu bar; from 640px it is a framed card on the red case. #}
+    <main class="flex flex-1 justify-center sm:items-start sm:px-3 sm:pt-8 sm:pb-10">
+      <div class="pokedex-screen w-full bg-base-100 p-4 sm:max-w-md sm:rounded-box sm:p-6">
         {% block content %}{% endblock %}
       </div>
     </main>

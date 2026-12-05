@@ -77,11 +77,15 @@
     box-shadow: 0 0 0 2px #1c4f80;
   }
 
-  .pokedex-screen {
-    border: 6px solid var(--color-neutral);
-    box-shadow:
-      inset 0 0 0 2px var(--color-primary),
-      0 10px 30px rgb(0 0 0 / 0.35);
+  /* From 640px the screen is a framed card on the red case. On phones it
+     fills the page below the menu bar, with no frame. */
+  @media (min-width: 640px) {
+    .pokedex-screen {
+      border: 6px solid var(--color-neutral);
+      box-shadow:
+        inset 0 0 0 2px var(--color-primary),
+        0 10px 30px rgb(0 0 0 / 0.35);
+    }
   }
 
   /* Letter keys: the template gives each one fixed square size (size-10,
