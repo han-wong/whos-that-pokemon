@@ -8,7 +8,8 @@
        data-supabase-url="{{ config['SUPABASE_URL'] }}"
        data-supabase-key="{{ config['SUPABASE_ANON_KEY'] }}"
        data-session-url="{{ url_for('pages.create_auth_session') }}"
-       data-done-url="{{ url_for('pages.home') }}">
+       data-done-url="{{ url_for('pages.home') }}"
+       data-reset-path="{{ url_for('pages.reset_password') }}">
     <label class="flex flex-col gap-1" for="auth-email">
       <span class="text-sm">Email</span>
       <input class="input w-full" id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" />
@@ -18,9 +19,11 @@
       <input class="input w-full" id="auth-password" type="password" autocomplete="current-password" placeholder="At least 6 characters" />
     </label>
     <p class="min-h-5 text-sm text-error" id="auth-message" role="alert"></p>
-    <div class="flex gap-3">
+    <p class="text-sm text-info" id="auth-info" role="status"></p>
+    <div class="flex flex-wrap items-center gap-3">
       <button class="btn btn-primary" id="auth-login">Log in</button>
       <button class="btn btn-ghost" id="auth-signup">Sign up</button>
+      <button class="link link-info ml-auto text-sm" id="auth-forgot" type="button">Forgot your password?</button>
     </div>
   </div>
 

@@ -4,10 +4,10 @@
 (() => {
     const form = document.getElementById('auth-form')
     if (!form || !window.supabase) return
-    const { supabaseUrl, supabaseKey, sessionUrl, doneUrl } = form.dataset
+    const { supabaseUrl, supabaseKey, sessionUrl, doneUrl, resetPath } = form.dataset
 
     const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey, {
-        auth: { persistSession: false, autoRefreshToken: false },
+        auth: { persistSession: false, autoRefreshToken: false, flowType: 'implicit' },
     })
 
     async function establishServerSession(session) {
@@ -26,6 +26,12 @@
 
     function showMessage(text) {
         document.getElementById('auth-message').textContent = text
+        document.getElementById('auth-info').textContent = ''
+    }
+
+    function showInfo(text) {
+        document.getElementById('auth-info').textContent = text
+        document.getElementById('auth-message').textContent = ''
     }
 
     function credentials() {
@@ -52,6 +58,30 @@
             return
         }
         await finish(data.session)
+    })
+
+    // Forgot password: Supabase emails a link to /auth/reset. The answer is
+    // the same whether or not the email has an account, so the form can't be
+    // used to find out who plays.
+    document.getElementById('auth-forgot').addEventListener('click', async () => {
+        const email = document.getElementById('auth-email').value.trim()
+        if (!email) {
+            showMessage('Type your email above first, then press "Forgot your password?" again.')
+            document.getElementById('auth-email').focus()
+            return
+        }
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+            redirectTo: new URL(resetPath, window.location.origin).href,
+        })
+        if (error && error.status === 429) {
+            showMessage('Too many reset emails just now. Wait a minute and try again.')
+            return
+        }
+        if (error && error.name !== 'AuthApiError') {
+            showMessage(error.message)
+            return
+        }
+        showInfo(`If ${email} has an account, a reset link is on its way. Check your inbox and spam folder.`)
     })
 
     document.getElementById('auth-signup').addEventListener('click', async () => {

@@ -33,7 +33,7 @@ def test_static_files_are_served_from_public(monkeypatch):
 
     client = create_app().test_client()
 
-    for filename in ["app.css", "play.js", "site.js", "auth.js", "vendor/supabase.js", "wow_1.png", "bg.png"]:
+    for filename in ["app.css", "play.js", "site.js", "auth.js", "reset.js", "vendor/supabase.js", "wow_1.png", "bg.png"]:
         assert client.get(f"/static/{filename}").status_code == 200, filename
 
 
@@ -72,3 +72,20 @@ def test_session_cookie_is_secure_outside_development(monkeypatch):
 
     assert app.config["SESSION_COOKIE_SECURE"] is True
     assert app.config["SESSION_COOKIE_HTTPONLY"] is True
+
+
+def test_password_reset_pages(monkeypatch):
+    setup_valid_env(monkeypatch)
+    monkeypatch.setattr("pokemon.database._ensure_db", lambda: None)
+    client = create_app().test_client()
+
+    login = client.get("/auth").get_data(as_text=True)
+    assert 'id="auth-forgot"' in login
+    assert 'data-reset-path="/auth/reset"' in login
+
+    reset = client.get("/auth/reset")
+    html = reset.get_data(as_text=True)
+    assert reset.status_code == 200
+    assert 'id="reset-form"' in html
+    assert "reset.js" in html
+    assert "<script>" not in html
