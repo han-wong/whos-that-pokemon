@@ -1,5 +1,8 @@
 /* Source for public/static/app.css. Build with: npm run build:css */
-@import "tailwindcss";
+/* Only the templates and scripts are scanned for class names. Without
+   source(none) Tailwind scans every file in the repo, so words in the
+   README or workflow files ("steps", "diff") would pull in unused styles. */
+@import "tailwindcss" source(none);
 @source "../pokemon/templates";
 @source "../public/static/*.js";
 

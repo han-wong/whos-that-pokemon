@@ -1,0 +1,52 @@
+# Runs on every pull request and every push to main. The job is called
+# "tests" so the main branch ruleset can require it as a status check.
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install Python packages
+        run: pip install -r requirements-dev.txt
+
+      - name: Run the tests
+        run: python -m pytest -q
+
+      # Vercel deploys the committed public/static files as they are, with
+      # no Node build. Rebuild them here and fail if the result differs, so
+      # a style change can't go live without its rebuilt app.css.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Node packages
+        run: npm ci
+
+      - name: Check the built static files are up to date
+        run: |
+          npm run build:css
+          npm run --if-present vendor
+          if ! git diff --quiet -- public/static; then
+            echo "::error::public/static is out of date. Run 'npm run build:css' (and 'npm run vendor' if present) and commit the result."
+            git diff --stat -- public/static
+            exit 1
+          fi
