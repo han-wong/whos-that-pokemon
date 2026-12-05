@@ -7,7 +7,7 @@ services:
     startCommand: gunicorn "pokemon:create_app()" -w 1 --log-file - --bind 0.0.0.0:$PORT
     envVars:
       - key: FLASK_DATABASE_URL
-        value: "postgres://<db_user>:<db_password>@<db_host>:5432/<db_name>" # Replace with your Supabase Postgres connection string
+        sync: false # Set in the Render dashboard: the Supabase session pooler URL (IPv4). The direct db.<ref>.supabase.co host is IPv6-only and unreachable from Render.
       - key: FLASK_ENVIRONMENT
         value: Production
       - key: FLASK_SECRET_KEY
