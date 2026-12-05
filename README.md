@@ -69,3 +69,11 @@ Set these environment variables in the Vercel project:
 | `FLASK_ENVIRONMENT` | `Production` (makes the login cookie `Secure`) |
 
 Rate limiting (Flask-Limiter) keeps its counters in memory, so on Vercel each function instance counts separately. That's fine for a hobby game. Use a shared store such as Redis via `FLASK_RATELIMIT_STORAGE_URI` if it ever matters.
+
+## Styling (Tailwind CSS + daisyUI)
+The look comes from Tailwind CSS v4 and daisyUI 5, with a custom `pokedex` theme in `assets/app.css`.
+The built file, `public/static/app.css`, is committed, so deploys need no Node step.
+After changing a template's classes or `assets/app.css`, rebuild it:
+
+- `npm install` (once)
+- `npm run build:css`, or `npm run watch:css` while you work

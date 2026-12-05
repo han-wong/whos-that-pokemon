@@ -1,15 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>
-      {% block title %}
-      {% endblock %}
-    </title>
-    <link rel="stylesheet" href="{{ url_for('static', filename = 'styles.css') }}" />
-  </head>
-  <body>
-    <h1>Page not found</h1>
-    <p>Please go to one of the pages below:</p>
-    {% include '_navigation.html' %}
-  </body>
-</html>
+{% extends 'base.html' %}
+{% block title %}Page not found{% endblock %}
+
+{% block content %}
+  <h1 class="font-mono text-2xl font-semibold">Page not found</h1>
+  <p class="mt-3">That page doesn't exist. It may have fled into the tall grass.</p>
+  <a class="btn btn-primary mt-5" href="{{ url_for('pages.home') }}">Go to the home page</a>
+{% endblock %}

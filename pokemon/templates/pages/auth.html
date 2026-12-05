@@ -1,34 +1,22 @@
 {% extends 'base.html' %}
-{% block header %}
-  <h2>
-    {% block title %}
-      Log In / Sign Up
-    {% endblock %}
-  </h2>
-{% endblock %}
+{% block title %}Log in{% endblock %}
 
 {% block content %}
-  <div class="box">
-    <div class="field">
-      <label class="label">Email</label>
-      <div class="control">
-        <input class="input" id="auth-email" type="email" placeholder="you@example.com" />
-      </div>
-    </div>
-    <div class="field">
-      <label class="label">Password</label>
-      <div class="control">
-        <input class="input" id="auth-password" type="password" placeholder="At least 6 characters" />
-      </div>
-    </div>
-    <p class="help is-danger" id="auth-message"></p>
-    <div class="field is-grouped">
-      <div class="control">
-        <button class="button is-info" id="auth-login">Log In</button>
-      </div>
-      <div class="control">
-        <button class="button" id="auth-signup">Sign Up</button>
-      </div>
+  <h1 class="font-mono text-2xl font-semibold">Log in or sign up</h1>
+  <p class="mt-1 text-sm text-base-content/70">Save your scores under your own name.</p>
+  <div class="mt-5 flex flex-col gap-3">
+    <label class="flex flex-col gap-1" for="auth-email">
+      <span class="text-sm">Email</span>
+      <input class="input w-full" id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" />
+    </label>
+    <label class="flex flex-col gap-1" for="auth-password">
+      <span class="text-sm">Password</span>
+      <input class="input w-full" id="auth-password" type="password" autocomplete="current-password" placeholder="At least 6 characters" />
+    </label>
+    <p class="min-h-5 text-sm text-error" id="auth-message" role="alert"></p>
+    <div class="flex gap-3">
+      <button class="btn btn-primary" id="auth-login">Log in</button>
+      <button class="btn btn-ghost" id="auth-signup">Sign up</button>
     </div>
   </div>
 

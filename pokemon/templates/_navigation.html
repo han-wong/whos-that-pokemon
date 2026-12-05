@@ -1,34 +1,39 @@
-<nav class="navbar is-danger">
-  <div class="container">
-    <div class="navbar-brand">
-      <a class="navbar-item pokedex-brand" href="{{ url_for('pages.home') }}">
-        <span class="pokedex-lens"></span>
-        <span style="width: 200px">Pokemon Hangman</span>
-      </a>
-      <a role="button" class="navbar-burger" data-target="navMenu" aria-label="menu" aria-expanded="false">
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-      </a>
-    </div>
-    <div id="navMenu" class="navbar-menu">
-      <div class="navbar-end">
-        <a class="navbar-item" href="{{ url_for('pages.home') }}">Home</a>
-        <form class="navbar-action-form" method="post" action="{{ url_for('play.new_game') }}">
+{% macro nav_items(menu_class) %}
+  <ul class="{{ menu_class }}">
+    <li><a href="{{ url_for('pages.home') }}">Home</a></li>
+    <li>
+      <form method="post" action="{{ url_for('play.new_game') }}" class="p-0">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+        <button type="submit" class="menu-form-button px-3 py-1.5">New game</button>
+      </form>
+    </li>
+    <li><a href="{{ url_for('play.hi_scores') }}">Hi-scores</a></li>
+    {% if current_user %}
+      <li><a href="{{ url_for('pages.profile') }}">Profile</a></li>
+      <li>
+        <form method="post" action="{{ url_for('pages.logout') }}" class="p-0">
           <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
-          <button class="navbar-item navbar-action" type="submit">New game</button>
+          <button type="submit" class="menu-form-button px-3 py-1.5" title="Logged in as {{ current_user['email'] }}">Log out</button>
         </form>
-        <a class="navbar-item" href="{{ url_for('play.hi_scores') }}">Hi-Scores</a>
-        {% if current_user %}
-          <a class="navbar-item" href="{{ url_for('pages.profile') }}">Profile</a>
-          <form class="navbar-action-form" method="post" action="{{ url_for('pages.logout') }}">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
-            <button class="navbar-item navbar-action" type="submit">Log out ({{ current_user['email'] }})</button>
-          </form>
-        {% else %}
-          <a class="navbar-item" href="{{ url_for('pages.auth') }}">Log in / Sign up</a>
-        {% endif %}
-      </div>
-    </div>
+      </li>
+    {% else %}
+      <li><a href="{{ url_for('pages.auth') }}">Log in</a></li>
+    {% endif %}
+  </ul>
+{% endmacro %}
+
+<nav class="navbar border-b-4 border-[#7a0000] bg-secondary px-3 text-secondary-content">
+  <div class="mx-auto flex w-full max-w-4xl items-center">
+    <a class="flex flex-1 items-center gap-3 font-mono text-lg font-semibold" href="{{ url_for('pages.home') }}">
+      <span class="pokedex-lens" aria-hidden="true"></span>
+      <span>Who's That Pokémon?</span>
+    </a>
+    {{ nav_items('menu menu-horizontal hidden gap-1 sm:flex') }}
+    <details class="dropdown dropdown-end sm:hidden">
+      <summary class="btn btn-ghost btn-square text-secondary-content" aria-label="Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </summary>
+      {{ nav_items('menu dropdown-content z-10 mt-2 w-48 rounded-box bg-base-100 p-2 text-base-content shadow-lg') }}
+    </details>
   </div>
 </nav>

@@ -1,0 +1,219 @@
+/* Source for public/static/app.css. Build with: npm run build:css */
+@import "tailwindcss";
+@source "../pokemon/templates";
+@source "../public/static/*.js";
+
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* The Pokédex: a dark navy screen set in a red case, with Pokédex blue
+   for actions and Pikachu yellow for highlights. */
+@plugin "daisyui/theme" {
+  name: "pokedex";
+  default: true;
+  color-scheme: dark;
+
+  --color-base-100: #1b1f3b;
+  --color-base-200: #232849;
+  --color-base-300: #2a3a5c;
+  --color-base-content: #eef1f8;
+  --color-primary: #2a75bb;
+  --color-primary-content: #ffffff;
+  --color-secondary: #cc0000;
+  --color-secondary-content: #ffffff;
+  --color-accent: #ffcb05;
+  --color-accent-content: #14172c;
+  --color-neutral: #14172c;
+  --color-neutral-content: #eef1f8;
+  --color-info: #9fd6ff;
+  --color-info-content: #14172c;
+  --color-success: #3ccf7a;
+  --color-success-content: #0b2a17;
+  --color-warning: #ffcb05;
+  --color-warning-content: #14172c;
+  --color-error: #ff5a64;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@theme {
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* Page and Pokédex case ------------------------------------------------ */
+
+@layer components {
+  /* The red background sits on its own fixed layer instead of using
+     background-attachment: fixed, which makes scrolling jerky on phones. */
+  .pokedex-page {
+    background-color: #cc0000;
+  }
+
+  .pokedex-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #cc0000 url("bg.png") center / cover no-repeat;
+  }
+
+  .pokedex-lens {
+    display: inline-block;
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #9fd6ff 0%, #2a75bb 45%, #1c4f80 100%);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 2px #1c4f80;
+  }
+
+  .pokedex-screen {
+    border: 6px solid var(--color-neutral);
+    box-shadow:
+      inset 0 0 0 2px var(--color-primary),
+      0 10px 30px rgb(0 0 0 / 0.35);
+  }
+
+  /* Letter keys: one fixed square size, so every key lines up whatever
+     the letter's width. */
+  .key {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+  }
+
+  /* The hidden name: shrinks with the screen so a 12-letter name still
+     fits on a phone, up to 1.5rem on wider screens. */
+  .masked-name {
+    font-size: clamp(0.95rem, 5.2vw, 1.5rem);
+    letter-spacing: 0.15em;
+  }
+
+  /* A form button in a menu looks like the links around it. */
+  .menu-form-button {
+    width: 100%;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+  }
+
+  @media (min-width: 400px) {
+    .key {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
+}
+
+/* Pokémon entrance and reveal ------------------------------------------- */
+
+@layer components {
+  #pokemon-container {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* The blue burst lives on its own oversized layer so it can turn slowly
+     without showing its corners. */
+  #pokemon-container::before {
+    content: "";
+    position: absolute;
+    inset: -25%;
+    background: url("wow_1.png") center / cover no-repeat;
+    animation: rays-turn 40s linear infinite;
+  }
+
+  .pokemon-figure {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* A new silhouette swoops in from the distance and lands with a spring. */
+  .pokemon-figure.is-guessing {
+    animation: swoop-in 0.7s cubic-bezier(0.22, 1.2, 0.36, 1) 0.05s both;
+  }
+
+  /* Correct guess: white flash, silhouette fills with colour, bounce. */
+  #pokemon-container.is-reveal::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: #fff;
+    pointer-events: none;
+    animation: flash 0.6s ease-out both;
+  }
+
+  .pokemon-figure.is-reveal {
+    animation: bounce 0.6s ease-out 0.1s both;
+  }
+
+  .pokemon-figure.is-reveal img {
+    animation: fill-colour 0.5s ease-out 0.1s both;
+  }
+
+  /* Game over: a calm fade into colour, no celebration. */
+  .pokemon-figure.is-lost img {
+    animation: fill-colour 1.2s ease-in-out 0.2s both;
+  }
+
+  /* For people who turn motion down: no turning, swooping, flashing or
+     bouncing, just a short fade. */
+  @media (prefers-reduced-motion: reduce) {
+    #pokemon-container.is-reveal::after {
+      display: none;
+    }
+
+    #pokemon-container::before,
+    .pokemon-figure.is-guessing,
+    .pokemon-figure.is-reveal {
+      animation: none;
+    }
+
+    .pokemon-figure.is-reveal img,
+    .pokemon-figure.is-lost img {
+      animation: fill-colour 0.4s ease-out both;
+    }
+  }
+}
+
+@keyframes rays-turn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes swoop-in {
+  0%   { transform: translateY(40px) scale(0.3); opacity: 0; }
+  55%  { transform: translateY(-6px) scale(1.08); opacity: 1; }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes flash {
+  0%   { opacity: 0; }
+  15%  { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+@keyframes fill-colour {
+  from { filter: brightness(0); }
+  to   { filter: brightness(1); }
+}
+
+@keyframes bounce {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.18); }
+  55%  { transform: scale(0.94); }
+  75%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}

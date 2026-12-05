@@ -1,107 +1,72 @@
 {% extends 'base.html' %}
-{% block header %}
-{% block title %}
-
-{% endblock %}
-{% endblock %}
 
 {% block content %}
-<div class="container has-text-centered is-fluid is-mobile level mb-0 p-0" id="score-board">
-  <div class="level-item">
-    <div class="heading">
-      <p>Life</p>
-      <p class="is-size-5" id="lives">{{ lives }}</p>
-    </div>
+<div class="grid grid-cols-4 gap-2 text-center" id="score-board">
+  <div>
+    <p class="text-[0.7rem] font-medium tracking-widest text-info/70 uppercase">Life</p>
+    <p class="font-mono text-lg text-error" id="lives" aria-label="Lives left">{{ lives }}</p>
   </div>
-  <div class="level-item">
-    <div class="heading">
-      <p>Streak</p>
-      <p class="is-size-5" id="streak">{{ streak }}</p>
-    </div>
+  <div>
+    <p class="text-[0.7rem] font-medium tracking-widest text-info/70 uppercase">Streak</p>
+    <p class="font-mono text-lg" id="streak">{{ streak }}</p>
   </div>
-  <div class="level-item">
-    <div class="heading">
-      <p>Score</p>
-      <p class="is-size-5" id="score">{{ score }}</p>
-    </div>
+  <div>
+    <p class="text-[0.7rem] font-medium tracking-widest text-info/70 uppercase">Score</p>
+    <p class="font-mono text-lg" id="score">{{ score }}</p>
   </div>
-  <div class="level-item">
-    <div class="heading">
-      <p>Hi-Score</p>
-      <p class="is-size-5" id="hi-score">{{ hi_score }}</p>
-    </div>
+  <div>
+    <p class="text-[0.7rem] font-medium tracking-widest text-info/70 uppercase">Hi-score</p>
+    <p class="font-mono text-lg text-accent" id="hi-score">{{ hi_score }}</p>
   </div>
 </div>
 
 {% set pokemon_state = 'is-guessing' if lives and '_' in masked_name else ('is-reveal' if lives else 'is-lost') %}
-<div class="container {{ pokemon_state }}" id="pokemon-container">
-  <div class="pokemon-figure {{ pokemon_state }}">
-    <img src="data:image/png;base64,{{ pokemon }}" />
+<div class="{{ pokemon_state }} mx-auto mt-4 flex aspect-square w-full max-w-[350px] items-start justify-center rounded-box" id="pokemon-container">
+  <div class="pokemon-figure {{ pokemon_state }} mt-6 max-h-full max-w-full">
+    <img class="block max-h-full max-w-full" src="data:image/png;base64,{{ pokemon }}" alt="{{ 'Silhouette of the Pokémon to guess' if pokemon_state == 'is-guessing' else 'The Pokémon, revealed' }}" />
   </div>
 </div>
 
-<div class="container columns has-text-centered is-mobile is-multiline" id="main">
-  <div class="column is-full" id="message">
-    <p class="title is-4">{{ message }}</p>
-  </div>
-  <div class="column is-full">
-    {% if lives and '_' in masked_name %}
-    <p class="subtitle is-3" id="masked-name">{{ masked_name }}</p>
-    {% elif not lives %}
-    <p class="subtitle is-3">GAME OVER</p>
-    {% endif %}
-  </div>
-  <div class="column is-full">
-    {% if lives and '_' in masked_name %}
-    <div class="buttons are-normal is-justify-content-center">
+<div class="mt-4 flex min-h-[19rem] flex-col items-center gap-4 text-center" id="main">
+  <h1 class="min-h-8 font-mono text-xl font-semibold" id="message">{{ message }}</h1>
+
+  {% if lives and '_' in masked_name %}
+    <p class="masked-name font-mono whitespace-pre" id="masked-name" aria-live="polite">{{ masked_name }}</p>
+  {% elif not lives %}
+    <p class="font-mono text-2xl tracking-widest text-error">GAME OVER</p>
+  {% endif %}
+
+  {% if lives and '_' in masked_name %}
+    <div class="flex max-w-sm flex-wrap justify-center gap-1.5" role="group" aria-label="Letters">
       {% for c in alphabet %}
-      <button class="button m-0" id="{{ 'btn' + c }}" onclick="input(this);" value="{{ c }}">
-        <span class="icon">
-          <i class="{{ 'fa-solid fa-' + c.lower() }}"></i>
-        </span>
-      </button>
+        <button class="btn key btn-soft" id="{{ 'btn' + c }}" onclick="input(this);" value="{{ c }}" aria-label="{{ c }}">{{ c }}</button>
       {% endfor %}
     </div>
     {% if score > 0 %}
-    <form method="post" action="{{ url_for('play.cash_out', game_id=request.args.get('game_id', '')) }}" class="mt-3">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
-      <div class="is-flex is-justify-content-center">
-        <button type="submit" class="button m-0 end-game-btn"
-                title="End game and save your score"
-                onclick="return confirm('End game and save your score of {{ score }}?')">
-          <span class="icon"><i class="fa-solid fa-q"></i></span>
-          <span class="icon"><i class="fa-solid fa-u"></i></span>
-          <span class="icon"><i class="fa-solid fa-i"></i></span>
-          <span class="icon"><i class="fa-solid fa-t"></i></span>
-        </button>
-      </div>
-    </form>
+      <form method="post" action="{{ url_for('play.cash_out', game_id=request.args.get('game_id', '')) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+        <button type="submit" class="btn btn-sm btn-outline btn-accent"
+                onclick="return confirm('End game and save your score of {{ score }}?')">Quit and save score</button>
+      </form>
     {% endif %}
-    {% elif not lives and not player %}
-    <div class="box has-text-left">
+  {% elif not lives and not player %}
+    <div class="w-full rounded-box bg-base-200 p-4 text-left">
       {% if current_user %}
         <p>You're logged in but haven't set a display name yet.</p>
-        <a class="button is-info mt-3" href="{{ url_for('pages.profile') }}">Set your display name</a>
+        <a class="btn btn-primary mt-3" href="{{ url_for('pages.profile') }}">Set your display name</a>
       {% else %}
-        <form method="post">
+        <form method="post" class="flex flex-col gap-3">
           <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
-          <div class="field">
-            <label class="label" for="player-name">Name</label>
-            <div class="control">
-              <input class="input" id="player-name" name="player-name" placeholder="3–20 characters" type="text" minlength="3" maxlength="20" required />
-            </div>
-          </div>
-          <div class="field">
-            <div class="control">
-              <input class="button is-info" type="submit" value="Submit" />
-            </div>
-          </div>
+          <label class="flex flex-col gap-1" for="player-name">
+            <span class="text-sm">Your name for the hi-score list</span>
+            <input class="input w-full" id="player-name" name="player-name" placeholder="3–20 characters" type="text" minlength="3" maxlength="20" required />
+          </label>
+          <button class="btn btn-primary self-start" type="submit">Save score</button>
         </form>
       {% endif %}
     </div>
-    {% endif %}
-  </div>
+  {% endif %}
 </div>
 <script src="{{ url_for('static', filename='play.js') }}" defer></script>
-<noscript>Sorry, your browser does not support JavaScript!</noscript>
+<noscript><p class="mt-4 text-center text-sm">This game needs JavaScript.</p></noscript>
 {% endblock %}
