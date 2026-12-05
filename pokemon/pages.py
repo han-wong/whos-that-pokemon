@@ -47,6 +47,16 @@ def auth():
     return render_template("pages/auth.html")
 
 
+@bp.route("/auth/reset")
+def reset_password():
+    """Page the password-reset email links to: choose a new password.
+
+    The link's one-time login is in the URL fragment, which browsers never
+    send to the server; reset.js reads it and talks to Supabase directly."""
+
+    return render_template("pages/reset.html")
+
+
 @bp.route("/auth/session", methods=["POST"])
 def create_auth_session():
     """Verify a short-lived Supabase token before storing it in a secure cookie."""

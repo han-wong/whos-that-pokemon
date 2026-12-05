@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Choose a new password{% endblock %}
+
+{% block content %}
+  <h1 class="font-mono text-2xl font-semibold">Choose a new password</h1>
+  <p class="mt-1 text-sm text-base-content/70" id="reset-intro">You came here from a password-reset email.</p>
+  <form class="mt-5 flex flex-col gap-3" id="reset-form"
+        data-supabase-url="{{ config['SUPABASE_URL'] }}"
+        data-supabase-key="{{ config['SUPABASE_ANON_KEY'] }}"
+        data-session-url="{{ url_for('pages.create_auth_session') }}"
+        data-done-url="{{ url_for('pages.home') }}"
+        data-auth-url="{{ url_for('pages.auth') }}">
+    <label class="flex flex-col gap-1" for="reset-password">
+      <span class="text-sm">New password</span>
+      <input class="input w-full" id="reset-password" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required />
+    </label>
+    <label class="flex flex-col gap-1" for="reset-confirm">
+      <span class="text-sm">Repeat the new password</span>
+      <input class="input w-full" id="reset-confirm" type="password" autocomplete="new-password" minlength="6" required />
+    </label>
+    <p class="min-h-5 text-sm text-error" id="reset-message" role="alert"></p>
+    <button class="btn btn-primary self-start" id="reset-save" type="submit">Save new password</button>
+  </form>
+  <p class="mt-5 text-sm" id="reset-expired" hidden>
+    This reset link has expired or was already used.
+    <a class="link link-info" href="{{ url_for('pages.auth') }}">Ask for a new one</a> from the login page.
+  </p>
+
+  <script src="{{ url_for('static', filename='vendor/supabase.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='reset.js') }}" defer></script>
+{% endblock %}
