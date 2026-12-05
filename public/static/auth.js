@@ -74,7 +74,7 @@
             redirectTo: new URL(resetPath, window.location.origin).href,
         })
         if (error && error.status === 429) {
-            showMessage('Too many reset emails just now. Wait a minute and try again.')
+            showMessage('Too many emails have been sent just now. Try again in an hour.')
             return
         }
         if (error && error.name !== 'AuthApiError') {
