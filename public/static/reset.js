@@ -76,6 +76,7 @@
             showMessage('Your password is changed. Log in with it on the login page.')
             return
         }
-        window.location.href = doneUrl
+        const { next } = await response.json().catch(() => ({}))
+        window.location.href = next && next.startsWith('/') && !next.startsWith('//') ? next : doneUrl
     })
 })()

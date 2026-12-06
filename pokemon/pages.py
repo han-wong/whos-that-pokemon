@@ -2,6 +2,7 @@ from flask import (
     Blueprint,
     abort,
     current_app,
+    jsonify,
     make_response,
     redirect,
     render_template,
@@ -16,6 +17,25 @@ from pokemon.auth import get_current_user, get_user_from_access_token
 from pokemon.csrf import validate_csrf
 
 bp = Blueprint("pages", __name__)
+
+
+def unsaved_score_url(user_id):
+    """The game page of this browser's last game, if it ended with points
+    that aren't saved under a name yet and this user may claim it.
+
+    A guest who loses and then logs in (or sets a display name) is sent
+    back there, and the game page saves the score under their account."""
+    game_id = session.get("game_id")
+    game = game_logic.load_game(game_id) if game_id else None
+    if (
+        game
+        and not game["lives"]
+        and game["score"]
+        and not game["player"]
+        and game_logic.is_game_owner(game, user_id)
+    ):
+        return url_for("play.play", game_id=game_id)
+    return None
 
 
 @bp.route("/")
@@ -70,7 +90,8 @@ def create_auth_session():
         "AUTH_COOKIE_SECURE",
         current_app.config.get("ENVIRONMENT") != "Development",
     )
-    response = make_response("", 204)
+    # Tell the page where to go next: back to an unsaved score, if any.
+    response = make_response(jsonify(next=unsaved_score_url(user["id"])), 200)
     response.set_cookie(
         "sb_access_token",
         payload["access_token"],
@@ -114,7 +135,7 @@ def profile():
                     user = user_repository.update_display_name(current_user["id"], display_name)
                 else:
                     user = user_repository.create_user(current_user["id"], display_name)
-                return redirect(url_for("pages.profile"))
+                return redirect(unsaved_score_url(current_user["id"]) or url_for("pages.profile"))
             except ValueError as e:
                 error = str(e)
 
