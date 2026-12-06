@@ -22,6 +22,9 @@
         if (!response.ok) {
             throw new Error('Unable to establish a secure session.')
         }
+        // The server may send them back to a score waiting to be saved.
+        const { next } = await response.json().catch(() => ({}))
+        return next && next.startsWith('/') && !next.startsWith('//') ? next : doneUrl
     }
 
     function showMessage(text) {
@@ -43,12 +46,11 @@
 
     async function finish(session) {
         try {
-            await establishServerSession(session)
+            window.location.href = await establishServerSession(session)
+            return
         } catch (error) {
             showMessage(error.message)
-            return
         }
-        window.location.href = doneUrl
     }
 
     // Arriving from the sign-up confirmation email: the link carries a
@@ -64,7 +66,7 @@
     } else if (fragment.get('type') === 'signup' && fragment.get('access_token')) {
         showInfo('Your email is confirmed. Logging you in…')
         establishServerSession({ access_token: fragment.get('access_token') })
-            .then(() => { window.location.href = doneUrl })
+            .then((next) => { window.location.href = next })
             .catch(() => showInfo('Your email is confirmed. Log in below.'))
     }
 

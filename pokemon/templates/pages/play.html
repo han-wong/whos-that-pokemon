@@ -116,6 +116,9 @@
           </label>
           <button class="btn btn-primary self-start" type="submit">Save score</button>
         </form>
+        <p class="mt-3 text-sm text-base-content/70">
+          Have an account? <a class="link link-info" href="{{ url_for('pages.auth') }}">Log in</a> to save it under your name instead.
+        </p>
       {% endif %}
     </div>
   {% elif not lives %}
