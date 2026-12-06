@@ -51,6 +51,23 @@
         window.location.href = doneUrl
     }
 
+    // Arriving from the sign-up confirmation email: the link carries a
+    // one-time login in the URL fragment (#access_token=…&type=signup), which
+    // browsers never send to our server. Log in with it, and take it out of
+    // the address bar first.
+    const fragment = new URLSearchParams(window.location.hash.slice(1))
+    if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search)
+    }
+    if (fragment.get('error')) {
+        showMessage('That confirmation link has expired or was already used. Log in below, or sign up again for a new link.')
+    } else if (fragment.get('type') === 'signup' && fragment.get('access_token')) {
+        showInfo('Your email is confirmed. Logging you in…')
+        establishServerSession({ access_token: fragment.get('access_token') })
+            .then(() => { window.location.href = doneUrl })
+            .catch(() => showInfo('Your email is confirmed. Log in below.'))
+    }
+
     document.getElementById('auth-login').addEventListener('click', async () => {
         const { data, error } = await supabaseClient.auth.signInWithPassword(credentials())
         if (error) {
@@ -85,7 +102,11 @@
     })
 
     document.getElementById('auth-signup').addEventListener('click', async () => {
-        const { data, error } = await supabaseClient.auth.signUp(credentials())
+        const { data, error } = await supabaseClient.auth.signUp({
+            ...credentials(),
+            // The confirmation email links back here, which logs them in.
+            options: { emailRedirectTo: new URL(window.location.pathname, window.location.origin).href },
+        })
         if (error) {
             showMessage(error.message)
             return
@@ -93,7 +114,7 @@
         if (data.session) {
             await finish(data.session)
         } else {
-            showMessage('Check your email to confirm your account, then log in.')
+            showInfo('Almost done: check your email and press the link to confirm. It logs you in.')
         }
     })
 })()
